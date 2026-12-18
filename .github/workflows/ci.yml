@@ -1,0 +1,91 @@
+##======================================================================================================================
+##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: Unit Tests
+on:
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: '50 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: meatballs-unit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ##################################################################################################
+  ## Fast gate: the checks below start together with no interdependency, and only once they all pass does the
+  ## much heavier compiler matrix start.
+  ##################################################################################################
+  precommit:
+    name: Meta Checks
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+
+  ##======================================================================================================================
+  ## Ensure Standalone is viable
+  ##======================================================================================================================
+  standalone-generation:
+    name: Standalone Generation
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/jfalcou/compilers:minimal-v1
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Generate standalone header
+        run: |
+          cmake -S . -B build -G Ninja -DMEATBALLS_BUILD_TEST=OFF -DMEATBALLS_BUILD_DOCUMENTATION=OFF
+          cmake --build build --target meatballs-standalone
+
+      - name: Test standalone header
+        run: |
+          cd build
+          g++ -std=c++20 -S -I. ../test/integration/main.cpp -DMEATBALLS_STANDALONE
+
+  ##################################################################################################
+  ## Sanitizers (ASan+UBSan)
+  ##################################################################################################
+  sanitizer-tests:
+    name: Sanitizers
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      image: ghcr.io/jfalcou/compilers:minimal-v1
+
+  ##################################################################################################
+  ## Coverage report - informational, runs alongside the gate without blocking the matrix
+  ##################################################################################################
+  coverage-report:
+    name: Coverage
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      project: meatballs
+      image: ghcr.io/jfalcou/compilers:doc-v1
+
+  ##################################################################################################
+  ## Unit Tests - the full compiler matrix, gated behind the fast checks above all passing
+  ##################################################################################################
+  linux-tests:
+    name: Linux
+    needs: [precommit, standalone-generation, sanitizer-tests]
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      file: .github/matrices/linux.yml
+
+  macos-tests:
+    name: MacOS
+    needs: [precommit, standalone-generation, sanitizer-tests]
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      file: .github/matrices/macos.yml
+
+  windows-tests:
+    name: Windows
+    needs: [precommit, standalone-generation, sanitizer-tests]
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      file: .github/matrices/windows.yml

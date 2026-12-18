@@ -1,0 +1,56 @@
+##======================================================================================================================
+##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: MEATBALLS Integration Tests
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: meatballs-integration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      project: meatballs
+      cxx-compiler: clang++
+      cxx-flags: -std=c++20
+      image: ghcr.io/jfalcou/compilers:minimal-v1
+
+  ## The configure of a package manager: the dependencies taken from the environment, CPM never called.
+  external-dependencies:
+    name: Dependencies from the environment
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: ghcr.io/jfalcou/compilers:minimal-v1
+
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Fetch copacabana at its pin
+        shell: bash
+        run: |
+          copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
+          test -n "$copa"
+          git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
+          git -C deps/copacabana checkout --quiet "$copa"
+
+      - name: Configure with the dependencies from the environment
+        shell: bash
+        run: |
+          cmake -S . -B build/external -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DMEATBALLS_EXTERNAL_DEPENDENCIES=ON \
+                -DCOPACABANA_SOURCE_DIR="$PWD/deps/copacabana" -DCMAKE_PREFIX_PATH="$PWD/deps/prefix"
+          test ! -d build/external/_deps
+
+      - name: Build and run the unit tests
+        shell: bash
+        run: |
+          cmake --build build/external --target meatballs-test
+          ctest --test-dir build/external -j 2 --output-on-failure --no-tests=error --timeout 300

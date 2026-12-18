@@ -1,0 +1,18 @@
+##======================================================================================================================
+##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+
+PROJECT_BRIEF          = "BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP"
+
+## What to read, and where the @include of a snippet looks for its file
+INPUT                  = ../include .
+INCLUDE_PATH           = ../include
+EXAMPLE_PATH           = ../test .
+
+## How much of a page to unfold
+SEPARATE_MEMBER_PAGES  = YES
+TOC_INCLUDE_HEADINGS   = 5
+
+@INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile

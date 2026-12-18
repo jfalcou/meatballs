@@ -1,0 +1,31 @@
+##======================================================================================================================
+##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## What every test unit costs to compile: a push to main leaves the reference, a pull request reports the delta.
+name: MEATBALLS Compile Cost
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: meatballs-compile-cost-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile-cost:
+    permissions:
+      actions: read
+      contents: write
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      project: meatballs
+      preset: clang-compile-cost
+      image: ghcr.io/jfalcou/compilers:minimal-v1
+      series: true
+      exclude: '^doc\.'

@@ -1,0 +1,22 @@
+##======================================================================================================================
+##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## Republishes the single header on the standalone branch, which has to exist before the first run.
+name: MEATBALLS Standalone Generation
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  package-standalone:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      project: meatballs
+      image: ghcr.io/jfalcou/compilers:minimal-v1

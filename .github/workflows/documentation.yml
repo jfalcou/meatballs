@@ -1,0 +1,24 @@
+##======================================================================================================================
+##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: MEATBALLS Documentation Generation
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  documentation:
+    permissions:
+      contents: write
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      project: meatballs
+      coverage: true
+      image: ghcr.io/jfalcou/compilers:doc-v1
