@@ -1,0 +1,19 @@
+\doxysection{mbs::\+band\+\_\+view\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classmbs_1_1band__view}{}\label{classmbs_1_1band__view}\index{mbs::band\_view$<$ T $>$@{mbs::band\_view$<$ T $>$}}
+
+
+View of a band matrix stored in the band format of the BLAS.  
+
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+views.\+hpp$>$}
+
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$real T$>$\newline
+class mbs::\+band\+\_\+view$<$ T $>$}
+View of a band matrix stored in the band format of the BLAS. 
+
+The matrix has {\ttfamily kl} diagonals below the main one and {\ttfamily ku} above it. The element {\ttfamily (i, j)} of the band is at {\ttfamily origin() + i \texorpdfstring{$\ast$}{*} step(0) + j \texorpdfstring{$\ast$}{*} step(1)}, where {\ttfamily origin()} is the address of {\ttfamily (0, 0)}. \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band} builds the view from the storage of the BLAS. 

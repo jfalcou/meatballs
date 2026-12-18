@@ -1,0 +1,94 @@
+\doxysubsection{mbs::\+tpsv }
+\hypertarget{group__meatballs__tpsv}{}\label{group__meatballs__tpsv}\index{mbs::tpsv@{mbs::tpsv}}
+
+
+Solves a triangular packed system of linear equations.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971_ga54557887860933953db8a5220dfe7971}{mbs::\+tpsv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Solves a triangular packed system of linear equations. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__tpsv_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971_ga54557887860933953db8a5220dfe7971}\index{mbs::tpsv@{mbs::tpsv}!tpsv@{tpsv}}
+\index{tpsv@{tpsv}!mbs::tpsv@{mbs::tpsv}}
+\doxysubsubsubsection{\texorpdfstring{tpsv()}{tpsv()}}
+{\footnotesize\ttfamily \label{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971_ga54557887860933953db8a5220dfe7971} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ \\
+void mbs::\+tpsv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&}]{a}{, }\item[{X const \&}]{x}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level2/\+tpsv.\+hpp$>$}
+
+Solves the triangular packed system $A x = b$ in place. The vector {\ttfamily x} contains $b$ before the call, and the solution after it.
+
+The routine does not test the matrix for singularity, and a zero in its diagonal gives infinite or NaN elements.
+
+The triangle comes from \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} applied to a view that \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed} builds. \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} takes a diagonal of ones, which the routine does not read, and {\ttfamily mbs::\+transpose(a)} solves the transposed system.
+
+The size of {\ttfamily x} is the number of rows of the matrix.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D,\ writable\_vector\ X>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971_ga54557887860933953db8a5220dfe7971}{tpsv}}(\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily a}:\+ triangle of the packed matrix built by \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}.
+\item {\ttfamily x}:\+ right-\/hand side, replaced by the solution.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Solve\ a\ packed\ system\ with\ a\ unit\ diagonal"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ diagonal\ elements,\ 99,\ are\ not\ read:\ mbs::unit\_diagonal\ takes\ them\ as\ 1}}
+\DoxyCodeLine{\ \ std::vector<double>\ ap\ =\ \{99,\ 1,\ 99\};}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ \ =\ \{1,\ 2\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971_ga54557887860933953db8a5220dfe7971}{mbs::tpsv}}(\doxymbox{\hyperlink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::unit\_diagonal}}(\doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(\doxymbox{\hyperlink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::packed}}(ap.data(),\ 2))),\ std::span(x));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{1,\ 1\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

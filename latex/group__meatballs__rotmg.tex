@@ -1,0 +1,98 @@
+\doxysubsection{mbs::\+rotmg }
+\hypertarget{group__meatballs__rotmg}{}\label{group__meatballs__rotmg}\index{mbs::rotmg@{mbs::rotmg}}
+
+
+Builds a modified Givens rotation that zeroes the second component of a scaled vector.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$real T$>$ }\\void \doxymbox{\hyperlink{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b_ga2961d09ea414a8f3301da82acc4b9c1b}{mbs::\+rotmg}} (T \&d1, T \&d2, T \&x1, T y1, std::\+span$<$ T, 5 $>$ param) noexcept
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Builds a modified Givens rotation that zeroes the second component of a scaled vector. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__rotmg_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b_ga2961d09ea414a8f3301da82acc4b9c1b}\index{mbs::rotmg@{mbs::rotmg}!rotmg@{rotmg}}
+\index{rotmg@{rotmg}!mbs::rotmg@{mbs::rotmg}}
+\doxysubsubsubsection{\texorpdfstring{rotmg()}{rotmg()}}
+{\footnotesize\ttfamily \label{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b_ga2961d09ea414a8f3301da82acc4b9c1b} 
+template$<$real T$>$ \\
+void mbs::\+rotmg (\begin{DoxyParamCaption}\item[{T \&}]{d1}{, }\item[{T \&}]{d2}{, }\item[{T \&}]{x1}{, }\item[{T}]{y1}{, }\item[{std::\+span$<$ T, 5 $>$}]{param}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+rotmg.\+hpp$>$}
+
+Computes the modified Givens matrix H that maps the vector (x1, y1) to (x1\textquotesingle{}, 0), and the scales d1\textquotesingle{} and d2\textquotesingle{} that preserve the weighted norm, so that $H^T D\textnormal{\textquotesingle} H = D$ for the diagonal matrices D of (d1, d2) and D\textquotesingle{} of (d1\textquotesingle{}, d2\textquotesingle{}).
+
+On return, {\ttfamily d1}, {\ttfamily d2}, and {\ttfamily x1} contain d1\textquotesingle{}, d2\textquotesingle{}, and x1\textquotesingle{}, and the array {\ttfamily param} contains H in the form that \doxylink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{mbs::\+rotm} reads.
+
+The routine rescales H by powers of 4096 so that d1\textquotesingle{} and d2\textquotesingle{} stay between 4096 to the power -\/2 and 4096 squared.
+
+A negative {\ttfamily d1} sets {\ttfamily d1}, {\ttfamily d2}, {\ttfamily x1}, and the elements of H to zero, with the flag -\/1.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<real\ T>\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b_ga2961d09ea414a8f3301da82acc4b9c1b}{rotmg}}(T\&\ d1,\ T\&\ d2,\ T\&\ x1,\ T\ y1,\ std::span<T,\ 5>\ param)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily d1}, {\ttfamily d2}:\+ scales of the two components, updated.
+\item {\ttfamily x1}:\+ first component, updated.
+\item {\ttfamily y1}:\+ second component.
+\item {\ttfamily param}:\+ flag and elements of $H$, as \doxylink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{mbs::\+rotm} describes them.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Build\ a\ modified\ rotation\ and\ zero\ the\ second\ component"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ d1\ =\ 1,\ d2\ =\ 1,\ x1\ =\ 1;}
+\DoxyCodeLine{\ \ std::array<double,\ 5>\ param\ \{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ param\ encodes\ H,\ which\ mbs::rotm\ applies\ to\ the\ original\ components}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b_ga2961d09ea414a8f3301da82acc4b9c1b}{mbs::rotmg}}(d1,\ d2,\ x1,\ 1.,\ std::span(param));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1\},\ y\ =\ \{1\};}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{mbs::rotm}}(std::span(x),\ std::span(y),\ param);}
+\DoxyCodeLine{\ \ TTS\_EQUAL(y[\ 0\ ],\ 0.);}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

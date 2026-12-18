@@ -1,0 +1,92 @@
+\doxysubsection{mbs::\+ger }
+\hypertarget{group__meatballs__ger}{}\label{group__meatballs__ger}\index{mbs::ger@{mbs::ger}}
+
+
+Adds the outer product of two vectors to a general matrix.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X, strided\+\_\+vector Y, writable\+\_\+matrix M$>$ }\\void \doxymbox{\hyperlink{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030}{mbs::\+ger}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ M $>$ alpha, X const \&x, Y const \&y, M const \&a)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Adds the outer product of two vectors to a general matrix. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__ger_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030}\index{mbs::ger@{mbs::ger}!ger@{ger}}
+\index{ger@{ger}!mbs::ger@{mbs::ger}}
+\doxysubsubsubsection{\texorpdfstring{ger()}{ger()}}
+{\footnotesize\ttfamily \label{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030} 
+template$<$strided\+\_\+vector X, strided\+\_\+vector Y, writable\+\_\+matrix M$>$ \\
+void mbs::\+ger (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ M $>$}]{alpha}{, }\item[{X const \&}]{x}{, }\item[{Y const \&}]{y}{, }\item[{M const \&}]{a}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level2/\+ger.\+hpp$>$}
+
+Computes $A \leftarrow \alpha x y^T + A$, where $A$ is the $m \times n$ matrix {\ttfamily a}.
+
+When {\ttfamily alpha} is zero, the routine reads neither the vectors nor {\ttfamily a}.
+
+{\ttfamily x} has $m$ elements, and {\ttfamily y} has $n$.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X,\ str\textcolor{keywordtype}{id}ed\_vector\ Y,\ writable\_matrix\ M>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030}{ger}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<M>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x,\ Y\ \textcolor{keyword}{const}\&\ y,\ M\ \textcolor{keyword}{const}\&\ a);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of the outer product.
+\item {\ttfamily x}, {\ttfamily y}:\+ vectors of the outer product.
+\item {\ttfamily a}:\+ matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Add\ an\ outer\ product\ to\ a\ matrix"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a(4),\ x\ =\ \{1,\ 2\},\ y\ =\ \{3,\ 4\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030}{mbs::ger}}(1.,\ std::span(x),\ std::span(y),\ A);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(a,\ (std::vector<double>\ \{3,\ 6,\ 4,\ 8\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

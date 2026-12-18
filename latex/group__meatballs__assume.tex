@@ -1,0 +1,89 @@
+\doxysubsection{MEATBALLS\+\_\+\+ASSUME }
+\hypertarget{group__meatballs__assume}{}\label{group__meatballs__assume}\index{MEATBALLS\_ASSUME@{MEATBALLS\_ASSUME}}
+
+
+Checks a precondition unless {\ttfamily NDEBUG} is defined.  
+
+
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{group__meatballs__assume_gae91ede88ae2d4b22c7755fe1dd0d2a2f_gae91ede88ae2d4b22c7755fe1dd0d2a2f}{MEATBALLS\+\_\+\+ASSUME}}(COND, ...)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Checks a precondition unless {\ttfamily NDEBUG} is defined. 
+
+
+
+\label{doc-define-members}
+\Hypertarget{group__meatballs__assume_doc-define-members}
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__meatballs__assume_gae91ede88ae2d4b22c7755fe1dd0d2a2f_gae91ede88ae2d4b22c7755fe1dd0d2a2f}\index{MEATBALLS\_ASSUME@{MEATBALLS\_ASSUME}!MEATBALLS\_ASSUME@{MEATBALLS\_ASSUME}}
+\index{MEATBALLS\_ASSUME@{MEATBALLS\_ASSUME}!MEATBALLS\_ASSUME@{MEATBALLS\_ASSUME}}
+\doxysubsubsubsection{\texorpdfstring{MEATBALLS\_ASSUME}{MEATBALLS\_ASSUME}}
+{\footnotesize\ttfamily \label{group__meatballs__assume_gae91ede88ae2d4b22c7755fe1dd0d2a2f_gae91ede88ae2d4b22c7755fe1dd0d2a2f} 
+\+\#define MEATBALLS\+\_\+\+ASSUME(\begin{DoxyParamCaption}\item[{}]{COND}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+configuration.\+hpp$>$}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\_ASSERT}}(COND\ \_\_VA\_OPT\_\_(,\ )\ \_\_VA\_ARGS\_\_)}
+
+\end{DoxyCode}
+If {\ttfamily NDEBUG} is defined where the first header of {\bfseries{MEATBALLS}} is included, does nothing and does not evaluate {\ttfamily COND}. Otherwise expands to {\ttfamily \doxylink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\+\_\+\+ASSERT(\+COND, ...)}}.
+
+Every routine checks its preconditions with it, and the CBLAS functions check the arguments that the reference BLAS passes to {\ttfamily xerbla}. A {\ttfamily \doxylink{group__meatballs__assume_gae91ede88ae2d4b22c7755fe1dd0d2a2f_gae91ede88ae2d4b22c7755fe1dd0d2a2f}{MEATBALLS\+\_\+\+ASSUME}} defined before the first header of {\bfseries{MEATBALLS}} replaces this macro.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Macro form }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ MEATBALLS\_ASSUME(COND,\ ...)}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily COND}:\+ expression converted to {\ttfamily bool}.
+\item {\ttfamily ...}:\+ values appended to the diagnostic.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#undef\ NDEBUG}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Report\ a\ broken\ precondition\ of\ mbs::axpy"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2,\ 3\},\ y\ =\ \{4,\ 5\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ NDEBUG\ left\ undefined\ before\ the\ first\ header\ keeps\ the\ checks\ of\ MEATBALLS\_ASSUME}}
+\DoxyCodeLine{\ \ TTS\_THROW(\doxymbox{\hyperlink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2}{mbs::axpy}}(2.,\ std::span(x),\ std::span(y)),\ std::logic\_error);}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

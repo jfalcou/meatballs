@@ -1,0 +1,95 @@
+\doxysubsection{mbs::\+tbmv }
+\hypertarget{group__meatballs__tbmv}{}\label{group__meatballs__tbmv}\index{mbs::tbmv@{mbs::tbmv}}
+
+
+Multiplies a vector by a triangular band matrix.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472}{mbs::\+tbmv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Multiplies a vector by a triangular band matrix. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__tbmv_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472}\index{mbs::tbmv@{mbs::tbmv}!tbmv@{tbmv}}
+\index{tbmv@{tbmv}!mbs::tbmv@{mbs::tbmv}}
+\doxysubsubsubsection{\texorpdfstring{tbmv()}{tbmv()}}
+{\footnotesize\ttfamily \label{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ \\
+void mbs::\+tbmv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&}]{a}{, }\item[{X const \&}]{x}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level2/\+tbmv.\+hpp$>$}
+
+Computes $x \leftarrow A x$ in place, where $A$ is the triangular band matrix {\ttfamily a}. The vector {\ttfamily x} contains the operand before the call, and the product after it.
+
+The triangle comes from \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} applied to a view that \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band} builds. \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} takes a diagonal of ones, which the routine does not read, and {\ttfamily mbs::\+transpose(a)} multiplies by the transposed matrix.
+
+With \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}, the triangle covers the {\ttfamily ku} diagonals above the main one, and with \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} the {\ttfamily kl} diagonals below it.
+
+The size of {\ttfamily x} is the number of rows of the matrix.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D,\ writable\_vector\ X>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472}{tbmv}}(\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily a}:\+ triangle of the band matrix built by \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}.
+\item {\ttfamily x}:\+ vector to multiply, replaced by the product.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ vector\ by\ an\ upper\ bidiagonal\ matrix"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Each\ column\ contains\ the\ superdiagonal\ and\ the\ diagonal\ of\ the\ upper\ band}}
+\DoxyCodeLine{\ \ std::vector<double>\ s\ =\ \{0,\ 1,\ 2,\ 1,\ 2,\ 1\};}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 1,\ 1\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ A\ =\ \doxymbox{\hyperlink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::band}}(\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}(s.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}}),\ 3,\ 3,\ 0,\ 1);}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472}{mbs::tbmv}}(\doxymbox{\hyperlink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::upper}}(A),\ std::span(x));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{3,\ 3,\ 1\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

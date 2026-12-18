@@ -1,0 +1,34 @@
+\chapter{MEATBALLS }
+\hypertarget{index}{}\label{index}\index{MEATBALLS@{MEATBALLS}}
+{\bfseries{MEATBALLS}} implements the BLAS routines of levels 1, 2, and 3 in C++20, with \href{https://jfalcou.github.io/eve}{\texttt{EVE}} for the SIMD instructions and Open\+MP for the threads, and without assembly. Its name is a typo of meta\+BLAS.\hypertarget{index_start}{}\doxysection{\texorpdfstring{Getting started}{Getting started}}\label{index_start}
+The header {\ttfamily meatballs/\+meatballs.\+hpp} includes the whole library:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+The reference has five parts:\+
+
+
+\begin{DoxyItemize}
+\item the \doxylink{group__meatballs__level1}{routines of level 1}.
+\item the \doxylink{group__meatballs__level2}{routines of level 2}.
+\item the \doxylink{group__meatballs__cblas}{CBLAS interface}.
+\item the \doxylink{group__meatballs__views}{views and concepts}.
+\item the \doxylink{group__meatballs__configuration}{configuration}, the checks of the preconditions.
+\end{DoxyItemize}\hypertarget{index_install}{}\doxysection{\texorpdfstring{Installing}{Installing}}\label{index_install}
+CPM fetches {\bfseries{MEATBALLS}} and EVE at configure time:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CPMAddPackage(NAME\ MEATBALLS\ GIT\_REPOSITORY\ https://github.com/jfalcou/meatballs\ GIT\_TAG\ main)}
+\DoxyCodeLine{target\_link\_libraries(mine\ PRIVATE\ meatballs::meatballs)}
+
+\end{DoxyCode}
+
+
+{\ttfamily MEATBALLS\+\_\+\+USE\+\_\+\+OPENMP=OFF} runs every routine on one thread, and drops the dependency on Open\+MP.\hypertarget{index_contributors}{}\doxysection{\texorpdfstring{Contributors}{Contributors}}\label{index_contributors}
+Cyril Dubos (\href{https://github.com/cyrildubos}{\texttt{@cyrildubos}}) wrote the first levels 1 and 2, and Trévis Morvany (\href{https://github.com/tretre91}{\texttt{@tretre91}}) the first GEMM. 

@@ -1,0 +1,91 @@
+\doxysubsection{mbs::\+axpy }
+\hypertarget{group__meatballs__axpy}{}\label{group__meatballs__axpy}\index{mbs::axpy@{mbs::axpy}}
+
+
+Adds a scaled vector to a vector.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2}{mbs::\+axpy}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, X const \&x, Y const \&y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Adds a scaled vector to a vector. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__axpy_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2}\index{mbs::axpy@{mbs::axpy}!axpy@{axpy}}
+\index{axpy@{axpy}!mbs::axpy@{mbs::axpy}}
+\doxysubsubsubsection{\texorpdfstring{axpy()}{axpy()}}
+{\footnotesize\ttfamily \label{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2} 
+template$<$strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+axpy (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{X const \&}]{x}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+axpy.\+hpp$>$}
+
+Computes $y \leftarrow \alpha x + y$.
+
+When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily x} nor {\ttfamily y}.
+
+{\ttfamily x} and {\ttfamily y} have the same size.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X,\ writable\_vector\ Y>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2}{axpy}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x,\ Y\ \textcolor{keyword}{const}\&\ y);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of {\ttfamily x}.
+\item {\ttfamily x}:\+ vector to add.
+\item {\ttfamily y}:\+ vector to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Add\ twice\ a\ vector\ to\ another"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2,\ 3\},\ y\ =\ \{10,\ 20,\ 30\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2}{mbs::axpy}}(2.,\ std::span(x),\ std::span(y));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{12,\ 24,\ 36\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

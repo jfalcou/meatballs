@@ -1,0 +1,26 @@
+\doxysection{mbs::\+view\+\_\+traits\texorpdfstring{$<$}{<} V \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structmbs_1_1view__traits}{}\label{structmbs_1_1view__traits}\index{mbs::view\_traits$<$ V $>$@{mbs::view\_traits$<$ V $>$}}
+
+
+Access to the extents, the strides, and the data of a view type.  
+
+
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename V$>$\newline
+struct mbs::\+view\+\_\+traits$<$ V $>$}
+Access to the extents, the strides, and the data of a view type. 
+
+A specialization of {\ttfamily \doxylink{structmbs_1_1view__traits}{view\+\_\+traits}} for a type {\ttfamily V} defines:\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily value\+\_\+type}, the element type, {\ttfamily const} for a read-\/only view.
+\item {\ttfamily rank}, 1 for a vector and 2 for a matrix.
+\item {\ttfamily size(v, d)}, the number of elements along the dimension {\ttfamily d}.
+\item {\ttfamily stride(v, d)}, the distance in elements between two neighbors along the dimension {\ttfamily d}.
+\item {\ttfamily data(v)}, the address of the element of index 0.
+\end{DoxyItemize}
+
+The primary template is not defined, so a type without a specialization models neither \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} nor \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}. 

@@ -1,0 +1,40 @@
+\doxysection{mbs::\+vector\+\_\+view\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classmbs_1_1vector__view}{}\label{classmbs_1_1vector__view}\index{mbs::vector\_view$<$ T $>$@{mbs::vector\_view$<$ T $>$}}
+
+
+View of {\ttfamily \doxylink{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}{size}} elements of type {\ttfamily T}, {\ttfamily \doxylink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride}} elements apart.  
+
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+views.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classmbs_1_1vector__view_a803f955a9430ae856d9b69fe221cfdf8}\label{classmbs_1_1vector__view_a803f955a9430ae856d9b69fe221cfdf8} 
+constexpr T \texorpdfstring{$\ast$}{*} {\bfseries data} () const noexcept
+\begin{DoxyCompactList}\small\item\em Address of the element of index 0. \end{DoxyCompactList}\item 
+\Hypertarget{classmbs_1_1vector__view_a9156ffbfeaaa305aed7e590070808bc6}\label{classmbs_1_1vector__view_a9156ffbfeaaa305aed7e590070808bc6} 
+constexpr T \& {\bfseries operator\+[$\,$]\+} (std::\+ptrdiff\+\_\+t i) const noexcept
+\begin{DoxyCompactList}\small\item\em Element of index {\ttfamily i}. \end{DoxyCompactList}\item 
+\Hypertarget{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}\label{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b} 
+constexpr std::\+ptrdiff\+\_\+t {\bfseries size} () const noexcept
+\begin{DoxyCompactList}\small\item\em Number of elements. \end{DoxyCompactList}\item 
+\Hypertarget{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}\label{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d} 
+constexpr std::\+ptrdiff\+\_\+t {\bfseries stride} () const noexcept
+\begin{DoxyCompactList}\small\item\em Distance between two consecutive elements, in elements. \end{DoxyCompactList}\item 
+\Hypertarget{classmbs_1_1vector__view_a2aec9d70c3ade8463ee24d0354902b7f}\label{classmbs_1_1vector__view_a2aec9d70c3ade8463ee24d0354902b7f} 
+constexpr {\bfseries vector\+\_\+view} (T \texorpdfstring{$\ast$}{*}\doxymbox{\hyperlink{classmbs_1_1vector__view_a803f955a9430ae856d9b69fe221cfdf8}{data}}, std::\+ptrdiff\+\_\+t \doxymbox{\hyperlink{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}{size}}, std::\+ptrdiff\+\_\+t \doxymbox{\hyperlink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride}}=1)
+\begin{DoxyCompactList}\small\item\em A view of {\ttfamily \doxylink{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}{size}} elements from {\ttfamily \doxylink{classmbs_1_1vector__view_a803f955a9430ae856d9b69fe221cfdf8}{data}}, {\ttfamily \doxylink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride}} elements apart. \end{DoxyCompactList}\item 
+\Hypertarget{classmbs_1_1vector__view_af97f8621b95979c29bdd5951475b87a6}\label{classmbs_1_1vector__view_af97f8621b95979c29bdd5951475b87a6} 
+{\footnotesize template$<$real U$>$ }\\constexpr {\bfseries vector\+\_\+view} (vector\+\_\+view$<$ U $>$ v) noexcept
+\begin{DoxyCompactList}\small\item\em A read-\/only view of the elements of {\ttfamily v}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$real T$>$\newline
+class mbs::\+vector\+\_\+view$<$ T $>$}
+View of {\ttfamily \doxylink{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}{size}} elements of type {\ttfamily T}, {\ttfamily \doxylink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride}} elements apart. 
+
+The element of index {\ttfamily i} is at {\ttfamily \doxylink{classmbs_1_1vector__view_a803f955a9430ae856d9b69fe221cfdf8}{data()} + i \texorpdfstring{$\ast$}{*} \doxylink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride()}}, and a negative stride runs backward from {\ttfamily \doxylink{classmbs_1_1vector__view_a803f955a9430ae856d9b69fe221cfdf8}{data()}}. The view does not own its elements. 

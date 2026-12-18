@@ -1,0 +1,37 @@
+\doxysubsection{mbs::\+cblas::\+sscal, mbs::\+cblas::\+dscal }
+\hypertarget{group__meatballs__cblas__scal}{}\label{group__meatballs__cblas__scal}\index{mbs::cblas::sscal, mbs::cblas::dscal@{mbs::cblas::sscal, mbs::cblas::dscal}}
+
+
+CBLAS form of \doxylink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal}.  
+
+
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{group__meatballs__cblas__scal_gafc5199b9167ad5558e186cd2bc2a5a76_gafc5199b9167ad5558e186cd2bc2a5a76}{mbs::\+cblas::\+sscal}} (int n, float alpha, float \texorpdfstring{$\ast$}{*}x, int incx) noexcept
+\item 
+\Hypertarget{group__meatballs__cblas__scal_ga86a7ba0088e67cf92a5d410856411333}\label{group__meatballs__cblas__scal_ga86a7ba0088e67cf92a5d410856411333} 
+void {\bfseries mbs::\+cblas::\+dscal} (int n, double alpha, double \texorpdfstring{$\ast$}{*}x, int incx) noexcept
+\begin{DoxyCompactList}\small\item\em Form on {\ttfamily double}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+CBLAS form of \doxylink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal}. 
+
+{\ttfamily \doxylink{group__meatballs__cblas__scal_gafc5199b9167ad5558e186cd2bc2a5a76_gafc5199b9167ad5558e186cd2bc2a5a76}{sscal}} and {\ttfamily \doxylink{group__meatballs__cblas__scal_ga86a7ba0088e67cf92a5d410856411333}{dscal}} take the arguments of {\ttfamily cblas\+\_\+sscal} and {\ttfamily cblas\+\_\+dscal}, and call \doxylink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal} on the views they describe.
+
+With {\ttfamily incx} zero or negative, the vector is left unchanged. 
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__cblas__scal_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__cblas__scal_gafc5199b9167ad5558e186cd2bc2a5a76_gafc5199b9167ad5558e186cd2bc2a5a76}\index{mbs::cblas::sscal, mbs::cblas::dscal@{mbs::cblas::sscal, mbs::cblas::dscal}!sscal@{sscal}}
+\index{sscal@{sscal}!mbs::cblas::sscal, mbs::cblas::dscal@{mbs::cblas::sscal, mbs::cblas::dscal}}
+\doxysubsubsubsection{\texorpdfstring{sscal()}{sscal()}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas__scal_gafc5199b9167ad5558e186cd2bc2a5a76_gafc5199b9167ad5558e186cd2bc2a5a76} 
+void mbs::\+cblas::\+sscal (\begin{DoxyParamCaption}\item[{int}]{n}{, }\item[{float}]{alpha}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{x}{, }\item[{int}]{incx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+cblas.\+hpp$>$}
+
+Form on {\ttfamily float} 

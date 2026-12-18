@@ -1,0 +1,102 @@
+\doxysubsection{mbs::\+rotm }
+\hypertarget{group__meatballs__rotm}{}\label{group__meatballs__rotm}\index{mbs::rotm@{mbs::rotm}}
+
+
+Applies a modified Givens rotation to two vectors.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$writable\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{mbs::\+rotm}} (X const \&x, Y const \&y, std::\+span$<$ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ const, 5 $>$ param)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Applies a modified Givens rotation to two vectors. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__rotm_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}\index{mbs::rotm@{mbs::rotm}!rotm@{rotm}}
+\index{rotm@{rotm}!mbs::rotm@{mbs::rotm}}
+\doxysubsubsubsection{\texorpdfstring{rotm()}{rotm()}}
+{\footnotesize\ttfamily \label{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325} 
+template$<$writable\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+rotm (\begin{DoxyParamCaption}\item[{X const \&}]{x}{, }\item[{Y const \&}]{y}{, }\item[{std::\+span$<$ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ const, 5 $>$}]{param}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+rotm.\+hpp$>$}
+
+Applies the 2 by 2 matrix $H$, encoded in {\ttfamily param}, to each pair of elements of {\ttfamily x} and {\ttfamily y} that share an index.
+
+The first element of {\ttfamily param} is a flag that selects the form of the matrix, and the four following elements give h11, h21, h12, and h22 in that order. The flag takes the following values:\+
+
+
+\begin{DoxyItemize}
+\item -\/2 denotes the identity, and the routine leaves both vectors unchanged.
+\item -\/1 denotes a matrix whose four elements are read from {\ttfamily param}.
+\item 0 denotes a matrix whose diagonal elements are 1, with h21 and h12 read from {\ttfamily param}.
+\item 1 denotes a matrix with h12 = 1 and h21 = -\/1, whose h11 and h22 are read from {\ttfamily param}.
+\end{DoxyItemize}
+
+{\ttfamily x} and {\ttfamily y} have the same size.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<writable\_vector\ X,\ writable\_vector\ Y>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{rotm}}(X\ \textcolor{keyword}{const}\&\ x,\ Y\ \textcolor{keyword}{const}\&\ y,\ std::span<\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ \textcolor{keyword}{const},\ 5>\ param);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}, {\ttfamily y}:\+ vectors to rotate.
+\item {\ttfamily param}:\+ flag and elements of $H$.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Apply\ a\ quarter\ turn\ given\ in\ full\ form"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ \ \ \ \ \ x\ =\ \{1,\ 2\},\ y\ =\ \{3,\ 4\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ flag\ -\/1\ reads\ h11,\ h21,\ h12,\ and\ h22\ from\ param}}
+\DoxyCodeLine{\ \ std::array<double,\ 5>\ \textcolor{keyword}{const}\ param\ =\ \{-\/1,\ 0,\ -\/1,\ 1,\ 0\};}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{mbs::rotm}}(std::span(x),\ std::span(y),\ std::span(param));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{3,\ 4\}));}
+\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{-\/1,\ -\/2\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

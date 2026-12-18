@@ -1,0 +1,45 @@
+\doxysection{mbs::\+config::\+overrides Struct Reference}
+\hypertarget{structmbs_1_1config_1_1overrides}{}\label{structmbs_1_1config_1_1overrides}\index{mbs::config::overrides@{mbs::config::overrides}}
+
+
+User settings that replace the defaults of the library.  
+
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+configuration.\+hpp$>$}
+
+
+
+\doxysubsection{Detailed Description}
+User settings that replace the defaults of the library. 
+
+The library defines it empty. A file {\ttfamily mbs\+\_\+config.\+hpp} on the include path defines it instead, and each member it declares replaces one default of the library.
+
+A static function {\ttfamily assertion\+\_\+failed(char const\texorpdfstring{$\ast$}{*}, std::\+source\+\_\+location, auto const\&...)} replaces the report of a failed check of MEATBALLS\+\_\+\+ASSERT. Its arguments are:\+
+\begin{DoxyItemize}
+\item the text of the condition.
+\item the location of the check.
+\item the extra arguments of the check.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <source\_location>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs_1_1config}{mbs::config}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structmbs_1_1config_1_1overrides}{overrides}}}
+\DoxyCodeLine{\ \ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ assertion\_failed(\textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*\ condition,\ std::source\_location,\ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\&...)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::logic\_error(condition);}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\ \ \};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ 

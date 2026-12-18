@@ -1,0 +1,95 @@
+\doxysubsection{mbs::\+syr }
+\hypertarget{group__meatballs__syr}{}\label{group__meatballs__syr}\index{mbs::syr@{mbs::syr}}
+
+
+Adds a symmetric rank-\/one update to a symmetric matrix.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed}{mbs::\+syr}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Adds a symmetric rank-\/one update to a symmetric matrix. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__syr_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed}\index{mbs::syr@{mbs::syr}!syr@{syr}}
+\index{syr@{syr}!mbs::syr@{mbs::syr}}
+\doxysubsubsubsection{\texorpdfstring{syr()}{syr()}}
+{\footnotesize\ttfamily \label{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed} 
+template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ \\
+void mbs::\+syr (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$}]{alpha}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level2/\+syr.\+hpp$>$}
+
+Computes $A \leftarrow \alpha x x^T + A$ for the symmetric matrix $A$ given by its triangle {\ttfamily a}.
+
+The routine reads and writes the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view. Of the n by n elements of the view, the routine updates the n(n + 1)/\+2 that lie in the triangle, and leaves the elements outside it unchanged.
+
+When {\ttfamily alpha} is zero, the routine reads neither the vectors nor {\ttfamily a}.
+
+The size of {\ttfamily x} is the number of rows of the matrix.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X,\ \textcolor{keyword}{typename}\ S,\ uplo\ P>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed}{syr}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of the update.
+\item {\ttfamily x}:\+ vector of the update.
+\item {\ttfamily a}:\+ triangle of the matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Add\ a\ symmetric\ rank-\/one\ update\ to\ a\ lower\ triangle"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a(4),\ x\ =\ \{1,\ 2\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Only\ the\ lower\ triangle\ is\ written,\ so\ a[2]\ keeps\ its\ 0}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed}{mbs::syr}}(1.,\ std::span(x),\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(a,\ (std::vector<double>\ \{1,\ 2,\ 0,\ 4\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

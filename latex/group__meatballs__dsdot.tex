@@ -1,0 +1,91 @@
+\doxysubsection{mbs::\+dsdot }
+\hypertarget{group__meatballs__dsdot}{}\label{group__meatballs__dsdot}\index{mbs::dsdot@{mbs::dsdot}}
+
+
+Computes the dot product of two vectors of {\ttfamily float} in {\ttfamily double}.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X, strided\+\_\+vector Y$>$ }\\double \doxymbox{\hyperlink{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303_gab27a6f7330339afe49ae22abf8348303}{mbs::\+dsdot}} (X const \&x, Y const \&y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Computes the dot product of two vectors of {\ttfamily float} in {\ttfamily double}. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__dsdot_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303_gab27a6f7330339afe49ae22abf8348303}\index{mbs::dsdot@{mbs::dsdot}!dsdot@{dsdot}}
+\index{dsdot@{dsdot}!mbs::dsdot@{mbs::dsdot}}
+\doxysubsubsubsection{\texorpdfstring{dsdot()}{dsdot()}}
+{\footnotesize\ttfamily \label{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303_gab27a6f7330339afe49ae22abf8348303} 
+template$<$strided\+\_\+vector X, strided\+\_\+vector Y$>$ \\
+double mbs::\+dsdot (\begin{DoxyParamCaption}\item[{X const \&}]{x}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+dsdot.\+hpp$>$}
+
+The products and their sum are computed in {\ttfamily double}.
+
+{\ttfamily x} and {\ttfamily y} have the same size.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X,\ str\textcolor{keywordtype}{id}ed\_vector\ Y>\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303_gab27a6f7330339afe49ae22abf8348303}{dsdot}}(X\ \textcolor{keyword}{const}\&\ x,\ Y\ \textcolor{keyword}{const}\&\ y);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}, {\ttfamily y}:\+ vectors of {\ttfamily float} to multiply.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+$\sum_i x_i\,y_i$, and zero for empty vectors.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Compute\ a\ dot\ product\ of\ float\ vectors\ in\ double"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<float>\ x\ =\ \{1,\ 2,\ 3\},\ y\ =\ \{4,\ 5,\ 6\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ result\ is\ a\ double,\ accumulated\ in\ double}}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ d\ =\ \doxymbox{\hyperlink{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303_gab27a6f7330339afe49ae22abf8348303}{mbs::dsdot}}(std::span(x),\ std::span(y));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(d,\ 32.);}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

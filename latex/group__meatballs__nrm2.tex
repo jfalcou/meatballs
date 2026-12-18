@@ -1,0 +1,88 @@
+\doxysubsection{mbs::\+nrm2 }
+\hypertarget{group__meatballs__nrm2}{}\label{group__meatballs__nrm2}\index{mbs::nrm2@{mbs::nrm2}}
+
+
+Computes the Euclidean norm of a vector.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X$>$ }\\\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{mbs::\+nrm2}} (X const \&x) noexcept
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Computes the Euclidean norm of a vector. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__nrm2_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}\index{mbs::nrm2@{mbs::nrm2}!nrm2@{nrm2}}
+\index{nrm2@{nrm2}!mbs::nrm2@{mbs::nrm2}}
+\doxysubsubsubsection{\texorpdfstring{nrm2()}{nrm2()}}
+{\footnotesize\ttfamily \label{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef} 
+template$<$strided\+\_\+vector X$>$ \\
+\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ mbs::\+nrm2 (\begin{DoxyParamCaption}\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+nrm2.\+hpp$>$}
+
+The sum of the squares does not overflow for a vector of finite elements. For {\ttfamily float}, it is computed in {\ttfamily double}. For {\ttfamily double}, it is split into three sums, of the small, medium, and large magnitudes, each scaled by a power of 2, as in the reference BLAS since LAPACK 3.\+10.
+
+The result is NaN when an element is NaN, and infinite when an element is infinite and none is NaN.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X>\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{nrm2}}(X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}:\+ vector to measure.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+$\sqrt{\sum_i x_i^2}$, and zero for an empty vector.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Compute\ the\ length\ of\ the\ vector\ (3,\ 4)"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{3,\ 4\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(\doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{mbs::nrm2}}(std::span(x)),\ 5.);}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

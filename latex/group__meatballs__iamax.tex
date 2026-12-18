@@ -1,0 +1,88 @@
+\doxysubsection{mbs::\+iamax }
+\hypertarget{group__meatballs__iamax}{}\label{group__meatballs__iamax}\index{mbs::iamax@{mbs::iamax}}
+
+
+Finds the element of largest absolute value in a vector.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X$>$ }\\std::\+ptrdiff\+\_\+t \doxymbox{\hyperlink{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a_gaec6f420392bec52f9fba74ca055a779a}{mbs::\+iamax}} (X const \&x) noexcept
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Finds the element of largest absolute value in a vector. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__iamax_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a_gaec6f420392bec52f9fba74ca055a779a}\index{mbs::iamax@{mbs::iamax}!iamax@{iamax}}
+\index{iamax@{iamax}!mbs::iamax@{mbs::iamax}}
+\doxysubsubsubsection{\texorpdfstring{iamax()}{iamax()}}
+{\footnotesize\ttfamily \label{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a_gaec6f420392bec52f9fba74ca055a779a} 
+template$<$strided\+\_\+vector X$>$ \\
+std::\+ptrdiff\+\_\+t mbs::\+iamax (\begin{DoxyParamCaption}\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+iamax.\+hpp$>$}
+
+When the vector has a NaN element, the result is the index of the first one.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X>\ std::ptrdiff\_t\ \doxymbox{\hyperlink{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a_gaec6f420392bec52f9fba74ca055a779a}{iamax}}(X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}:\+ vector to search.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+Index from zero of the first element of largest absolute value, and zero for an empty vector.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Find\ the\ first\ element\ of\ largest\ magnitude"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ -\/7,\ 7,\ 3\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ -\/7\ and\ 7\ tie,\ and\ the\ first\ of\ them\ wins}}
+\DoxyCodeLine{\ \ TTS\_EQUAL(\doxymbox{\hyperlink{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a_gaec6f420392bec52f9fba74ca055a779a}{mbs::iamax}}(std::span(x)),\ std::ptrdiff\_t\ \{1\});}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

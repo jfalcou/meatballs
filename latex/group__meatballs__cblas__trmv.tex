@@ -1,0 +1,35 @@
+\doxysubsection{mbs::\+cblas::\+strmv, mbs::\+cblas::\+dtrmv }
+\hypertarget{group__meatballs__cblas__trmv}{}\label{group__meatballs__cblas__trmv}\index{mbs::cblas::strmv, mbs::cblas::dtrmv@{mbs::cblas::strmv, mbs::cblas::dtrmv}}
+
+
+CBLAS form of \doxylink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}{mbs::\+trmv}.  
+
+
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{group__meatballs__cblas__trmv_gae8cdcadd067667c71964af8266732b5f_gae8cdcadd067667c71964af8266732b5f}{mbs::\+cblas::\+strmv}} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{uplo}} u, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}} t, \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b}{diag}} d, int n, float const \texorpdfstring{$\ast$}{*}a, int lda, float \texorpdfstring{$\ast$}{*}x, int incx)
+\item 
+\Hypertarget{group__meatballs__cblas__trmv_gacd76165e68d77315e254d9cf709c3fc8}\label{group__meatballs__cblas__trmv_gacd76165e68d77315e254d9cf709c3fc8} 
+void {\bfseries mbs::\+cblas::\+dtrmv} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{uplo}} u, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}} t, \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b}{diag}} d, int n, double const \texorpdfstring{$\ast$}{*}a, int lda, double \texorpdfstring{$\ast$}{*}x, int incx)
+\begin{DoxyCompactList}\small\item\em Form on {\ttfamily double}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+CBLAS form of \doxylink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}{mbs::\+trmv}. 
+
+{\ttfamily \doxylink{group__meatballs__cblas__trmv_gae8cdcadd067667c71964af8266732b5f_gae8cdcadd067667c71964af8266732b5f}{strmv}} and {\ttfamily \doxylink{group__meatballs__cblas__trmv_gacd76165e68d77315e254d9cf709c3fc8}{dtrmv}} take the arguments of {\ttfamily cblas\+\_\+strmv} and {\ttfamily cblas\+\_\+dtrmv}, and call \doxylink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}{mbs::\+trmv} on the views they describe. 
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__cblas__trmv_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__cblas__trmv_gae8cdcadd067667c71964af8266732b5f_gae8cdcadd067667c71964af8266732b5f}\index{mbs::cblas::strmv, mbs::cblas::dtrmv@{mbs::cblas::strmv, mbs::cblas::dtrmv}!strmv@{strmv}}
+\index{strmv@{strmv}!mbs::cblas::strmv, mbs::cblas::dtrmv@{mbs::cblas::strmv, mbs::cblas::dtrmv}}
+\doxysubsubsubsection{\texorpdfstring{strmv()}{strmv()}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas__trmv_gae8cdcadd067667c71964af8266732b5f_gae8cdcadd067667c71964af8266732b5f} 
+void mbs::\+cblas::\+strmv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}}}]{o}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{uplo}}}]{u}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}}}]{t}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b}{diag}}}]{d}{, }\item[{int}]{n}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{int}]{lda}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{x}{, }\item[{int}]{incx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+cblas.\+hpp$>$}
+
+Form on {\ttfamily float} 

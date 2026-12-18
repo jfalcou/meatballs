@@ -1,0 +1,22 @@
+\doxysection{mbs::\+writable\+\_\+matrix Concept Reference}
+\hypertarget{conceptmbs_1_1writable__matrix}{}\label{conceptmbs_1_1writable__matrix}\index{mbs::writable\_matrix@{mbs::writable\_matrix}}
+
+
+An \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix} whose elements can be written.  
+
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+concepts.\+hpp$>$}
+
+\doxysubsection{Concept definition}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ M>}
+\DoxyCodeLine{\ \ \textcolor{keyword}{concept\ }\doxymbox{\hyperlink{conceptmbs_1_1writable__matrix}{writable\_matrix}}\ =\ \doxymbox{\hyperlink{conceptmbs_1_1strided__matrix}{strided\_matrix<M>}}\ \&\&\ !std::is\_const\_v<element\_t<M>>}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Detailed Description}
+An \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix} whose elements can be written. 

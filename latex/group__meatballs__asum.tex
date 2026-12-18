@@ -1,0 +1,84 @@
+\doxysubsection{mbs::\+asum }
+\hypertarget{group__meatballs__asum}{}\label{group__meatballs__asum}\index{mbs::asum@{mbs::asum}}
+
+
+Computes the sum of the absolute values of a vector.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X$>$ }\\\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ \doxymbox{\hyperlink{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea_ga2d614cad1e6415bdd871c74074ebcaea}{mbs::\+asum}} (X const \&x) noexcept
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Computes the sum of the absolute values of a vector. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__asum_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea_ga2d614cad1e6415bdd871c74074ebcaea}\index{mbs::asum@{mbs::asum}!asum@{asum}}
+\index{asum@{asum}!mbs::asum@{mbs::asum}}
+\doxysubsubsubsection{\texorpdfstring{asum()}{asum()}}
+{\footnotesize\ttfamily \label{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea_ga2d614cad1e6415bdd871c74074ebcaea} 
+template$<$strided\+\_\+vector X$>$ \\
+\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ mbs::\+asum (\begin{DoxyParamCaption}\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+asum.\+hpp$>$}
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X>\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ \doxymbox{\hyperlink{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea_ga2d614cad1e6415bdd871c74074ebcaea}{asum}}(X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}:\+ vector to sum.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+$\sum_i |x_i|$, and zero for an empty vector.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Sum\ the\ absolute\ values\ of\ a\ vector"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ -\/2,\ 3\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(\doxymbox{\hyperlink{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea_ga2d614cad1e6415bdd871c74074ebcaea}{mbs::asum}}(std::span(x)),\ 6.);}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

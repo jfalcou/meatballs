@@ -1,0 +1,100 @@
+\doxysubsection{mbs::\+spmv }
+\hypertarget{group__meatballs__spmv}{}\label{group__meatballs__spmv}\index{mbs::spmv@{mbs::spmv}}
+
+
+Multiplies a vector by a symmetric packed matrix.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e_gaa29bee650cbd798373b1e2bc2011b99e}{mbs::\+spmv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Multiplies a vector by a symmetric packed matrix. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__spmv_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e_gaa29bee650cbd798373b1e2bc2011b99e}\index{mbs::spmv@{mbs::spmv}!spmv@{spmv}}
+\index{spmv@{spmv}!mbs::spmv@{mbs::spmv}}
+\doxysubsubsubsection{\texorpdfstring{spmv()}{spmv()}}
+{\footnotesize\ttfamily \label{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e_gaa29bee650cbd798373b1e2bc2011b99e} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+spmv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{beta}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level2/\+spmv.\+hpp$>$}
+
+Computes $y \leftarrow \alpha A x + \beta y$ for the symmetric matrix $A$ given by its packed triangle {\ttfamily a}.
+
+The routine reads the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a view built by \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}, and no element outside it. The packed storage contains the columns of the triangle one after the other, or its rows in a row-\/major order, which makes n(n + 1)/\+2 elements for an n by n matrix.
+
+When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily a} nor {\ttfamily x}.
+
+When {\ttfamily beta} is zero, the routine does not read the initial content of {\ttfamily y}.
+
+The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matrix.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ str\textcolor{keywordtype}{id}ed\_vector\ X,\ writable\_vector\ Y>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e_gaa29bee650cbd798373b1e2bc2011b99e}{spmv}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ beta,}
+\DoxyCodeLine{\ \ \ \ Y\ \textcolor{keyword}{const}\&\ y);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A x$.
+\item {\ttfamily a}:\+ triangle of the packed matrix built by \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}.
+\item {\ttfamily x}:\+ vector to multiply.
+\item {\ttfamily beta}:\+ scale of {\ttfamily y}.
+\item {\ttfamily y}:\+ vector to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ vector\ by\ a\ symmetric\ packed\ matrix"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ lower\ triangle\ of\ [[2,\ 1],\ [1,\ 3]],\ packed\ column\ by\ column}}
+\DoxyCodeLine{\ \ std::vector<double>\ ap\ =\ \{2,\ 1,\ 3\};}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ \ =\ \{1,\ 1\},\ y(2);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e_gaa29bee650cbd798373b1e2bc2011b99e}{mbs::spmv}}(1.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(\doxymbox{\hyperlink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::packed}}(ap.data(),\ 2)),\ std::span(x),\ 0.,\ std::span(y));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{3,\ 4\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

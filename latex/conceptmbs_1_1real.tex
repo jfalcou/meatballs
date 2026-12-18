@@ -1,0 +1,23 @@
+\doxysection{mbs::\+real Concept Reference}
+\hypertarget{conceptmbs_1_1real}{}\label{conceptmbs_1_1real}\index{mbs::real@{mbs::real}}
+
+
+An element type of the routines, {\ttfamily float} or {\ttfamily double}, possibly {\ttfamily const}.  
+
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+concepts.\+hpp$>$}
+
+\doxysubsection{Concept definition}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{\ \ \textcolor{keyword}{concept\ }\doxymbox{\hyperlink{conceptmbs_1_1real}{real}}\ =}
+\DoxyCodeLine{\ \ \ \ \ \ std::same\_as<std::remove\_const\_t<T>,\ \textcolor{keywordtype}{float}>\ ||\ std::same\_as<std::remove\_const\_t<T>,\ \textcolor{keywordtype}{double}>}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Detailed Description}
+An element type of the routines, {\ttfamily float} or {\ttfamily double}, possibly {\ttfamily const}. 

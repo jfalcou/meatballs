@@ -1,0 +1,98 @@
+\doxysubsection{mbs::\+gemv }
+\hypertarget{group__meatballs__gemv}{}\label{group__meatballs__gemv}\index{mbs::gemv@{mbs::gemv}}
+
+
+Multiplies a vector by a general matrix.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+matrix M, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{mbs::\+gemv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, M const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Multiplies a vector by a general matrix. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__gemv_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}\index{mbs::gemv@{mbs::gemv}!gemv@{gemv}}
+\index{gemv@{gemv}!mbs::gemv@{mbs::gemv}}
+\doxysubsubsubsection{\texorpdfstring{gemv()}{gemv()}}
+{\footnotesize\ttfamily \label{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c} 
+template$<$strided\+\_\+matrix M, strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+gemv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{M const \&}]{a}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{beta}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level2/\+gemv.\+hpp$>$}
+
+Computes $y \leftarrow \alpha A x + \beta y$, where $A$ is the $m \times n$ matrix {\ttfamily a}, and {\ttfamily mbs::\+transpose(a)} gives $A^T$.
+
+When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily a} nor {\ttfamily x}.
+
+When {\ttfamily beta} is zero, the routine does not read the initial content of {\ttfamily y}.
+
+{\ttfamily x} has $n$ elements, and {\ttfamily y} has $m$.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ M,\ str\textcolor{keywordtype}{id}ed\_vector\ X,\ writable\_vector\ Y>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{gemv}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ M\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ beta,\ Y\ \textcolor{keyword}{const}\&\ y);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A x$.
+\item {\ttfamily a}:\+ matrix.
+\item {\ttfamily x}:\+ vector to multiply.
+\item {\ttfamily beta}:\+ scale of {\ttfamily y}.
+\item {\ttfamily y}:\+ vector to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ vector\ by\ a\ matrix\ stored\ by\ rows"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\};}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ x\ =\ \{1,\ 1,\ 1\},\ y(2);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ 2\ by\ 3\ matrix\ is\ stored\ row\ by\ row}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{mbs::gemv}}(1.,\ A,\ std::span(x),\ 0.,\ std::span(y));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{6,\ 15\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

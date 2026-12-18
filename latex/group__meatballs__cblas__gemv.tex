@@ -1,0 +1,35 @@
+\doxysubsection{mbs::\+cblas::\+sgemv, mbs::\+cblas::\+dgemv }
+\hypertarget{group__meatballs__cblas__gemv}{}\label{group__meatballs__cblas__gemv}\index{mbs::cblas::sgemv, mbs::cblas::dgemv@{mbs::cblas::sgemv, mbs::cblas::dgemv}}
+
+
+CBLAS form of \doxylink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{mbs::\+gemv}.  
+
+
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{group__meatballs__cblas__gemv_gac094a60f66e90df657510ccc7c40c4de_gac094a60f66e90df657510ccc7c40c4de}{mbs::\+cblas::\+sgemv}} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}} t, int m, int n, float alpha, float const \texorpdfstring{$\ast$}{*}a, int lda, float const \texorpdfstring{$\ast$}{*}x, int incx, float beta, float \texorpdfstring{$\ast$}{*}y, int incy)
+\item 
+\Hypertarget{group__meatballs__cblas__gemv_gaec0440cbad9c54b92b04c6cf0a77b48c}\label{group__meatballs__cblas__gemv_gaec0440cbad9c54b92b04c6cf0a77b48c} 
+void {\bfseries mbs::\+cblas::\+dgemv} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}} t, int m, int n, double alpha, double const \texorpdfstring{$\ast$}{*}a, int lda, double const \texorpdfstring{$\ast$}{*}x, int incx, double beta, double \texorpdfstring{$\ast$}{*}y, int incy)
+\begin{DoxyCompactList}\small\item\em Form on {\ttfamily double}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+CBLAS form of \doxylink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{mbs::\+gemv}. 
+
+{\ttfamily \doxylink{group__meatballs__cblas__gemv_gac094a60f66e90df657510ccc7c40c4de_gac094a60f66e90df657510ccc7c40c4de}{sgemv}} and {\ttfamily \doxylink{group__meatballs__cblas__gemv_gaec0440cbad9c54b92b04c6cf0a77b48c}{dgemv}} take the arguments of {\ttfamily cblas\+\_\+sgemv} and {\ttfamily cblas\+\_\+dgemv}, and call \doxylink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{mbs::\+gemv} on the views they describe. 
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__cblas__gemv_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__cblas__gemv_gac094a60f66e90df657510ccc7c40c4de_gac094a60f66e90df657510ccc7c40c4de}\index{mbs::cblas::sgemv, mbs::cblas::dgemv@{mbs::cblas::sgemv, mbs::cblas::dgemv}!sgemv@{sgemv}}
+\index{sgemv@{sgemv}!mbs::cblas::sgemv, mbs::cblas::dgemv@{mbs::cblas::sgemv, mbs::cblas::dgemv}}
+\doxysubsubsubsection{\texorpdfstring{sgemv()}{sgemv()}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas__gemv_gac094a60f66e90df657510ccc7c40c4de_gac094a60f66e90df657510ccc7c40c4de} 
+void mbs::\+cblas::\+sgemv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}}}]{o}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}}}]{t}{, }\item[{int}]{m}{, }\item[{int}]{n}{, }\item[{float}]{alpha}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{int}]{lda}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{x}{, }\item[{int}]{incx}{, }\item[{float}]{beta}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{y}{, }\item[{int}]{incy}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+cblas.\+hpp$>$}
+
+Form on {\ttfamily float} 

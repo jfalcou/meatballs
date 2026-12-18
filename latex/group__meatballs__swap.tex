@@ -1,0 +1,85 @@
+\doxysubsection{mbs::\+swap }
+\hypertarget{group__meatballs__swap}{}\label{group__meatballs__swap}\index{mbs::swap@{mbs::swap}}
+
+
+Exchanges the elements of two vectors.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$writable\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96}{mbs::\+swap}} (X const \&x, Y const \&y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Exchanges the elements of two vectors. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__swap_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96}\index{mbs::swap@{mbs::swap}!swap@{swap}}
+\index{swap@{swap}!mbs::swap@{mbs::swap}}
+\doxysubsubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96} 
+template$<$writable\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+swap (\begin{DoxyParamCaption}\item[{X const \&}]{x}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+swap.\+hpp$>$}
+
+{\ttfamily x} and {\ttfamily y} have the same size.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<writable\_vector\ X,\ writable\_vector\ Y>\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96}{swap}}(X\ \textcolor{keyword}{const}\&\ x,\ Y\ \textcolor{keyword}{const}\&\ y);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}, {\ttfamily y}:\+ vectors to exchange.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Exchange\ two\ vectors"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2\},\ y\ =\ \{3,\ 4\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96}{mbs::swap}}(std::span(x),\ std::span(y));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{3,\ 4\}));}
+\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{1,\ 2\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

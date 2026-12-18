@@ -1,0 +1,87 @@
+\doxysubsection{mbs::\+dot }
+\hypertarget{group__meatballs__dot}{}\label{group__meatballs__dot}\index{mbs::dot@{mbs::dot}}
+
+
+Computes the dot product of two vectors.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector X, strided\+\_\+vector Y$>$ }\\\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ \doxymbox{\hyperlink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6}{mbs::\+dot}} (X const \&x, Y const \&y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Computes the dot product of two vectors. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__dot_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6}\index{mbs::dot@{mbs::dot}!dot@{dot}}
+\index{dot@{dot}!mbs::dot@{mbs::dot}}
+\doxysubsubsubsection{\texorpdfstring{dot()}{dot()}}
+{\footnotesize\ttfamily \label{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6} 
+template$<$strided\+\_\+vector X, strided\+\_\+vector Y$>$ \\
+\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ mbs::\+dot (\begin{DoxyParamCaption}\item[{X const \&}]{x}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level1/\+dot.\+hpp$>$}
+
+{\ttfamily x} and {\ttfamily y} have the same size.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X,\ str\textcolor{keywordtype}{id}ed\_vector\ Y>}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ \doxymbox{\hyperlink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6}{dot}}(X\ \textcolor{keyword}{const}\&\ x,\ Y\ \textcolor{keyword}{const}\&\ y);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily x}, {\ttfamily y}:\+ vectors to multiply.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+$\sum_i x_i\,y_i$, and zero for empty vectors.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Compute\ a\ dot\ product"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2,\ 3\},\ y\ =\ \{4,\ 5,\ 6\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(\doxymbox{\hyperlink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6}{mbs::dot}}(std::span(x),\ std::span(y)),\ 32.);}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 
