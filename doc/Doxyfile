@@ -1,10 +1,10 @@
 ##======================================================================================================================
-##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  MEATBALLS - Algebra simple as 1, 2, 3
 ##  Copyright : MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
-PROJECT_BRIEF          = "BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP"
+PROJECT_BRIEF          = "Algebra simple as 1, 2, 3"
 
 ## What to read, and where the @include of a snippet looks for its file
 INPUT                  = ../include .

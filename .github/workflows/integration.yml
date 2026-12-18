@@ -1,5 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  MEATBALLS - Algebra simple as 1, 2, 3
 ##  Copyright : MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
@@ -34,13 +34,23 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      - name: Fetch copacabana at its pin
+      - name: Fetch copacabana, TTS and EVE at their pins, and install TTS and EVE
         shell: bash
         run: |
           copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
-          test -n "$copa"
+          tts=$(sed -n '/NAME TTS/,/)/s/.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
+          eve=$(sed -n '/NAME EVE/,/)/s/.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
+          test -n "$copa" && test -n "$tts" && test -n "$eve"
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
+          git clone --quiet https://github.com/jfalcou/tts deps/tts
+          git -C deps/tts checkout --quiet "$tts"
+          cmake -S deps/tts -B deps/tts/build -G Ninja -DTTS_BUILD_TEST=OFF -DTTS_BUILD_DOCUMENTATION=OFF -DTTS_QUIET=ON
+          cmake --install deps/tts/build --prefix "$PWD/deps/prefix"
+          git clone --quiet https://github.com/jfalcou/eve deps/eve
+          git -C deps/eve checkout --quiet "$eve"
+          cmake -S deps/eve -B deps/eve/build -G Ninja -DEVE_BUILD_TEST=OFF -DEVE_BUILD_BENCHMARKS=OFF -DEVE_BUILD_DOCUMENTATION=OFF
+          cmake --install deps/eve/build --prefix "$PWD/deps/prefix"
 
       - name: Configure with the dependencies from the environment
         shell: bash

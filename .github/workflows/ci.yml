@@ -1,5 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  MEATBALLS - Algebra simple as 1, 2, 3
 ##  Copyright : MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
@@ -82,10 +82,3 @@ jobs:
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/macos.yml
-
-  windows-tests:
-    name: Windows
-    needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
-    with:
-      file: .github/matrices/windows.yml

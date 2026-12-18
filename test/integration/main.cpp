@@ -1,6 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+  MEATBALLS - Algebra simple as 1, 2, 3
   Copyright : MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
@@ -16,7 +16,7 @@
 int main()
 {
   std::cout << "meatballs ";
-  std::cout << meatballs::version << "\n";
+  std::cout << mbs::version << "\n";
 
-  return meatballs::version.empty() ? 1 : 0;
+  return mbs::version.empty() ? 1 : 0;
 }

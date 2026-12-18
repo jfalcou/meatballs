@@ -6,7 +6,7 @@
     "patch": 0
   },
   "vendor": {
-    "copyright": "MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP: MEATBALLS Project Contributors",
+    "copyright": "MEATBALLS - Algebra simple as 1, 2, 3: MEATBALLS Project Contributors",
     "license": "BSL-1.0",
     "url": "https://github.com/jfalcou/meatballs"
   },
@@ -95,6 +95,26 @@
       }
     },
     {
+      "name": "gcc-bench",
+      "inherits": [
+        "unix-base"
+      ],
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_CXX_FLAGS": "-mavx2 -mfma"
+      }
+    },
+    {
+      "name": "clang-bench",
+      "inherits": [
+        "unix-base"
+      ],
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_CXX_FLAGS": "-mavx2 -mfma"
+      }
+    },
+    {
       "name": "clang-macos",
       "inherits": [
         "unix-base"
@@ -172,6 +192,16 @@
       "configurePreset": "clang"
     },
     {
+      "name": "gcc-bench",
+      "inherits": "base-build",
+      "configurePreset": "gcc-bench"
+    },
+    {
+      "name": "clang-bench",
+      "inherits": "base-build",
+      "configurePreset": "clang-bench"
+    },
+    {
       "name": "gcc-sanitize",
       "inherits": "base-build",
       "configurePreset": "gcc-sanitize"
@@ -230,6 +260,16 @@
       "name": "clang",
       "inherits": "base-test",
       "configurePreset": "clang"
+    },
+    {
+      "name": "gcc-bench",
+      "inherits": "base-test",
+      "configurePreset": "gcc-bench"
+    },
+    {
+      "name": "clang-bench",
+      "inherits": "base-test",
+      "configurePreset": "clang-bench"
     },
     {
       "name": "gcc-sanitize",

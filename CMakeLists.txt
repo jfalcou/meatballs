@@ -1,5 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - BLAS levels 1, 2, and 3 in C++20, with EVE and OpenMP
+##  MEATBALLS - Algebra simple as 1, 2, 3
 ##  Copyright : MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
@@ -29,11 +29,13 @@ copa_add_option(MEATBALLS_ENABLE_SANITIZERS "Build tests with AddressSanitizer +
                 LABEL "Sanitizers")
 copa_add_option(MEATBALLS_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
 copa_add_option(MEATBALLS_COMPILE_COST "Measure what every test unit costs to compile" OFF LABEL "Compile cost")
+copa_add_option(MEATBALLS_USE_OPENMP "Run the routines on the threads of OpenMP" ON LABEL "OpenMP")
 copa_add_option(MEATBALLS_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF
                 LABEL "External dependencies")
 
 if(MEATBALLS_BUILD_TEST)
   include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
+  meatballs_get_package(TTS)
 endif()
 
 copa_show_options()
@@ -55,8 +57,16 @@ copa_setup_precommit_hooks(${QUIET_OPTION})
 copa_setup_install(
   LIBRARY meatballs
   FEATURES cxx_std_20
+  CONFIG ${PROJECT_SOURCE_DIR}/cmake/meatballs-config.cmake.in
   DOC ${PROJECT_SOURCE_DIR}/LICENSE.md
   INCLUDE ${PROJECT_SOURCE_DIR}/include/meatballs)
+
+target_link_libraries(meatballs_lib INTERFACE eve::eve)
+
+if(MEATBALLS_USE_OPENMP)
+  find_package(OpenMP REQUIRED COMPONENTS CXX)
+  target_link_libraries(meatballs_lib INTERFACE OpenMP::OpenMP_CXX)
+endif()
 
 ##======================================================================================================================
 ## Setup doxygen
