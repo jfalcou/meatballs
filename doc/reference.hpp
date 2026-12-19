@@ -41,6 +41,27 @@
 //======================================================================================================================
 
 //======================================================================================================================
+//! @defgroup meatballs_level3 BLAS level 3
+//! @brief Routines on matrices.
+//!
+//! A level 3 routine takes its general matrices as views that model mbs::strided_matrix, and a
+//! symmetric or triangular matrix as the triangle that mbs::lower or mbs::upper designates.
+//! mbs::transpose gives the transpose of a matrix or of a triangle, and mbs::unit_diagonal marks a
+//! triangle whose diagonal is made of ones.
+//!
+//! mbs::symm, mbs::trmm, and mbs::trsm multiply or solve on the left when the triangle comes before
+//! the general matrix in their arguments, and on the right when it comes after it. The sizes an
+//! entry states are preconditions, which @ref meatballs_assume "MEATBALLS_ASSUME" checks.
+//!
+//! @code
+//! std::vector<double> a = {1, 2, 3, 4}, b = {1, 0, 0, 1}, c(4);
+//! mbs::matrix_view const A(a.data(), 2, 2, mbs::layout::col_major);
+//! mbs::matrix_view const B(b.data(), 2, 2, mbs::layout::col_major);
+//! mbs::gemm(1., A, B, 0., mbs::matrix_view(c.data(), 2, 2, mbs::layout::col_major));
+//! @endcode
+//======================================================================================================================
+
+//======================================================================================================================
 //! @defgroup meatballs_cblas CBLAS interface
 //! @brief Functions with the argument lists of the CBLAS reference.
 //!

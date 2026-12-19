@@ -12,6 +12,7 @@
 #include <meatballs/configuration.hpp>
 #include <meatballs/level1.hpp>
 #include <meatballs/level2.hpp>
+#include <meatballs/level3.hpp>
 #include <meatballs/views.hpp>
 
 #include <string_view>

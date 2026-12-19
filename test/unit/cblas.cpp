@@ -28,11 +28,13 @@ namespace
   mbs::cblas::uplo       uplo(CBLAS_UPLO u) { return static_cast<mbs::cblas::uplo>(u); }
   mbs::cblas::transpose  trans(CBLAS_TRANSPOSE t) { return static_cast<mbs::cblas::transpose>(t); }
   mbs::cblas::diag       diag(CBLAS_DIAG d) { return static_cast<mbs::cblas::diag>(d); }
+  mbs::cblas::side       side(CBLAS_SIDE s) { return static_cast<mbs::cblas::side>(s); }
 
   constexpr CBLAS_ORDER  orders[]             = {CblasColMajor, CblasRowMajor};
   constexpr CBLAS_UPLO   parts[]              = {CblasLower, CblasUpper};
   constexpr CBLAS_TRANSPOSE           ops[]   = {CblasNoTrans, CblasTrans};
   constexpr CBLAS_DIAG                diags[] = {CblasNonUnit, CblasUnit};
+  constexpr CBLAS_SIDE                sides[] = {CblasLeft, CblasRight};
 
   template<typename T> std::vector<T> heavy(std::size_t size, int n, unsigned seed)
   {
@@ -283,4 +285,135 @@ TTS_CASE_TPL("Check the packed routines of mbs::cblas against the BLAS", float, 
               TTS_LESS_EQUAL(mbs_test::distance(v, vr), bound<T>(n));
             }
           }
+};
+
+TTS_CASE_TPL("Check the level 3 routines of mbs::cblas against the BLAS", float, double)
+<typename T>(tts::type<T>)
+{
+  for(auto o: orders)
+    for(auto t: ops)
+      for(int n: ns)
+      {
+        int const  m = n + 3, k = n + 5;
+        int const  ld = m + n + k + 2;
+        auto const a  = mbs_test::random<T>(std::size_t(ld) * (m + n + k) + 1, 16);
+        auto const b  = mbs_test::random<T>(std::size_t(ld) * (m + n + k) + 1, 17);
+        auto const c0 = mbs_test::random<T>(std::size_t(ld) * (m + n + k) + 1, 18);
+        auto       c = c0, cr = c0;
+
+        pick<T>(mbs::cblas::sgemm,
+                mbs::cblas::dgemm)(order(o),
+                                   trans(t),
+                                   trans(t == CblasNoTrans ? CblasTrans : CblasNoTrans),
+                                   m,
+                                   n,
+                                   k,
+                                   T(1.5),
+                                   a.data(),
+                                   ld,
+                                   b.data(),
+                                   ld,
+                                   T(0.5),
+                                   c.data(),
+                                   ld);
+        oracle::gemm(o,
+                     t,
+                     t == CblasNoTrans ? CblasTrans : CblasNoTrans,
+                     m,
+                     n,
+                     k,
+                     T(1.5),
+                     a.data(),
+                     ld,
+                     b.data(),
+                     ld,
+                     T(0.5),
+                     cr.data(),
+                     ld);
+        TTS_LESS_EQUAL(mbs_test::distance(c, cr), bound<T>(k));
+
+        for(auto u: parts)
+        {
+          c = c0, cr = c0;
+          pick<T>(mbs::cblas::ssyrk, mbs::cblas::dsyrk)(
+              order(o), uplo(u), trans(t), n, k, T(1.5), a.data(), ld, T(0.5), c.data(), ld);
+          oracle::syrk(o, u, t, n, k, T(1.5), a.data(), ld, T(0.5), cr.data(), ld);
+          TTS_LESS_EQUAL(mbs_test::distance(c, cr), bound<T>(k));
+
+          c = c0, cr = c0;
+          pick<T>(mbs::cblas::ssyr2k, mbs::cblas::dsyr2k)(order(o),
+                                                          uplo(u),
+                                                          trans(t),
+                                                          n,
+                                                          k,
+                                                          T(1.5),
+                                                          a.data(),
+                                                          ld,
+                                                          b.data(),
+                                                          ld,
+                                                          T(0.5),
+                                                          c.data(),
+                                                          ld);
+          oracle::syr2k(o, u, t, n, k, T(1.5), a.data(), ld, b.data(), ld, T(0.5), cr.data(), ld);
+          TTS_LESS_EQUAL(mbs_test::distance(c, cr), bound<T>(2 * k));
+
+          for(auto sd: sides)
+          {
+            int const na = sd == CblasLeft ? m : n;
+            c = c0, cr = c0;
+            pick<T>(mbs::cblas::ssymm, mbs::cblas::dsymm)(order(o),
+                                                          side(sd),
+                                                          uplo(u),
+                                                          m,
+                                                          n,
+                                                          T(1.5),
+                                                          a.data(),
+                                                          ld,
+                                                          b.data(),
+                                                          ld,
+                                                          T(0.5),
+                                                          c.data(),
+                                                          ld);
+            oracle::symm(o, sd, u, m, n, T(1.5), a.data(), ld, b.data(), ld, T(0.5), cr.data(), ld);
+            TTS_LESS_EQUAL(mbs_test::distance(c, cr), bound<T>(na));
+
+            auto h = heavy<T>(a.size(), na, 19);
+            for(int i = 0; i < na; ++i) h[ std::size_t(i) * (ld + 1) ] = T(2);
+            for(auto dg: diags)
+            {
+              c = c0, cr = c0;
+              pick<T>(mbs::cblas::strmm, mbs::cblas::dtrmm)(order(o),
+                                                            side(sd),
+                                                            uplo(u),
+                                                            trans(t),
+                                                            diag(dg),
+                                                            m,
+                                                            n,
+                                                            T(1.5),
+                                                            h.data(),
+                                                            ld,
+                                                            c.data(),
+                                                            ld);
+              oracle::trmm(o, sd, u, t, dg, m, n, T(1.5), h.data(), ld, cr.data(), ld);
+              TTS_LESS_EQUAL(mbs_test::distance(c, cr), bound<T>(na));
+
+              c = c0, cr = c0;
+              pick<T>(mbs::cblas::strsm, mbs::cblas::dtrsm)(order(o),
+                                                            side(sd),
+                                                            uplo(u),
+                                                            trans(t),
+                                                            diag(dg),
+                                                            m,
+                                                            n,
+                                                            T(1.5),
+                                                            h.data(),
+                                                            ld,
+                                                            c.data(),
+                                                            ld);
+              oracle::trsm(o, sd, u, t, dg, m, n, T(1.5), h.data(), ld, cr.data(), ld);
+              TTS_LESS_EQUAL(mbs_test::distance(c, cr), bound<T>(na));
+            }
+          }
+        }
+      }
 };

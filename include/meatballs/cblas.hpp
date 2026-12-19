@@ -9,6 +9,7 @@
 
 #include <meatballs/level1.hpp>
 #include <meatballs/level2.hpp>
+#include <meatballs/level3.hpp>
 #include <meatballs/views.hpp>
 
 #include <algorithm>
@@ -48,6 +49,13 @@ namespace mbs::cblas
   {
     non_unit = 131, //!< `CblasNonUnit`, the diagonal is read from memory
     unit     = 132  //!< `CblasUnit`, the diagonal is made of ones and is not read
+  };
+
+  //! @brief Side of a symmetric or triangular matrix in a product, with the values of `CBLAS_SIDE`
+  enum class side
+  {
+    left  = 141, //!< `CblasLeft`, the matrix multiplies from the left
+    right = 142  //!< `CblasRight`, the matrix multiplies from the right
   };
 
   //! @}
@@ -258,6 +266,133 @@ namespace mbs::cblas
     void trsv(order o, uplo u, transpose t, diag d, int n, T const* a, int lda, T* x, int ix)
     {
       tri(u, t, d, mat(o, a, n, n, lda), [ & ](auto A) { mbs::trsv(A, vec(x, n, ix)); });
+    }
+
+    template<typename T> constexpr auto operand(order o, transpose t, T* a, int m, int n, int lda)
+    {
+      return transposed(t) ? mbs::transpose(mat(o, a, n, m, lda)) : mat(o, a, m, n, lda);
+    }
+
+    template<typename T>
+    void gemm(order     o,
+              transpose ta,
+              transpose tb,
+              int       m,
+              int       n,
+              int       k,
+              T         alpha,
+              T const*  a,
+              int       lda,
+              T const*  b,
+              int       ldb,
+              T         beta,
+              T*        c,
+              int       ldc)
+    {
+      mbs::gemm(alpha,
+                operand(o, ta, a, m, k, lda),
+                operand(o, tb, b, k, n, ldb),
+                beta,
+                mat(o, c, m, n, ldc));
+    }
+
+    template<typename T>
+    void symm(order    o,
+              side     sd,
+              uplo     u,
+              int      m,
+              int      n,
+              T        alpha,
+              T const* a,
+              int      lda,
+              T const* b,
+              int      ldb,
+              T        beta,
+              T*       c,
+              int      ldc)
+    {
+      int const  na = sd == side::left ? m : n;
+      auto const B  = mat(o, b, m, n, ldb);
+      auto const C  = mat(o, c, m, n, ldc);
+      part(u,
+           mat(o, a, na, na, lda),
+           [ & ](auto A)
+           {
+             if(sd == side::left) mbs::symm(alpha, A, B, beta, C);
+             else mbs::symm(alpha, B, A, beta, C);
+           });
+    }
+
+    template<typename T>
+    void syrk(order     o,
+              uplo      u,
+              transpose t,
+              int       n,
+              int       k,
+              T         alpha,
+              T const*  a,
+              int       lda,
+              T         beta,
+              T*        c,
+              int       ldc)
+    {
+      auto const A = operand(o, t, a, n, k, lda);
+      part(u, mat(o, c, n, n, ldc), [ & ](auto C) { mbs::syrk(alpha, A, beta, C); });
+    }
+
+    template<typename T>
+    void syr2k(order     o,
+               uplo      u,
+               transpose t,
+               int       n,
+               int       k,
+               T         alpha,
+               T const*  a,
+               int       lda,
+               T const*  b,
+               int       ldb,
+               T         beta,
+               T*        c,
+               int       ldc)
+    {
+      auto const A = operand(o, t, a, n, k, lda);
+      auto const B = operand(o, t, b, n, k, ldb);
+      part(u, mat(o, c, n, n, ldc), [ & ](auto C) { mbs::syr2k(alpha, A, B, beta, C); });
+    }
+
+    template<bool Solve, typename T>
+    void triangular_mm(order     o,
+                       side      sd,
+                       uplo      u,
+                       transpose t,
+                       diag      d,
+                       int       m,
+                       int       n,
+                       T         alpha,
+                       T const*  a,
+                       int       lda,
+                       T*        b,
+                       int       ldb)
+    {
+      int const  na = sd == side::left ? m : n;
+      auto const B  = mat(o, b, m, n, ldb);
+      tri(u,
+          t,
+          d,
+          mat(o, a, na, na, lda),
+          [ & ](auto A)
+          {
+            if constexpr(Solve)
+            {
+              if(sd == side::left) mbs::trsm(alpha, A, B);
+              else mbs::trsm(alpha, B, A);
+            }
+            else
+            {
+              if(sd == side::left) mbs::trmm(alpha, A, B);
+              else mbs::trmm(alpha, B, A);
+            }
+          });
     }
     template<typename T>
     void tbsv(order o, uplo u, transpose t, diag d, int n, int k, T const* a, int lda, T* x, int ix)
@@ -1168,6 +1303,282 @@ namespace mbs::cblas
   inline double dsdot(int n, float const* x, int incx, float const* y, int incy) noexcept
   {
     return mbs::dsdot(detail::vec(x, n, incx), detail::vec(y, n, incy));
+  }
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_cblas_gemm mbs::cblas::sgemm, mbs::cblas::dgemm
+  //! @ingroup meatballs_cblas
+  //! @brief CBLAS form of mbs::gemm.
+  //!
+  //! `sgemm` and `dgemm` take the arguments of `cblas_sgemm` and `cblas_dgemm`, and call
+  //! mbs::gemm on the views they describe.
+  //================================================================================================
+  //! @ingroup meatballs_cblas_gemm
+  //! @{
+  //! Form on `float`
+  inline void sgemm(order        o,
+                    transpose    transa,
+                    transpose    transb,
+                    int          m,
+                    int          n,
+                    int          k,
+                    float        alpha,
+                    float const* a,
+                    int          lda,
+                    float const* b,
+                    int          ldb,
+                    float        beta,
+                    float*       c,
+                    int          ldc)
+  {
+    detail::gemm<float>(o, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+  }
+
+  //! Form on `double`
+  inline void dgemm(order         o,
+                    transpose     transa,
+                    transpose     transb,
+                    int           m,
+                    int           n,
+                    int           k,
+                    double        alpha,
+                    double const* a,
+                    int           lda,
+                    double const* b,
+                    int           ldb,
+                    double        beta,
+                    double*       c,
+                    int           ldc)
+  {
+    detail::gemm<double>(o, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+  }
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_cblas_symm mbs::cblas::ssymm, mbs::cblas::dsymm
+  //! @ingroup meatballs_cblas
+  //! @brief CBLAS form of mbs::symm.
+  //!
+  //! `ssymm` and `dsymm` take the arguments of `cblas_ssymm` and `cblas_dsymm`, and call
+  //! mbs::symm on the views they describe.
+  //================================================================================================
+  //! @ingroup meatballs_cblas_symm
+  //! @{
+  //! Form on `float`
+  inline void ssymm(order        o,
+                    side         s,
+                    uplo         u,
+                    int          m,
+                    int          n,
+                    float        alpha,
+                    float const* a,
+                    int          lda,
+                    float const* b,
+                    int          ldb,
+                    float        beta,
+                    float*       c,
+                    int          ldc)
+  {
+    detail::symm<float>(o, s, u, m, n, alpha, a, lda, b, ldb, beta, c, ldc);
+  }
+
+  //! Form on `double`
+  inline void dsymm(order         o,
+                    side          s,
+                    uplo          u,
+                    int           m,
+                    int           n,
+                    double        alpha,
+                    double const* a,
+                    int           lda,
+                    double const* b,
+                    int           ldb,
+                    double        beta,
+                    double*       c,
+                    int           ldc)
+  {
+    detail::symm<double>(o, s, u, m, n, alpha, a, lda, b, ldb, beta, c, ldc);
+  }
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_cblas_syrk mbs::cblas::ssyrk, mbs::cblas::dsyrk
+  //! @ingroup meatballs_cblas
+  //! @brief CBLAS form of mbs::syrk.
+  //!
+  //! `ssyrk` and `dsyrk` take the arguments of `cblas_ssyrk` and `cblas_dsyrk`, and call
+  //! mbs::syrk on the views they describe.
+  //================================================================================================
+  //! @ingroup meatballs_cblas_syrk
+  //! @{
+  //! Form on `float`
+  inline void ssyrk(order        o,
+                    uplo         u,
+                    transpose    t,
+                    int          n,
+                    int          k,
+                    float        alpha,
+                    float const* a,
+                    int          lda,
+                    float        beta,
+                    float*       c,
+                    int          ldc)
+  {
+    detail::syrk<float>(o, u, t, n, k, alpha, a, lda, beta, c, ldc);
+  }
+
+  //! Form on `double`
+  inline void dsyrk(order         o,
+                    uplo          u,
+                    transpose     t,
+                    int           n,
+                    int           k,
+                    double        alpha,
+                    double const* a,
+                    int           lda,
+                    double        beta,
+                    double*       c,
+                    int           ldc)
+  {
+    detail::syrk<double>(o, u, t, n, k, alpha, a, lda, beta, c, ldc);
+  }
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_cblas_syr2k mbs::cblas::ssyr2k, mbs::cblas::dsyr2k
+  //! @ingroup meatballs_cblas
+  //! @brief CBLAS form of mbs::syr2k.
+  //!
+  //! `ssyr2k` and `dsyr2k` take the arguments of `cblas_ssyr2k` and `cblas_dsyr2k`, and call
+  //! mbs::syr2k on the views they describe.
+  //================================================================================================
+  //! @ingroup meatballs_cblas_syr2k
+  //! @{
+  //! Form on `float`
+  inline void ssyr2k(order        o,
+                     uplo         u,
+                     transpose    t,
+                     int          n,
+                     int          k,
+                     float        alpha,
+                     float const* a,
+                     int          lda,
+                     float const* b,
+                     int          ldb,
+                     float        beta,
+                     float*       c,
+                     int          ldc)
+  {
+    detail::syr2k<float>(o, u, t, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+  }
+
+  //! Form on `double`
+  inline void dsyr2k(order         o,
+                     uplo          u,
+                     transpose     t,
+                     int           n,
+                     int           k,
+                     double        alpha,
+                     double const* a,
+                     int           lda,
+                     double const* b,
+                     int           ldb,
+                     double        beta,
+                     double*       c,
+                     int           ldc)
+  {
+    detail::syr2k<double>(o, u, t, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+  }
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_cblas_trmm mbs::cblas::strmm, mbs::cblas::dtrmm
+  //! @ingroup meatballs_cblas
+  //! @brief CBLAS form of mbs::trmm.
+  //!
+  //! `strmm` and `dtrmm` take the arguments of `cblas_strmm` and `cblas_dtrmm`, and call
+  //! mbs::trmm on the views they describe.
+  //================================================================================================
+  //! @ingroup meatballs_cblas_trmm
+  //! @{
+  //! Form on `float`
+  inline void strmm(order        o,
+                    side         s,
+                    uplo         u,
+                    transpose    t,
+                    diag         d,
+                    int          m,
+                    int          n,
+                    float        alpha,
+                    float const* a,
+                    int          lda,
+                    float*       b,
+                    int          ldb)
+  {
+    detail::triangular_mm<false, float>(o, s, u, t, d, m, n, alpha, a, lda, b, ldb);
+  }
+
+  //! Form on `double`
+  inline void dtrmm(order         o,
+                    side          s,
+                    uplo          u,
+                    transpose     t,
+                    diag          d,
+                    int           m,
+                    int           n,
+                    double        alpha,
+                    double const* a,
+                    int           lda,
+                    double*       b,
+                    int           ldb)
+  {
+    detail::triangular_mm<false, double>(o, s, u, t, d, m, n, alpha, a, lda, b, ldb);
+  }
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_cblas_trsm mbs::cblas::strsm, mbs::cblas::dtrsm
+  //! @ingroup meatballs_cblas
+  //! @brief CBLAS form of mbs::trsm.
+  //!
+  //! `strsm` and `dtrsm` take the arguments of `cblas_strsm` and `cblas_dtrsm`, and call
+  //! mbs::trsm on the views they describe.
+  //================================================================================================
+  //! @ingroup meatballs_cblas_trsm
+  //! @{
+  //! Form on `float`
+  inline void strsm(order        o,
+                    side         s,
+                    uplo         u,
+                    transpose    t,
+                    diag         d,
+                    int          m,
+                    int          n,
+                    float        alpha,
+                    float const* a,
+                    int          lda,
+                    float*       b,
+                    int          ldb)
+  {
+    detail::triangular_mm<true, float>(o, s, u, t, d, m, n, alpha, a, lda, b, ldb);
+  }
+
+  //! Form on `double`
+  inline void dtrsm(order         o,
+                    side          s,
+                    uplo          u,
+                    transpose     t,
+                    diag          d,
+                    int           m,
+                    int           n,
+                    double        alpha,
+                    double const* a,
+                    int           lda,
+                    double*       b,
+                    int           ldb)
+  {
+    detail::triangular_mm<true, double>(o, s, u, t, d, m, n, alpha, a, lda, b, ldb);
   }
   //! @}
 }

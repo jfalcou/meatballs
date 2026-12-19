@@ -103,6 +103,42 @@ namespace mbs::detail
     f(std::ptrdiff_t(0), n);
   }
 
+  inline void barrier(std::ptrdiff_t threads) noexcept
+  {
+#if defined(_OPENMP)
+    if(threads > 1)
+    {
+#pragma omp barrier
+    }
+#else
+    static_cast<void>(threads);
+#endif
+  }
+
+  template<typename F> void team(std::ptrdiff_t threads, F const& f)
+  {
+#if defined(_OPENMP)
+    if(threads > 1)
+    {
+#pragma omp parallel num_threads(int(threads))
+      f(std::ptrdiff_t(omp_get_thread_num()), std::ptrdiff_t(omp_get_num_threads()));
+      return;
+    }
+#else
+    static_cast<void>(threads);
+#endif
+    f(std::ptrdiff_t(0), std::ptrdiff_t(1));
+  }
+
+  inline std::ptrdiff_t max_threads() noexcept
+  {
+#if defined(_OPENMP)
+    return omp_get_max_threads();
+#else
+    return 1;
+#endif
+  }
+
   template<typename F> void blocked(std::ptrdiff_t n, F const& f) noexcept
   {
     split<64>(n >= vector_threshold, n, f);

@@ -351,6 +351,121 @@ namespace oracle
     if constexpr(std::same_as<T, float>) cblas_sspr2(o, u, n, al, x, ix, y, iy, ap);
     else cblas_dspr2(o, u, n, al, x, ix, y, iy, ap);
   }
+
+  inline CBLAS_SIDE side(bool right) { return right ? CblasRight : CblasLeft; }
+
+  template<typename T>
+  void gemm(CBLAS_ORDER     o,
+            CBLAS_TRANSPOSE ta,
+            CBLAS_TRANSPOSE tb,
+            int             m,
+            int             n,
+            int             k,
+            T               al,
+            T const*        a,
+            int             lda,
+            T const*        b,
+            int             ldb,
+            T               be,
+            T*              c,
+            int             ldc)
+  {
+    if constexpr(std::same_as<T, float>)
+      cblas_sgemm(o, ta, tb, m, n, k, al, a, lda, b, ldb, be, c, ldc);
+    else cblas_dgemm(o, ta, tb, m, n, k, al, a, lda, b, ldb, be, c, ldc);
+  }
+
+  template<typename T>
+  void symm(CBLAS_ORDER o,
+            CBLAS_SIDE  s,
+            CBLAS_UPLO  u,
+            int         m,
+            int         n,
+            T           al,
+            T const*    a,
+            int         lda,
+            T const*    b,
+            int         ldb,
+            T           be,
+            T*          c,
+            int         ldc)
+  {
+    if constexpr(std::same_as<T, float>) cblas_ssymm(o, s, u, m, n, al, a, lda, b, ldb, be, c, ldc);
+    else cblas_dsymm(o, s, u, m, n, al, a, lda, b, ldb, be, c, ldc);
+  }
+
+  template<typename T>
+  void syrk(CBLAS_ORDER     o,
+            CBLAS_UPLO      u,
+            CBLAS_TRANSPOSE t,
+            int             n,
+            int             k,
+            T               al,
+            T const*        a,
+            int             lda,
+            T               be,
+            T*              c,
+            int             ldc)
+  {
+    if constexpr(std::same_as<T, float>) cblas_ssyrk(o, u, t, n, k, al, a, lda, be, c, ldc);
+    else cblas_dsyrk(o, u, t, n, k, al, a, lda, be, c, ldc);
+  }
+
+  template<typename T>
+  void syr2k(CBLAS_ORDER     o,
+             CBLAS_UPLO      u,
+             CBLAS_TRANSPOSE t,
+             int             n,
+             int             k,
+             T               al,
+             T const*        a,
+             int             lda,
+             T const*        b,
+             int             ldb,
+             T               be,
+             T*              c,
+             int             ldc)
+  {
+    if constexpr(std::same_as<T, float>)
+      cblas_ssyr2k(o, u, t, n, k, al, a, lda, b, ldb, be, c, ldc);
+    else cblas_dsyr2k(o, u, t, n, k, al, a, lda, b, ldb, be, c, ldc);
+  }
+
+  template<typename T>
+  void trmm(CBLAS_ORDER     o,
+            CBLAS_SIDE      s,
+            CBLAS_UPLO      u,
+            CBLAS_TRANSPOSE t,
+            CBLAS_DIAG      d,
+            int             m,
+            int             n,
+            T               al,
+            T const*        a,
+            int             lda,
+            T*              b,
+            int             ldb)
+  {
+    if constexpr(std::same_as<T, float>) cblas_strmm(o, s, u, t, d, m, n, al, a, lda, b, ldb);
+    else cblas_dtrmm(o, s, u, t, d, m, n, al, a, lda, b, ldb);
+  }
+
+  template<typename T>
+  void trsm(CBLAS_ORDER     o,
+            CBLAS_SIDE      s,
+            CBLAS_UPLO      u,
+            CBLAS_TRANSPOSE t,
+            CBLAS_DIAG      d,
+            int             m,
+            int             n,
+            T               al,
+            T const*        a,
+            int             lda,
+            T*              b,
+            int             ldb)
+  {
+    if constexpr(std::same_as<T, float>) cblas_strsm(o, s, u, t, d, m, n, al, a, lda, b, ldb);
+    else cblas_dtrsm(o, s, u, t, d, m, n, al, a, lda, b, ldb);
+  }
 }
 
 namespace mbs_test
