@@ -40,28 +40,7 @@ jobs:
 
       - name: Run Benchmarks
         shell: bash
-        env:
-          PRESET: ${{ matrix.compiler.preset }}
-        run: |
-          out="benchmarks-${{ matrix.compiler.name }}.md"
-          {
-            echo "# Benchmarks, ${{ matrix.compiler.name }}"
-            echo
-            echo "Run on a shared runner with hardware counters unavailable, so cycle and"
-            echo "instruction columns read zero and the rest is indicative, not a measurement."
-            echo
-          } > "$out"
-
-          status=0
-          count=0
-          while IFS= read -r -d '' exe; do
-            count=$((count + 1))
-            echo "## $(basename "$exe" .exe)" >> "$out"
-            "$exe" >> "$out" 2>&1 || { echo "> this one failed to run" >> "$out"; status=1; }
-          done < <(find "build/$PRESET/benchmarks/Release" -name 'benchmarks.*.exe' -type f -print0 | sort -z)
-
-          cat "$out" >> "$GITHUB_STEP_SUMMARY"
-          test "$count" -gt 0 && exit $status
+        run: .github/scripts/run-benchmarks.sh ${{ matrix.compiler.name }} build/${{ matrix.compiler.preset }}
 
       - name: Upload the aggregated output
         if: always()
@@ -69,3 +48,35 @@ jobs:
         with:
           name: benchmarks-${{ matrix.compiler.name }}
           path: benchmarks-${{ matrix.compiler.name }}.md
+
+  neon:
+    name: gcc, NEON
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Install the compiler and OpenBLAS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-14 ninja-build libopenblas-dev
+
+      - name: Configure CMake and Build
+        uses: jfalcou/copacabana/.github/actions/config@3e327595d3ab57218ac786f7fe53317da0a4f33d
+        with:
+          config: Release
+          preset: gcc
+          targets: meatballs-bench
+          cmake-args: -DCMAKE_CXX_COMPILER=g++-14 -DCMAKE_CXX_FLAGS=-mcpu=neoverse-n2
+
+      - name: Run Benchmarks
+        shell: bash
+        run: .github/scripts/run-benchmarks.sh neon build/gcc
+
+      - name: Upload the aggregated output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmarks-neon
+          path: benchmarks-neon.md
