@@ -19,9 +19,20 @@ target_link_libraries(meatballs_docs_config INTERFACE meatballs_tests)
 target_include_directories(meatballs_docs_config INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/config/doc)
 copa_glob_unit(QUIET PATTERN "config/doc/*.cpp" INTERFACE meatballs_docs_config)
 
-copa_glob_unit(
-  QUIET
-  PATTERN "benchmarks/*.cpp"
-  DESTINATION benchmarks
-  INTERFACE meatballs_bench
-  TARGET meatballs-bench)
+if(TARGET tts::benchmarks)
+  target_link_libraries(meatballs_bench INTERFACE tts::benchmarks)
+else()
+  find_path(MEATBALLS_NANOBENCH_INCLUDE_DIR nanobench.h)
+  if(MEATBALLS_NANOBENCH_INCLUDE_DIR)
+    target_include_directories(meatballs_bench SYSTEM INTERFACE ${MEATBALLS_NANOBENCH_INCLUDE_DIR})
+  endif()
+endif()
+
+if(TARGET tts::benchmarks OR MEATBALLS_NANOBENCH_INCLUDE_DIR)
+  copa_glob_unit(
+    QUIET
+    PATTERN "benchmarks/*.cpp"
+    DESTINATION benchmarks
+    INTERFACE meatballs_bench
+    TARGET meatballs-bench)
+endif()
