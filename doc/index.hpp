@@ -19,10 +19,11 @@
 //! #include <meatballs/meatballs.hpp>
 //! @endcode
 //!
-//! The reference has five parts:
+//! The reference has six parts:
 //!
 //! - the @ref meatballs_level1 "routines of level 1".
 //! - the @ref meatballs_level2 "routines of level 2".
+//! - the @ref meatballs_level3 "routines of level 3".
 //! - the @ref meatballs_cblas "CBLAS interface".
 //! - the @ref meatballs_views "views and concepts".
 //! - the @ref meatballs_configuration "configuration", the checks of the preconditions.
