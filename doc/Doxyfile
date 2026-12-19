@@ -5,6 +5,7 @@
 ##======================================================================================================================
 
 PROJECT_BRIEF          = "Algebra simple as 1, 2, 3"
+PROJECT_LOGO           = logo.svg
 
 ## What to read, and where the @include of a snippet looks for its file
 INPUT                  = ../include .
@@ -16,3 +17,4 @@ SEPARATE_MEMBER_PAGES  = YES
 TOC_INCLUDE_HEADINGS   = 5
 
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
+HTML_EXTRA_FILES      += card.png

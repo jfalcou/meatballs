@@ -77,8 +77,9 @@ if(MEATBALLS_BUILD_DOCUMENTATION)
     TARGET meatballs-doxygen
     DESTINATION "${PROJECT_BINARY_DIR}/doc"
     GODBOLT_LIBRARIES meatballs
-    COLOR_HUE 293
-    COLOR_SATURATION 40)
+    COLOR_HUE 10
+    COLOR_SATURATION 62
+    COLOR_LIGHTNESS 42)
 endif()
 
 ##======================================================================================================================

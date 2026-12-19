@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/jfalcou/meatballs/refs/heads/main/doc/logo.svg" alt="MEATBALLS Logo: a lower triangular matrix of discs in shades of tomato red, one, two, and three to a row" data-canonical-src="https://jfalcou.github.io/meatballs/logo.svg" width="8%" align="left"/>
+
 # MEATBALLS
 
 **MEATBALLS** implements the BLAS routines of levels 1, 2, and 3 in C++20, with
