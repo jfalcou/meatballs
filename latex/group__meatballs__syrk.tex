@@ -1,0 +1,94 @@
+\doxysubsection{mbs::\+syrk }
+\hypertarget{group__meatballs__syrk}{}\label{group__meatballs__syrk}\index{mbs::syrk@{mbs::syrk}}
+
+
+Performs a rank-\/k update of a symmetric matrix.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+matrix A, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::\+syrk}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$ alpha, A const \&a, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$ beta, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&c)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Performs a rank-\/k update of a symmetric matrix. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__syrk_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}\index{mbs::syrk@{mbs::syrk}!syrk@{syrk}}
+\index{syrk@{syrk}!mbs::syrk@{mbs::syrk}}
+\doxysubsubsubsection{\texorpdfstring{syrk()}{syrk()}}
+{\footnotesize\ttfamily \label{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529} 
+template$<$strided\+\_\+matrix A, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ \\
+void mbs::\+syrk (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$}]{alpha}{, }\item[{A const \&}]{a}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$}]{beta}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{c}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level3/\+syrk.\+hpp$>$}
+
+Computes $C \leftarrow \alpha A A^T + \beta C$ for a matrix {\ttfamily a} of n rows and k columns, and the symmetric matrix of n rows and columns whose triangle is {\ttfamily c}. Passing \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(a)} in place of {\ttfamily a} computes $C \leftarrow \alpha A^T A + \beta C$, where {\ttfamily c} has k rows and columns.
+
+Only the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view is read and written, and the elements outside it are left unchanged.
+
+If {\ttfamily alpha} is zero, {\ttfamily a} is never read. If {\ttfamily beta} is zero, the initial content of {\ttfamily c} is never read.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ A,\ \textcolor{keyword}{typename}\ S,\ uplo\ P>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{syrk}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<A>}}\ alpha,\ A\ \textcolor{keyword}{const}\&\ a,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<A>}}\ beta,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A A^T$.
+\item {\ttfamily a}:\+ matrix.
+\item {\ttfamily beta}:\+ scale of {\ttfamily c}.
+\item {\ttfamily c}:\+ triangle of the matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Update\ the\ lower\ triangle\ with\ the\ product\ of\ a\ matrix\ by\ its\ transpose"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\},\ c(4);}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ C(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Only\ the\ lower\ triangle\ of\ C\ changes}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::syrk}}(1.,\ A,\ 0.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(C));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(c,\ (std::vector<double>\ \{14,\ 32,\ 0,\ 77\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

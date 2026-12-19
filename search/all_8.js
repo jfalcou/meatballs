@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['iamax_0',['iamax',['../group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a.html#gaec6f420392bec52f9fba74ca055a779a',1,'mbs']]],
-  ['idamax_1',['idamax',['../group__meatballs__cblas__iamax.html#ga575dfb999bf6837da1baa835d03c2dfc',1,'mbs::cblas']]],
-  ['installing_2',['Installing',['../index.html#install',1,'']]],
-  ['interface_3',['CBLAS interface',['../group__meatballs__cblas.html',1,'']]],
-  ['isamax_4',['isamax',['../group__meatballs__cblas__iamax_ga78cb83f81b733a08e3283b4d4bfe8b30.html#ga78cb83f81b733a08e3283b4d4bfe8b30',1,'mbs::cblas']]]
+  ['gbmv_0',['gbmv',['../group__meatballs__gbmv_gae7b3dd2c1031fad8344c0308140a5195.html#gae7b3dd2c1031fad8344c0308140a5195',1,'mbs']]],
+  ['gemm_1',['gemm',['../group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80.html#ga859b016b3bc545336133b57bf9e52c80',1,'mbs']]],
+  ['gemv_2',['gemv',['../group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c.html#ga5a228d28fd7fde79eb0e20536480093c',1,'mbs']]],
+  ['ger_3',['ger',['../group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030.html#ga8160c036a2e048e2bd9425e26ab8b030',1,'mbs']]],
+  ['getting_20started_4',['Getting started',['../index.html#start',1,'']]]
 ];

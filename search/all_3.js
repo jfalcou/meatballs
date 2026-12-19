@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['band_0',['band',['../group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930.html#ga6365b9e7f043c13b3a63a06e39fa4930',1,'mbs']]],
-  ['band_5fview_1',['band_view',['../classmbs_1_1band__view.html',1,'mbs']]],
-  ['blas_20level_201_2',['BLAS level 1',['../group__meatballs__level1.html',1,'']]],
-  ['blas_20level_202_3',['BLAS level 2',['../group__meatballs__level2.html',1,'']]]
+  ['and_20concepts_0',['Views and concepts',['../group__meatballs__views.html',1,'']]],
+  ['as_5fmatrix_1',['as_matrix',['../group__meatballs__views.html#ga45761b7d1c91abdb20a4e14285e7d946',1,'mbs']]],
+  ['as_5fvector_2',['as_vector',['../group__meatballs__views.html#gabf2013d03dc76732509ba9597a271b77',1,'mbs']]],
+  ['asum_3',['asum',['../group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea.html#ga2d614cad1e6415bdd871c74074ebcaea',1,'mbs']]],
+  ['axpy_4',['axpy',['../group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2.html#ga2cb066cf575e752534d93b55167339b2',1,'mbs']]]
 ];

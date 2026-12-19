@@ -85,6 +85,8 @@ enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba22
 \item 
 {\footnotesize template$<$real S, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__gbmv_gae7b3dd2c1031fad8344c0308140a5195_gae7b3dd2c1031fad8344c0308140a5195}{gbmv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{classmbs_1_1band__view}{band\+\_\+view}}$<$ S $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
 \item 
+{\footnotesize template$<$strided\+\_\+matrix A, strided\+\_\+matrix B, writable\+\_\+matrix C$>$ }\\void \doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{gemm}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$ alpha, A const \&a, B const \&b, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$ beta, C const \&c)
+\item 
 {\footnotesize template$<$strided\+\_\+matrix M, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{gemv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, M const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
 \item 
 {\footnotesize template$<$strided\+\_\+vector X, strided\+\_\+vector Y, writable\+\_\+matrix M$>$ }\\void \doxymbox{\hyperlink{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030}{ger}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ M $>$ alpha, X const \&x, Y const \&y, M const \&a)
@@ -121,11 +123,17 @@ enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba22
 \begin{DoxyCompactList}\small\item\em Distance in elements between two neighbors of a view along the dimension {\ttfamily d}. \end{DoxyCompactList}\item 
 {\footnotesize template$<$writable\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96}{swap}} (X const \&x, Y const \&y)
 \item 
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+matrix B, writable\+\_\+matrix C$>$ }\\void \doxymbox{\hyperlink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{symm}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, B const \&b, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$ beta, C const \&c)
+\item 
 {\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}{symv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
 \item 
 {\footnotesize template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed}{syr}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a)
 \item 
 {\footnotesize template$<$strided\+\_\+vector X, strided\+\_\+vector Y, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__syr2_ga8aabfefed83a33143ebce3665e897207_ga8aabfefed83a33143ebce3665e897207}{syr2}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x, Y const \&y, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a)
+\item 
+{\footnotesize template$<$strided\+\_\+matrix A, strided\+\_\+matrix B, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd_ga51c126818e626418bdf532da041ba4dd}{syr2k}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$ alpha, A const \&a, B const \&b, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$ beta, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&c)
+\item 
+{\footnotesize template$<$strided\+\_\+matrix A, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{syrk}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$ alpha, A const \&a, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$ beta, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&c)
 \item 
 {\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472}{tbmv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
 \item 
@@ -143,7 +151,11 @@ enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba22
 \begin{DoxyCompactList}\small\item\em The transpose of a packed view, which reads the same memory in the other order. \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D$>$ }\\constexpr auto \doxymbox{\hyperlink{group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1_ga9db2f64ab7e18e215b226ca840c518e1}{transpose}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&t) noexcept
 \begin{DoxyCompactList}\small\item\em The transpose of a triangle, which is the other triangle of the transposed storage. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+matrix B$>$ }\\void \doxymbox{\hyperlink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{trmm}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ B $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, B const \&b)
+\item 
 {\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}{trmv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
+\item 
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+matrix B$>$ }\\void \doxymbox{\hyperlink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}{trsm}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ B $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, B const \&b)
 \item 
 {\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}{trsv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
 \item 
@@ -627,6 +639,76 @@ When {\ttfamily beta} is zero, the routine does not read the initial content of 
 \DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__gbmv_gae7b3dd2c1031fad8344c0308140a5195_gae7b3dd2c1031fad8344c0308140a5195}{mbs::gbmv}}(1.,\ A,\ std::span(x),\ 0.,\ std::span(y));}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{1,\ 0,\ 1\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}\index{mbs@{mbs}!gemm@{gemm}}
+\index{gemm@{gemm}!mbs@{mbs}}
+\doxysubsubsection{\texorpdfstring{gemm()}{gemm()}}
+{\footnotesize\ttfamily \label{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80} 
+template$<$strided\+\_\+matrix A, strided\+\_\+matrix B, writable\+\_\+matrix C$>$ \\
+void mbs::\+gemm (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$}]{alpha}{, }\item[{A const \&}]{a}{, }\item[{B const \&}]{b}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$}]{beta}{, }\item[{C const \&}]{c}{}\end{DoxyParamCaption})}
+
+Computes $C \leftarrow \alpha A B + \beta C$, where {\ttfamily a} is m by k, {\ttfamily b} is k by n, and {\ttfamily c} is m by n. \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(a)} and \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(b)} give the transposes.
+
+If {\ttfamily alpha} is zero, neither {\ttfamily a} nor {\ttfamily b} is read.
+
+If {\ttfamily beta} is zero, the initial content of {\ttfamily c} is never read.
+
+\doxysubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ A,\ str\textcolor{keywordtype}{id}ed\_matrix\ B,\ writable\_matrix\ C>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{gemm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ alpha,\ A\ \textcolor{keyword}{const}\&\ a,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ beta,\ C\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A B$.
+\item {\ttfamily a}:\+ left matrix.
+\item {\ttfamily b}:\+ right matrix.
+\item {\ttfamily beta}:\+ scale of {\ttfamily c}.
+\item {\ttfamily c}:\+ matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ matrix\ by\ the\ transpose\ of\ another"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\},\ b\ =\ \{1,\ 0,\ 1,\ 0,\ 1,\ 1\},\ c(4);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ C(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ C\ is\ A\ times\ the\ transpose\ of\ B}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{mbs::gemm}}(1.,\ A,\ \doxymbox{\hyperlink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::transpose}}(B),\ 0.,\ C);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(c,\ (std::vector<double>\ \{4,\ 5,\ 10,\ 11\}));}
 \DoxyCodeLine{\};}
 
 \end{DoxyCodeInclude}
@@ -1561,6 +1643,82 @@ void mbs::\+swap (\begin{DoxyParamCaption}\item[{X const \&}]{x}{, }\item[{Y con
 \DoxyCodeLine{\};}
 
 \end{DoxyCodeInclude}
+ \Hypertarget{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}\index{mbs@{mbs}!symm@{symm}}
+\index{symm@{symm}!mbs@{mbs}}
+\doxysubsubsection{\texorpdfstring{symm()}{symm()}}
+{\footnotesize\ttfamily \label{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+matrix B, writable\+\_\+matrix C$>$ \\
+void mbs::\+symm (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{, }\item[{B const \&}]{b}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$}]{beta}{, }\item[{C const \&}]{c}{}\end{DoxyParamCaption})}
+
+Computes $C \leftarrow \alpha A B + \beta C$, where $A$ is the symmetric matrix {\ttfamily a} placed before {\ttfamily b}. Placed after {\ttfamily b}, the matrix {\ttfamily a} gives the product $\alpha B A$.
+
+Only the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view is read, and the elements outside it may contain any value.
+
+If {\ttfamily alpha} is zero, neither {\ttfamily a} nor {\ttfamily b} is read. If {\ttfamily beta} is zero, the initial content of {\ttfamily c} is never read.
+
+The matrices {\ttfamily b} and {\ttfamily c} have the same size, and the triangle is n by n, where n is the number of rows of {\ttfamily c} on the left and its number of columns on the right.
+
+\doxysubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsection*{Call Signatures }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ str\textcolor{keywordtype}{id}ed\_matrix\ B,\ writable\_matrix\ C>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{symm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ beta,}
+\DoxyCodeLine{\ \ \ \ C\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ B,\ \textcolor{keyword}{typename}\ S,\ uplo\ P,\ writable\_matrix\ C>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{symm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ alpha,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ beta,}
+\DoxyCodeLine{\ \ \ \ C\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of the product.
+\item {\ttfamily a}:\+ triangle of the symmetric matrix.
+\item {\ttfamily b}:\+ general matrix.
+\item {\ttfamily beta}:\+ scale of {\ttfamily c}.
+\item {\ttfamily c}:\+ matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ matrix\ by\ a\ symmetric\ matrix\ on\ the\ left"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{2,\ 1,\ 99,\ 3\},\ b\ =\ \{1,\ 1,\ 0,\ 2\},\ c(4);}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ C(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ lower\ triangle\ defines\ the\ matrix,\ and\ the\ 99\ above\ it\ is\ never\ read}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{mbs::symm}}(1.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ B,\ 0.,\ C);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(c,\ (std::vector<double>\ \{3,\ 4,\ 2,\ 6\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
  \Hypertarget{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}\index{mbs@{mbs}!symv@{symv}}
 \index{symv@{symv}!mbs@{mbs}}
 \doxysubsubsection{\texorpdfstring{symv()}{symv()}}
@@ -1768,6 +1926,143 @@ The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matr
 \DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__syr2_ga8aabfefed83a33143ebce3665e897207_ga8aabfefed83a33143ebce3665e897207}{mbs::syr2}}(1.,\ std::span(x),\ std::span(y),\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A));}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ TTS\_EQUAL(a,\ (std::vector<double>\ \{0,\ 1,\ 0,\ 0\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd_ga51c126818e626418bdf532da041ba4dd}\index{mbs@{mbs}!syr2k@{syr2k}}
+\index{syr2k@{syr2k}!mbs@{mbs}}
+\doxysubsubsection{\texorpdfstring{syr2k()}{syr2k()}}
+{\footnotesize\ttfamily \label{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd_ga51c126818e626418bdf532da041ba4dd} 
+template$<$strided\+\_\+matrix A, strided\+\_\+matrix B, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ \\
+void mbs::\+syr2k (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$}]{alpha}{, }\item[{A const \&}]{a}{, }\item[{B const \&}]{b}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$}]{beta}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{c}{}\end{DoxyParamCaption})}
+
+Computes $C \leftarrow \alpha (A B^T + B A^T) + \beta C$ for matrices {\ttfamily a} and {\ttfamily b} of n rows and k columns, and the symmetric matrix of n rows and columns whose triangle is {\ttfamily c}. Passing \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(a)} and \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(b)} computes $C \leftarrow \alpha (A^T B + B^T A) + \beta C$, where {\ttfamily c} has k rows and columns.
+
+Only the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view is read and written, and the elements outside it are left unchanged.
+
+If {\ttfamily alpha} is zero, neither {\ttfamily a} nor {\ttfamily b} is read. If {\ttfamily beta} is zero, the initial content of {\ttfamily c} is never read.
+
+\doxysubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ A,\ str\textcolor{keywordtype}{id}ed\_matrix\ B,\ \textcolor{keyword}{typename}\ S,\ uplo\ P>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd_ga51c126818e626418bdf532da041ba4dd}{syr2k}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<A>}}\ alpha,\ A\ \textcolor{keyword}{const}\&\ a,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<A>}}\ beta,}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A B^T + B A^T$.
+\item {\ttfamily a}:\+ first matrix.
+\item {\ttfamily b}:\+ second matrix.
+\item {\ttfamily beta}:\+ scale of {\ttfamily c}.
+\item {\ttfamily c}:\+ triangle of the matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Update\ the\ upper\ triangle\ with\ a\ symmetric\ product\ of\ two\ matrices"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2\},\ b\ =\ \{3,\ 4\},\ c(4);}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 1,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 1,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ C(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Only\ the\ upper\ triangle\ of\ C\ changes}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd_ga51c126818e626418bdf532da041ba4dd}{mbs::syr2k}}(1.,\ A,\ B,\ 0.,\ \doxymbox{\hyperlink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::upper}}(C));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(c,\ (std::vector<double>\ \{6,\ 0,\ 10,\ 16\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}\index{mbs@{mbs}!syrk@{syrk}}
+\index{syrk@{syrk}!mbs@{mbs}}
+\doxysubsubsection{\texorpdfstring{syrk()}{syrk()}}
+{\footnotesize\ttfamily \label{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529} 
+template$<$strided\+\_\+matrix A, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ \\
+void mbs::\+syrk (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$}]{alpha}{, }\item[{A const \&}]{a}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ A $>$}]{beta}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{c}{}\end{DoxyParamCaption})}
+
+Computes $C \leftarrow \alpha A A^T + \beta C$ for a matrix {\ttfamily a} of n rows and k columns, and the symmetric matrix of n rows and columns whose triangle is {\ttfamily c}. Passing \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(a)} in place of {\ttfamily a} computes $C \leftarrow \alpha A^T A + \beta C$, where {\ttfamily c} has k rows and columns.
+
+Only the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view is read and written, and the elements outside it are left unchanged.
+
+If {\ttfamily alpha} is zero, {\ttfamily a} is never read. If {\ttfamily beta} is zero, the initial content of {\ttfamily c} is never read.
+
+\doxysubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ A,\ \textcolor{keyword}{typename}\ S,\ uplo\ P>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{syrk}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<A>}}\ alpha,\ A\ \textcolor{keyword}{const}\&\ a,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<A>}}\ beta,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A A^T$.
+\item {\ttfamily a}:\+ matrix.
+\item {\ttfamily beta}:\+ scale of {\ttfamily c}.
+\item {\ttfamily c}:\+ triangle of the matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Update\ the\ lower\ triangle\ with\ the\ product\ of\ a\ matrix\ by\ its\ transpose"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\},\ c(4);}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ C(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Only\ the\ lower\ triangle\ of\ C\ changes}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::syrk}}(1.,\ A,\ 0.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(C));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(c,\ (std::vector<double>\ \{14,\ 32,\ 0,\ 77\}));}
 \DoxyCodeLine{\};}
 
 \end{DoxyCodeInclude}
@@ -2052,7 +2347,78 @@ auto mbs::\+transpose (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{struc
 
 The transpose of a triangle, which is the other triangle of the transposed storage. 
 
-{\ttfamily mbs::\+transpose(mbs::\+lower(a))} and {\ttfamily \doxylink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+upper(mbs::\+transpose(a))}} designate the same matrix. \Hypertarget{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}\index{mbs@{mbs}!trmv@{trmv}}
+{\ttfamily mbs::\+transpose(mbs::\+lower(a))} and {\ttfamily \doxylink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+upper(mbs::\+transpose(a))}} designate the same matrix. \Hypertarget{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}\index{mbs@{mbs}!trmm@{trmm}}
+\index{trmm@{trmm}!mbs@{mbs}}
+\doxysubsubsection{\texorpdfstring{trmm()}{trmm()}}
+{\footnotesize\ttfamily \label{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+matrix B$>$ \\
+void mbs::\+trmm (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ B $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&}]{a}{, }\item[{B const \&}]{b}{}\end{DoxyParamCaption})}
+
+Computes $B \leftarrow \alpha A B$ in place, where $A$ is the triangular matrix {\ttfamily a} placed before {\ttfamily b}. With {\ttfamily a} placed after {\ttfamily b}, the product is $\alpha B A$. The matrix {\ttfamily b} contains the operand before the call, and the product after it.
+
+Only the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view is read, and the elements outside it may contain any value. A diagonal of ones is marked by \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} and never read, and \doxylink{group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1_ga9db2f64ab7e18e215b226ca840c518e1}{mbs::\+transpose(a)} multiplies by the transpose of the triangular matrix.
+
+If {\ttfamily alpha} is zero, {\ttfamily b} is set to zero and {\ttfamily a} is never read.
+
+The triangle is n by n, where n is the number of rows of {\ttfamily b} on the left and its number of columns on the right.
+
+\doxysubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsection*{Call Signatures }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D,\ writable\_matrix\ B>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{trmm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<B>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a,\ B\ \textcolor{keyword}{const}\&\ b);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<writable\_matrix\ B,\ \textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{trmm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<B>}}\ alpha,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of the product.
+\item {\ttfamily a}:\+ triangle of the matrix.
+\item {\ttfamily b}:\+ general matrix, replaced by the product.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ matrix\ by\ a\ lower\ triangular\ matrix\ on\ the\ left"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{2,\ 1,\ 0,\ 3\},\ b\ =\ \{1,\ 1,\ 1,\ 2\};}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ B\ is\ replaced\ by\ the\ product}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{mbs::trmm}}(1.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ B);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(b,\ (std::vector<double>\ \{2,\ 4,\ 2,\ 7\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}\index{mbs@{mbs}!trmv@{trmv}}
 \index{trmv@{trmv}!mbs@{mbs}}
 \doxysubsubsection{\texorpdfstring{trmv()}{trmv()}}
 {\footnotesize\ttfamily \label{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d} 
@@ -2115,6 +2481,79 @@ The size of {\ttfamily x} is the number of rows of the matrix.
 \DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}{mbs::trmv}}(\doxymbox{\hyperlink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::upper}}(A),\ std::span(x));}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{3,\ 3\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ \Hypertarget{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}\index{mbs@{mbs}!trsm@{trsm}}
+\index{trsm@{trsm}!mbs@{mbs}}
+\doxysubsubsection{\texorpdfstring{trsm()}{trsm()}}
+{\footnotesize\ttfamily \label{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+matrix B$>$ \\
+void mbs::\+trsm (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ B $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&}]{a}{, }\item[{B const \&}]{b}{}\end{DoxyParamCaption})}
+
+Solves the triangular system $A X = \alpha B$ in place, where $A$ is the triangular matrix {\ttfamily a} placed before {\ttfamily b}. With {\ttfamily a} placed after {\ttfamily b}, the system is $X A = \alpha B$. The matrix {\ttfamily b} contains $B$ before the call, and the solution after it.
+
+The matrix is never tested for singularity, and a zero on a diagonal that \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} does not mark gives infinite or NaN elements.
+
+Only the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view is read, and the elements outside it may contain any value. A diagonal of ones is marked by \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} and never read, and \doxylink{group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1_ga9db2f64ab7e18e215b226ca840c518e1}{mbs::\+transpose(a)} solves with the transpose of the triangular matrix.
+
+If {\ttfamily alpha} is zero, {\ttfamily b} is set to zero and {\ttfamily a} is never read.
+
+The triangle is n by n, where n is the number of rows of {\ttfamily b} on the left and its number of columns on the right.
+
+\doxysubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsection*{Call Signatures }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D,\ writable\_matrix\ B>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}{trsm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<B>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a,\ B\ \textcolor{keyword}{const}\&\ b);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<writable\_matrix\ B,\ \textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}{trsm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<B>}}\ alpha,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of the right-\/hand sides.
+\item {\ttfamily a}:\+ triangle of the matrix.
+\item {\ttfamily b}:\+ right-\/hand sides, replaced by the solution.
+\end{DoxyItemize}
+
+\doxysubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Solve\ a\ lower\ triangular\ system\ with\ two\ right-\/hand\ sides"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{2,\ 1,\ 0,\ 3\},\ b\ =\ \{2,\ 4,\ 2,\ 7\};}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Each\ column\ of\ B\ is\ a\ right-\/hand\ side,\ replaced\ by\ its\ solution}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}{mbs::trsm}}(1.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ B);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(b,\ (std::vector<double>\ \{1,\ 1,\ 1,\ 2\}));}
 \DoxyCodeLine{\};}
 
 \end{DoxyCodeInclude}

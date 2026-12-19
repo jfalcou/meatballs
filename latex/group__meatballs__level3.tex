@@ -1,0 +1,45 @@
+\doxysection{BLAS level 3 }
+\hypertarget{group__meatballs__level3}{}\label{group__meatballs__level3}\index{BLAS level 3@{BLAS level 3}}
+
+
+Routines on matrices.  
+
+
+\doxysubsubsection*{Topics}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{group__meatballs__gemm}{mbs::\+gemm}}
+\begin{DoxyCompactList}\small\item\em Multiplies two general matrices. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__symm}{mbs::\+symm}}
+\begin{DoxyCompactList}\small\item\em Multiplies a general matrix by a symmetric matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__syr2k}{mbs::\+syr2k}}
+\begin{DoxyCompactList}\small\item\em Performs a rank-\/2k update of a symmetric matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__syrk}{mbs::\+syrk}}
+\begin{DoxyCompactList}\small\item\em Performs a rank-\/k update of a symmetric matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__trmm}{mbs::\+trmm}}
+\begin{DoxyCompactList}\small\item\em Multiplies a general matrix by a triangular matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__trsm}{mbs::\+trsm}}
+\begin{DoxyCompactList}\small\item\em Solves a triangular system of linear equations with several right-\/hand sides. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Routines on matrices. 
+
+A level 3 routine takes its general matrices as views that model \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}, and a symmetric or triangular matrix as the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} designates. \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose} gives the transpose of a matrix or of a triangle, and \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} marks a triangle whose diagonal is made of ones.
+
+\doxylink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{mbs::\+symm}, \doxylink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{mbs::\+trmm}, and \doxylink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}{mbs::\+trsm} multiply or solve on the left when the triangle comes before the general matrix in their arguments, and on the right when it comes after it. The sizes an entry states are preconditions, which \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME} checks.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{std::vector<double>\ a\ =\ \{1,\ 2,\ 3,\ 4\},\ b\ =\ \{1,\ 0,\ 0,\ 1\},\ c(4);}
+\DoxyCodeLine{\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{mbs::gemm}}(1.,\ A,\ B,\ 0.,\ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}}));}
+
+\end{DoxyCode}
+ \input{group__meatballs__gemm}
+\input{group__meatballs__symm}
+\input{group__meatballs__syr2k}
+\input{group__meatballs__syrk}
+\input{group__meatballs__trmm}
+\input{group__meatballs__trsm}

@@ -1,0 +1,97 @@
+\doxysubsection{mbs::\+gemm }
+\hypertarget{group__meatballs__gemm}{}\label{group__meatballs__gemm}\index{mbs::gemm@{mbs::gemm}}
+
+
+Multiplies two general matrices.  
+
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+matrix A, strided\+\_\+matrix B, writable\+\_\+matrix C$>$ }\\void \doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{mbs::\+gemm}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$ alpha, A const \&a, B const \&b, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$ beta, C const \&c)
+\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Multiplies two general matrices. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__gemm_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}\index{mbs::gemm@{mbs::gemm}!gemm@{gemm}}
+\index{gemm@{gemm}!mbs::gemm@{mbs::gemm}}
+\doxysubsubsubsection{\texorpdfstring{gemm()}{gemm()}}
+{\footnotesize\ttfamily \label{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80} 
+template$<$strided\+\_\+matrix A, strided\+\_\+matrix B, writable\+\_\+matrix C$>$ \\
+void mbs::\+gemm (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$}]{alpha}{, }\item[{A const \&}]{a}{, }\item[{B const \&}]{b}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ C $>$}]{beta}{, }\item[{C const \&}]{c}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+level3/\+gemm.\+hpp$>$}
+
+Computes $C \leftarrow \alpha A B + \beta C$, where {\ttfamily a} is m by k, {\ttfamily b} is k by n, and {\ttfamily c} is m by n. \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(a)} and \doxylink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose(b)} give the transposes.
+
+If {\ttfamily alpha} is zero, neither {\ttfamily a} nor {\ttfamily b} is read.
+
+If {\ttfamily beta} is zero, the initial content of {\ttfamily c} is never read.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ A,\ str\textcolor{keywordtype}{id}ed\_matrix\ B,\ writable\_matrix\ C>}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{gemm}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ alpha,\ A\ \textcolor{keyword}{const}\&\ a,\ B\ \textcolor{keyword}{const}\&\ b,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<C>}}\ beta,\ C\ \textcolor{keyword}{const}\&\ c);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily alpha}:\+ scale of $A B$.
+\item {\ttfamily a}:\+ left matrix.
+\item {\ttfamily b}:\+ right matrix.
+\item {\ttfamily beta}:\+ scale of {\ttfamily c}.
+\item {\ttfamily c}:\+ matrix to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ matrix\ by\ the\ transpose\ of\ another"{}})}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\},\ b\ =\ \{1,\ 0,\ 1,\ 0,\ 1,\ 1\},\ c(4);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ B(b.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ C(c.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ C\ is\ A\ times\ the\ transpose\ of\ B}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{mbs::gemm}}(1.,\ A,\ \doxymbox{\hyperlink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::transpose}}(B),\ 0.,\ C);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ TTS\_EQUAL(c,\ (std::vector<double>\ \{4,\ 5,\ 10,\ 11\}));}
+\DoxyCodeLine{\};}
+
+\end{DoxyCodeInclude}
+ 

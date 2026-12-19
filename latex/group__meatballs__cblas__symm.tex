@@ -1,0 +1,35 @@
+\doxysubsection{mbs::\+cblas::\+ssymm, mbs::\+cblas::\+dsymm }
+\hypertarget{group__meatballs__cblas__symm}{}\label{group__meatballs__cblas__symm}\index{mbs::cblas::ssymm, mbs::cblas::dsymm@{mbs::cblas::ssymm, mbs::cblas::dsymm}}
+
+
+CBLAS form of \doxylink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{mbs::\+symm}.  
+
+
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{group__meatballs__cblas__symm_ga73b491577326335041d4a8f8d64b3905_ga73b491577326335041d4a8f8d64b3905}{mbs::\+cblas::\+ssymm}} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4}{side}} s, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{uplo}} u, int m, int n, float alpha, float const \texorpdfstring{$\ast$}{*}a, int lda, float const \texorpdfstring{$\ast$}{*}b, int ldb, float beta, float \texorpdfstring{$\ast$}{*}c, int ldc)
+\item 
+\Hypertarget{group__meatballs__cblas__symm_gaaeefdb41b52e774670108187e58b6666}\label{group__meatballs__cblas__symm_gaaeefdb41b52e774670108187e58b6666} 
+void {\bfseries mbs::\+cblas::\+dsymm} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4}{side}} s, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{uplo}} u, int m, int n, double alpha, double const \texorpdfstring{$\ast$}{*}a, int lda, double const \texorpdfstring{$\ast$}{*}b, int ldb, double beta, double \texorpdfstring{$\ast$}{*}c, int ldc)
+\begin{DoxyCompactList}\small\item\em Form on {\ttfamily double}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+CBLAS form of \doxylink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{mbs::\+symm}. 
+
+{\ttfamily \doxylink{group__meatballs__cblas__symm_ga73b491577326335041d4a8f8d64b3905_ga73b491577326335041d4a8f8d64b3905}{ssymm}} and {\ttfamily \doxylink{group__meatballs__cblas__symm_gaaeefdb41b52e774670108187e58b6666}{dsymm}} take the arguments of {\ttfamily cblas\+\_\+ssymm} and {\ttfamily cblas\+\_\+dsymm}, and call \doxylink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{mbs::\+symm} on the views they describe. 
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__cblas__symm_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__cblas__symm_ga73b491577326335041d4a8f8d64b3905_ga73b491577326335041d4a8f8d64b3905}\index{mbs::cblas::ssymm, mbs::cblas::dsymm@{mbs::cblas::ssymm, mbs::cblas::dsymm}!ssymm@{ssymm}}
+\index{ssymm@{ssymm}!mbs::cblas::ssymm, mbs::cblas::dsymm@{mbs::cblas::ssymm, mbs::cblas::dsymm}}
+\doxysubsubsubsection{\texorpdfstring{ssymm()}{ssymm()}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas__symm_ga73b491577326335041d4a8f8d64b3905_ga73b491577326335041d4a8f8d64b3905} 
+void mbs::\+cblas::\+ssymm (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{order}}}]{o}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4}{side}}}]{s}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{uplo}}}]{u}{, }\item[{int}]{m}{, }\item[{int}]{n}{, }\item[{float}]{alpha}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{int}]{lda}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{b}{, }\item[{int}]{ldb}{, }\item[{float}]{beta}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{c}{, }\item[{int}]{ldc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+cblas.\+hpp$>$}
+
+Form on {\ttfamily float} 

@@ -53,7 +53,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"annotated.html",
+"group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

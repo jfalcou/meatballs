@@ -1,0 +1,25 @@
+var NAVTREEINDEX1 =
+{
+"group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704":[3,5,14,0],
+"group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c":[3,5,14,1],
+"group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1.html#ga9db2f64ab7e18e215b226ca840c518e1":[3,5,27],
+"index.html":[],
+"index.html#contributors":[2],
+"index.html#install":[1],
+"index.html#start":[0],
+"namespacembs.html":[4,0,0],
+"namespacembs.html#aa12b8721ec196eba4d621b084f608957":[4,0,0,67],
+"namespacembs_1_1cblas.html":[4,0,0,0],
+"namespacembs_1_1config.html":[4,0,0,1],
+"namespacemembers.html":[4,1,0],
+"namespacemembers_enum.html":[4,1,4],
+"namespacemembers_func.html":[4,1,1],
+"namespacemembers_type.html":[4,1,3],
+"namespacemembers_vars.html":[4,1,2],
+"namespaces.html":[4,0],
+"pages.html":[],
+"structmbs_1_1config_1_1overrides.html":[3,4,2],
+"structmbs_1_1triangle.html":[3,5,8],
+"structmbs_1_1view__traits.html":[3,5,10],
+"topics.html":[3]
+};

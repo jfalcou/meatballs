@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['cblas_20interface_0',['CBLAS interface',['../group__meatballs__cblas.html',1,'']]],
-  ['concepts_1',['Views and concepts',['../group__meatballs__views.html',1,'']]],
-  ['configuration_2',['Configuration',['../group__meatballs__configuration.html',1,'']]]
+  ['blas_20level_201_0',['BLAS level 1',['../group__meatballs__level1.html',1,'']]],
+  ['blas_20level_202_1',['BLAS level 2',['../group__meatballs__level2.html',1,'']]],
+  ['blas_20level_203_2',['BLAS level 3',['../group__meatballs__level3.html',1,'']]]
 ];

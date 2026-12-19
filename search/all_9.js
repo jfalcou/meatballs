@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['layout_0',['layout',['../group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#ga8b0950f88f276caf8b22c223c4f7f822',1,'mbs']]],
-  ['level_201_1',['BLAS level 1',['../group__meatballs__level1.html',1,'']]],
-  ['level_202_2',['BLAS level 2',['../group__meatballs__level2.html',1,'']]],
-  ['lower_3',['lower',['../group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136',1,'mbs::lower()'],['../group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a',1,'mbs::cblas::lower'],['../group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789.html#gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a',1,'mbs::lower']]]
+  ['iamax_0',['iamax',['../group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a.html#gaec6f420392bec52f9fba74ca055a779a',1,'mbs']]],
+  ['idamax_1',['idamax',['../group__meatballs__cblas__iamax.html#ga575dfb999bf6837da1baa835d03c2dfc',1,'mbs::cblas']]],
+  ['installing_2',['Installing',['../index.html#install',1,'']]],
+  ['interface_3',['CBLAS interface',['../group__meatballs__cblas.html',1,'']]],
+  ['isamax_4',['isamax',['../group__meatballs__cblas__iamax_ga78cb83f81b733a08e3283b4d4bfe8b30.html#ga78cb83f81b733a08e3283b4d4bfe8b30',1,'mbs::cblas']]]
 ];
