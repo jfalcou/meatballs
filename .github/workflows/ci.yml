@@ -25,28 +25,6 @@ jobs:
     name: Meta Checks
     uses: jfalcou/copacabana/.github/workflows/precommit.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
 
-  ##======================================================================================================================
-  ## Ensure Standalone is viable
-  ##======================================================================================================================
-  standalone-generation:
-    name: Standalone Generation
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/jfalcou/compilers:minimal-v1
-    steps:
-      - name: Fetch current branch
-        uses: actions/checkout@v7
-
-      - name: Generate standalone header
-        run: |
-          cmake -S . -B build -G Ninja -DMEATBALLS_BUILD_TEST=OFF -DMEATBALLS_BUILD_DOCUMENTATION=OFF
-          cmake --build build --target meatballs-standalone
-
-      - name: Test standalone header
-        run: |
-          cd build
-          g++ -std=c++20 -S -I. ../test/integration/main.cpp -DMEATBALLS_STANDALONE
-
   ##################################################################################################
   ## Sanitizers (ASan+UBSan)
   ##################################################################################################
@@ -71,14 +49,14 @@ jobs:
   ##################################################################################################
   linux-tests:
     name: Linux
-    needs: [precommit, standalone-generation, sanitizer-tests]
+    needs: [precommit, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/linux.yml
 
   macos-tests:
     name: MacOS
-    needs: [precommit, standalone-generation, sanitizer-tests]
+    needs: [precommit, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/macos.yml

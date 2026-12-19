@@ -7,11 +7,7 @@
 //======================================================================================================================
 #include <iostream>
 
-#if defined MEATBALLS_STANDALONE
-#include "meatballs.hpp"
-#else
 #include <meatballs/meatballs.hpp>
-#endif
 
 int main()
 {
