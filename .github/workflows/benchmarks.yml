@@ -1,0 +1,71 @@
+##======================================================================================================================
+##  MEATBALLS - Algebra simple as 1, 2, 3
+##  Copyright : MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: MEATBALLS Benchmarks
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: meatballs-benchmarks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmarks:
+    name: ${{ matrix.compiler.name }}
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/jfalcou/compilers:minimal-v1
+      options: -u root
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler:
+          - { name: "gcc"  , preset: "gcc-bench"   }
+          - { name: "clang", preset: "clang-bench" }
+
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Configure CMake and Build
+        uses: jfalcou/copacabana/.github/actions/config@3e327595d3ab57218ac786f7fe53317da0a4f33d
+        with:
+          config: Release
+          preset: ${{ matrix.compiler.preset }}
+          targets: meatballs-bench
+
+      - name: Run Benchmarks
+        shell: bash
+        env:
+          PRESET: ${{ matrix.compiler.preset }}
+        run: |
+          out="benchmarks-${{ matrix.compiler.name }}.md"
+          {
+            echo "# Benchmarks, ${{ matrix.compiler.name }}"
+            echo
+            echo "Run on a shared runner with hardware counters unavailable, so cycle and"
+            echo "instruction columns read zero and the rest is indicative, not a measurement."
+            echo
+          } > "$out"
+
+          status=0
+          count=0
+          while IFS= read -r -d '' exe; do
+            count=$((count + 1))
+            echo "## $(basename "$exe" .exe)" >> "$out"
+            "$exe" >> "$out" 2>&1 || { echo "> this one failed to run" >> "$out"; status=1; }
+          done < <(find "build/$PRESET/benchmarks/Release" -name 'benchmarks.*.exe' -type f -print0 | sort -z)
+
+          cat "$out" >> "$GITHUB_STEP_SUMMARY"
+          test "$count" -gt 0 && exit $status
+
+      - name: Upload the aggregated output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmarks-${{ matrix.compiler.name }}
+          path: benchmarks-${{ matrix.compiler.name }}.md
