@@ -16,13 +16,13 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_dsdot mbs::dsdot
   //! @ingroup meatballs_level1
-  //! @brief Computes the dot product of two vectors of `float` in `double`.
+  //! @brief Computes in `double` the dot product of two `float` vectors.
   //================================================================================================
   //! @ingroup meatballs_dsdot
   //!
-  //! The products and their sum are computed in `double`.
-  //!
-  //! `x` and `y` have the same size.
+  //! \f[ x^T y = \sum_{i=0}^{n-1} \hat{x}_i\, \hat{y}_i, \f]
+  //! where \f$\hat{x}_i\f$ and \f$\hat{y}_i\f$ are the elements converted exactly to `double`. The
+  //! routine performs \f$2n\f$ operations in `double` and does not round its result to `float`.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -38,10 +38,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `x`, `y`: vectors of `float` to multiply.
+  //! - `x`, `y`: `float` vectors to multiply, of the same size.
   //!
-  //! @subgroupheader{Return value}
-  //! \f$\sum_i x_i\,y_i\f$, and zero for empty vectors.
+  //! @subgroupheader{Return value} \f$\sum_i x_i\,y_i\f$, or zero for empty vectors.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: dsdot](https://www.netlib.org/lapack/explore-html/d1/dcc/group__dot.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/dsdot.cpp}

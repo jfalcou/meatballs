@@ -18,10 +18,12 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_rot
   //!
-  //! Computes \f$(x_i, y_i) \leftarrow (c\,x_i + s\,y_i,\ c\,y_i - s\,x_i)\f$ for every \f$i\f$,
-  //! both new values computed from the old ones.
+  //! \f[ \begin{pmatrix} x_i \\ y_i \end{pmatrix} \leftarrow \begin{pmatrix} c & s \\ -s & c
+  //!     \end{pmatrix} \begin{pmatrix} x_i \\ y_i \end{pmatrix}, \qquad i = 0, \ldots, n-1. \f]
   //!
-  //! `x` and `y` have the same size.
+  //! Both new values of a pair are computed from its old values.
+  //!
+  //! The routine performs \f$6n\f$ operations.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -38,9 +40,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `x`, `y`: vectors to rotate.
+  //! - `x`, `y`: vectors to rotate, of the same size.
   //! - `c`: cosine of the rotation.
   //! - `s`: sine of the rotation.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: rot](https://www.netlib.org/lapack/explore-html/d1/d45/group__rot.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/rot.cpp}

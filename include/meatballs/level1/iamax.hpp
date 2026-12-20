@@ -19,11 +19,15 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_iamax mbs::iamax
   //! @ingroup meatballs_level1
-  //! @brief Finds the element of largest absolute value in a vector.
+  //! @brief Finds the index of the element of largest absolute value in a vector.
   //================================================================================================
   //! @ingroup meatballs_iamax
   //!
+  //! \f[ \min \left\{ i : \vert x_i \vert = \max_{0 \leq j < n} \vert x_j \vert \right\}. \f]
+  //!
   //! When the vector has a NaN element, the result is the index of the first one.
+  //!
+  //! The routine performs \f$n\f$ comparisons.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -41,8 +45,11 @@ namespace mbs
   //! @subgroupheader{Parameters}
   //! - `x`: vector to search.
   //!
-  //! @subgroupheader{Return value}
-  //! Index from zero of the first element of largest absolute value, and zero for an empty vector.
+  //! @subgroupheader{Return value} Zero-based index of the first element of largest absolute value,
+  //! or zero for an empty vector.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: iamax](https://www.netlib.org/lapack/explore-html/dd/d52/group__iamax.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/iamax.cpp}

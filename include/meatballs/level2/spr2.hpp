@@ -14,20 +14,25 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_spr2 mbs::spr2
   //! @ingroup meatballs_level2
-  //! @brief Adds a symmetric rank-two update to a symmetric packed matrix.
+  //! @brief Performs a rank-two update of a symmetric packed matrix.
   //================================================================================================
   //! @ingroup meatballs_spr2
   //!
   //! Computes \f$A \leftarrow \alpha x y^T + \alpha y x^T + A\f$ for the symmetric matrix \f$A\f$
   //! given by its packed triangle `a`.
   //!
+  //! \f[ a_{ij} \leftarrow a_{ij} + \alpha\, (x_i\, y_j + y_i\, x_j), \qquad 0 \leq j \leq i < n,
+  //!     \f]
+  //! for mbs::lower. With mbs::upper, the indices run over \f$j \geq i\f$.
+  //!
   //! The routine reads and writes the triangle that mbs::lower or mbs::upper selects in a view
-  //! built by mbs::packed. The packed storage contains the columns of the triangle one after the
-  //! other, or its rows in a row-major order, which makes n(n + 1)/2 elements for an n by n matrix.
+  //! built by mbs::packed. For an n-by-n matrix, the packed storage contains the n(n + 1)/2
+  //! elements of the triangle. They are stored column by column, or row by row in row-major order.
   //!
-  //! When `alpha` is zero, the routine reads neither the vectors nor `a`.
+  //! When `alpha` is zero, the routine does not read `x`, `y`, or `a`.
   //!
-  //! The size of `x` and of `y` is the number of rows of the matrix.
+  //! The routine performs \f$2n(n + 1)\f$ operations, two fused multiply-adds per element of the
+  //! packed triangle.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -44,9 +49,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of the update.
-  //! - `x`, `y`: vectors of the update.
-  //! - `a`: triangle of the packed matrix built by mbs::packed to update.
+  //! - `alpha`: scale factor of the update.
+  //! - `x`, `y`: update vectors, with \f$n\f$ elements each.
+  //! - `a`: packed triangle to update, built by mbs::packed.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: spr2](https://www.netlib.org/lapack/explore-html/de/ddd/group__hpr2.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/spr2.cpp}

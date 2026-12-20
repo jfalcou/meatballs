@@ -10,103 +10,111 @@
 //! @defgroup meatballs_level1 BLAS level 1
 //! @brief Routines on vectors.
 //!
-//! A level 1 routine takes its vectors as views that model mbs::strided_vector, such as a
-//! `std::span` or an mbs::vector_view, whose stride may be negative, or zero to repeat one
-//! element. The sizes an entry states are preconditions, which @ref meatballs_assume "MEATBALLS_ASSUME"
-//! checks.
+//! A level 1 routine takes its vectors as an mbs::vector_view or a `std::span`, or as any other
+//! type that models mbs::strided_vector.
 //!
-//! @code
-//! std::vector<double> x = {1, 2, 3}, y = {4, 5, 6};
-//! double const d = mbs::dot(std::span(x), std::span(y));
-//! @endcode
+//! The stride of an mbs::vector_view may be negative, and a stride of zero repeats one element.
+//!
+//! The sizes given in each entry are preconditions, checked by
+//! @ref meatballs_assume "MEATBALLS_ASSUME".
+//!
+//! @godbolt{doc/reference/level1.cpp}
 //======================================================================================================================
 
 //======================================================================================================================
 //! @defgroup meatballs_level2 BLAS level 2
 //! @brief Routines on a matrix and vectors.
 //!
-//! A level 2 routine takes a general matrix as a view that models mbs::strided_matrix, and a band
-//! or packed matrix as the view mbs::band or mbs::packed builds. A symmetric or triangular routine
-//! takes the triangle that mbs::lower or mbs::upper designates, and refuses a plain matrix at
-//! compile time.
+//! A level 2 routine takes a matrix and up to two vectors. The argument type depends on how the
+//! matrix is stored.
 //!
-//! The vectors of a level 2 routine have a nonzero stride. This condition and the sizes an entry
-//! states are preconditions, which @ref meatballs_assume "MEATBALLS_ASSUME" checks.
+//! - A general matrix is passed as an mbs::matrix_view, or as any type modeling
+//!   mbs::strided_matrix.
+//! - A band matrix is passed as a view built by mbs::band.
+//! - A packed matrix is passed as a view built by mbs::packed.
+//! - A symmetric or triangular matrix is passed as the triangle selected by mbs::lower or
+//!   mbs::upper. A call with a plain matrix does not compile.
 //!
-//! @code
-//! std::vector<double> a = {2, 1, 0, 4}, x = {2, 5};
-//! mbs::matrix_view const A(a.data(), 2, 2, mbs::layout::col_major);
-//! mbs::trsv(mbs::lower(A), std::span(x));
-//! @endcode
+//! The vectors are level 1 vectors with a nonzero stride.
+//!
+//! The nonzero stride and the sizes given in each entry are preconditions, checked by
+//! @ref meatballs_assume "MEATBALLS_ASSUME".
+//!
+//! @godbolt{doc/reference/level2.cpp}
 //======================================================================================================================
 
 //======================================================================================================================
 //! @defgroup meatballs_level3 BLAS level 3
 //! @brief Routines on matrices.
 //!
-//! A level 3 routine takes its general matrices as views that model mbs::strided_matrix, and a
-//! symmetric or triangular matrix as the triangle that mbs::lower or mbs::upper designates.
+//! A level 3 routine takes its general matrices as an mbs::matrix_view, or as any other type that
+//! models mbs::strided_matrix.
+//!
+//! A symmetric or triangular matrix is passed as the triangle that mbs::lower or mbs::upper
+//! selects.
+//!
 //! mbs::transpose gives the transpose of a matrix or of a triangle, and mbs::unit_diagonal marks a
-//! triangle whose diagonal is made of ones.
+//! triangle with a unit diagonal.
 //!
-//! mbs::symm, mbs::trmm, and mbs::trsm multiply or solve on the left when the triangle comes before
-//! the general matrix in their arguments, and on the right when it comes after it. The sizes an
-//! entry states are preconditions, which @ref meatballs_assume "MEATBALLS_ASSUME" checks.
+//! In mbs::symm, mbs::trmm, and mbs::trsm, the position of the triangle in the argument list gives
+//! its side. A triangle passed before the general matrix is on the left, and one passed after it is
+//! on the right.
 //!
-//! @code
-//! std::vector<double> a = {1, 2, 3, 4}, b = {1, 0, 0, 1}, c(4);
-//! mbs::matrix_view const A(a.data(), 2, 2, mbs::layout::col_major);
-//! mbs::matrix_view const B(b.data(), 2, 2, mbs::layout::col_major);
-//! mbs::gemm(1., A, B, 0., mbs::matrix_view(c.data(), 2, 2, mbs::layout::col_major));
-//! @endcode
+//! The sizes given in each entry are preconditions, checked by
+//! @ref meatballs_assume "MEATBALLS_ASSUME".
+//!
+//! @godbolt{doc/reference/level3.cpp}
 //======================================================================================================================
 
 //======================================================================================================================
 //! @defgroup meatballs_cblas CBLAS interface
-//! @brief Functions with the argument lists of the CBLAS reference.
+//! @brief Functions with the argument lists of the reference CBLAS.
 //!
-//! The functions of `mbs::cblas` take the arguments of the
-//! [CBLAS](https://www.netlib.org/blas/) functions of the same name, without the `cblas_` prefix,
-//! and call the routines of the C++ layer. With a negative increment `inc`, the element of index
-//! `i` of a vector of size `n` is at `x[(n - 1 - i) * |inc|]`, as in CBLAS. The enumerations have
-//! the values of their CBLAS counterparts.
+//! Each `mbs::cblas` function has the name of a [CBLAS](https://www.netlib.org/blas/) function
+//! without its `cblas_` prefix. It takes the same arguments and calls the corresponding C++ routine.
+//! A negative increment `inc` is interpreted as in CBLAS: element `i` of a vector of size `n` is then
+//! at `x[(n - 1 - i) * |inc|]`, while an mbs::vector_view with a negative stride has its element 0
+//! at `data()`. The enumerators have the same values as in CBLAS.
 //!
-//! A function checks with @ref meatballs_assume "MEATBALLS_ASSUME" the arguments that the reference
-//! passes to `xerbla`. Outside these checks, the functions behave as the reference BLAS of LAPACK
-//! 3.10 and later.
+//! @ref meatballs_assume "MEATBALLS_ASSUME" checks the arguments for which the reference calls
+//! `xerbla`. Apart from these checks, a function returns what the reference BLAS of LAPACK 3.10 and
+//! later returns, up to the rounding of the sums.
 //!
-//! @code
-//! std::vector<double> a = {1, 2, 3, 4, 5, 6}, x = {1, 1, 1}, y(2);
-//! mbs::cblas::dgemv(mbs::cblas::order::row_major, mbs::cblas::transpose::no_trans, 2, 3, 1.,
-//!                   a.data(), 3, x.data(), 1, 0., y.data(), 1);
-//! @endcode
+//! @godbolt{doc/reference/cblas.cpp}
 //======================================================================================================================
 
 //======================================================================================================================
 //! @defgroup meatballs_views Views and concepts
-//! @brief Views of vectors and matrices, and the concepts the routines check.
+//! @brief Vector and matrix views, and the concepts that routine arguments model.
 //!
-//! A view refers to elements stored elsewhere and copies none of them. It has a size and a stride
-//! per dimension. The routines accept any type that models mbs::strided_vector or
-//! mbs::strided_matrix, which a specialization of mbs::view_traits provides.
+//! A view refers to elements stored elsewhere, without a copy. It has a size and a stride per
+//! dimension.
 //!
-//! The constructors of the views and the functions that build them check their extents with
-//! @ref meatballs_assume "MEATBALLS_ASSUME".
+//! A routine accepts any type that models mbs::strided_vector or mbs::strided_matrix. A type models
+//! these concepts when mbs::view_traits is specialized for it, as it is for mbs::vector_view,
+//! `std::span`, and mbs::matrix_view.
 //!
-//! @code
-//! std::vector<double> a(6);
-//! mbs::matrix_view const A(a.data(), 2, 3, mbs::layout::row_major);
-//! auto const At = mbs::transpose(A);
-//! @endcode
+//! Functions build the views that the routines take:
+//!
+//! - the view of a matrix stored in a BLAS format.
+//! - the triangle that a symmetric or triangular routine reads.
+//! - the transpose of a view, without a copy of its elements.
+//!
+//! A view's extents are checked by @ref meatballs_assume "MEATBALLS_ASSUME" when the view is
+//! built.
+//!
+//! A column of a row-major matrix is an mbs::vector_view whose stride is the number of columns.
+//!
+//! @godbolt{doc/reference/views.cpp}
 //======================================================================================================================
 
 //======================================================================================================================
 //! @defgroup meatballs_configuration Configuration
-//! @brief Checks of the preconditions, and the user settings that replace their defaults.
+//! @brief Precondition checks, and the user settings that override the library defaults.
 //!
-//! The routines check their preconditions with @ref meatballs_assume "MEATBALLS_ASSUME", which a
-//! build with `NDEBUG` removes. A failed check reports the condition and calls `std::abort()`.
+//! The routines check their preconditions with @ref meatballs_assume "MEATBALLS_ASSUME", which
+//! `NDEBUG` disables. On a failed check, the macro reports the condition and calls `std::abort()`.
 //!
-//! A file `mbs_config.hpp` on the include path defines mbs::config::overrides, whose function
-//! `assertion_failed` replaces the report.
+//! A file `mbs_config.hpp` on the include path can define mbs::config::overrides,
+//! whose static member function `assertion_failed` replaces the report.
 //======================================================================================================================

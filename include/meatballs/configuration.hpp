@@ -14,18 +14,18 @@
 #if __has_include(<mbs_config.hpp>)
 #include <mbs_config.hpp>
 #else
-//! @brief Settings of the library, and the user settings that replace them
+//! @brief Library settings, and the user settings that override them
 namespace mbs::config
 {
   //====================================================================================================================
   //! @ingroup meatballs_configuration
-  //! @brief User settings that replace the defaults of the library
+  //! @brief User settings that override the library defaults
   //!
-  //! The library defines it empty. A file `mbs_config.hpp` on the include path defines it instead,
-  //! and each member it declares replaces one default of the library.
+  //! The library defines it as an empty struct. A file `mbs_config.hpp` on the include path defines
+  //! it instead, and each member declared there overrides one library default.
   //!
   //! A static function `assertion_failed(char const*, std::source_location, auto const&...)`
-  //! replaces the report of a failed check of MEATBALLS_ASSERT. Its arguments are:
+  //! replaces the report that MEATBALLS_ASSERT prints when a check fails. It receives:
   //! - the text of the condition.
   //! - the location of the check.
   //! - the extra arguments of the check.
@@ -73,13 +73,13 @@ namespace mbs::detail
 //======================================================================================================================
 //! @ingroup meatballs_assert
 //!
-//! If `COND` is false, writes a diagnostic on the standard error stream and calls `std::abort()`.
-//! The diagnostic gives the text of `COND` and its location in the source, then the extra
+//! If `COND` is false, writes a diagnostic to the standard error stream and calls `std::abort()`.
+//! The diagnostic contains the text of `COND` and its source location, followed by the extra
 //! arguments. `NDEBUG` has no effect on it.
 //!
-//! A static function `assertion_failed` of mbs::config::overrides replaces the diagnostic, and
-//! `std::abort()` is still called after it returns. A `MEATBALLS_ASSERT` defined before the first
-//! header of **MEATBALLS** replaces this macro.
+//! A static member function `assertion_failed` in mbs::config::overrides replaces the diagnostic,
+//! and `std::abort()` is still called after it returns. A `MEATBALLS_ASSERT` defined before any
+//! **MEATBALLS** header is included replaces this macro.
 //!
 //! @groupheader{Header file}
 //! @code
@@ -115,12 +115,12 @@ namespace mbs::detail
 //======================================================================================================================
 //! @ingroup meatballs_assume
 //!
-//! If `NDEBUG` is defined where the first header of **MEATBALLS** is included, does nothing and
-//! does not evaluate `COND`. Otherwise expands to `MEATBALLS_ASSERT(COND, ...)`.
+//! If `NDEBUG` is defined when the first **MEATBALLS** header is included, does nothing and does
+//! not evaluate `COND`. Otherwise expands to `MEATBALLS_ASSERT(COND, ...)`.
 //!
-//! Every routine checks its preconditions with it, and the CBLAS functions check the arguments that
-//! the reference BLAS passes to `xerbla`. A `MEATBALLS_ASSUME` defined before the first header of
-//! **MEATBALLS** replaces this macro.
+//! Every routine checks its preconditions with it, and the CBLAS functions check the arguments for
+//! which the reference BLAS calls `xerbla`. A `MEATBALLS_ASSUME` defined before any **MEATBALLS**
+//! header is included replaces this macro.
 //!
 //! @groupheader{Header file}
 //! @code

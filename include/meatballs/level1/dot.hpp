@@ -18,7 +18,14 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_dot
   //!
-  //! `x` and `y` have the same size.
+  //! \f[ x^T y = \sum_{i=0}^{n-1} x_i\, y_i. \f]
+  //!
+  //! The routine performs \f$2n\f$ operations.
+  //!
+  //! A contiguous vector of \f$2^{15}\f$ elements or more is summed in 64 blocks whose partial sums
+  //! are added in block order. The result does not depend on the number of threads.
+  //! Each sum is computed in a different order than in the reference BLAS and can be rounded
+  //! differently.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -35,10 +42,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `x`, `y`: vectors to multiply.
+  //! - `x`, `y`: vectors to multiply, of the same size.
   //!
-  //! @subgroupheader{Return value}
-  //! \f$\sum_i x_i\,y_i\f$, and zero for empty vectors.
+  //! @subgroupheader{Return value} \f$\sum_i x_i\,y_i\f$, or zero for empty vectors.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: dot](https://www.netlib.org/lapack/explore-html/d1/dcc/group__dot.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/dot.cpp}

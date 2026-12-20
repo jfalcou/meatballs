@@ -18,7 +18,9 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_scal
   //!
-  //! Computes \f$x \leftarrow \alpha x\f$.
+  //! \f[ x_i \leftarrow \alpha\, x_i, \qquad i = 0, \ldots, n-1. \f]
+  //!
+  //! The routine performs \f$n\f$ operations.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -36,6 +38,9 @@ namespace mbs
   //! @subgroupheader{Parameters}
   //! - `alpha`: scalar factor.
   //! - `x`: vector to scale.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: scal](https://www.netlib.org/lapack/explore-html/d2/de8/group__scal.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/scal.cpp}

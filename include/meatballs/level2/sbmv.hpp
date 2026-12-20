@@ -14,26 +14,28 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_sbmv mbs::sbmv
   //! @ingroup meatballs_level2
-  //! @brief Multiplies a vector by a symmetric band matrix.
+  //! @brief Multiplies a symmetric band matrix by a vector.
   //================================================================================================
   //! @ingroup meatballs_sbmv
   //!
   //! Computes \f$y \leftarrow \alpha A x + \beta y\f$ for the symmetric band matrix \f$A\f$ given
   //! by its triangle `a`.
   //!
-  //! The routine reads the triangle that mbs::lower or mbs::upper selects in a view built by
-  //! mbs::band, and no element outside it. The storage given to mbs::band is in the band format of
-  //! the BLAS, a matrix whose column j contains the elements of the band that lie in column j of
-  //! the triangle.
+  //! \f[ y_i \leftarrow \alpha \sum_{j=\max(0,\, i-k)}^{\min(n-1,\, i+k)} a_{ij}\, x_j
+  //!     + \beta\, y_i, \qquad i = 0, \ldots, n-1, \f]
+  //! where \f$k\f$ is the number of diagonals on either side of the main one, and
+  //! \f$a_{ij} = a_{ji}\f$ is read from the triangle.
   //!
-  //! With mbs::upper, the triangle covers the `ku` diagonals above the main one, and with
-  //! mbs::lower the `kl` diagonals below it.
+  //! The routine reads only the triangle that mbs::lower or mbs::upper selects in a view built by
+  //! mbs::band. The storage given to mbs::band is in the BLAS band format: its column j contains
+  //! the elements of the band in column j of the triangle.
+  //! With mbs::upper, the triangle has the `ku` diagonals above the main one, and with mbs::lower
+  //! the `kl` diagonals below it.
   //!
   //! When `alpha` is zero, the routine reads neither `a` nor `x`.
+  //! When `beta` is zero, the routine does not read the initial values of `y`.
   //!
-  //! When `beta` is zero, the routine does not read the initial content of `y`.
-  //!
-  //! The size of `x` and of `y` is the number of rows of the matrix.
+  //! The routine performs at most \f$2n(2k + 1)\f$ operations.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -51,11 +53,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A x\f$.
+  //! - `alpha`: scale factor of \f$A x\f$.
   //! - `a`: triangle of the band matrix built by mbs::band.
-  //! - `x`: vector to multiply.
-  //! - `beta`: scale of `y`.
-  //! - `y`: vector to update.
+  //! - `x`: vector of \f$n\f$ elements to multiply.
+  //! - `beta`: scale factor of `y`.
+  //! - `y`: vector of \f$n\f$ elements to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: sbmv](https://www.netlib.org/lapack/explore-html/da/dd4/group__hbmv.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/sbmv.cpp}

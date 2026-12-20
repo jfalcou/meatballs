@@ -20,9 +20,9 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_copy
   //!
-  //! Computes \f$y \leftarrow x\f$.
+  //! \f[ y_i \leftarrow x_i, \qquad i = 0, \ldots, n-1. \f]
   //!
-  //! `x` and `y` have the same size.
+  //! The routine moves \f$n\f$ elements and performs no arithmetic.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -39,7 +39,10 @@ namespace mbs
   //!
   //! @subgroupheader{Parameters}
   //! - `x`: vector to read.
-  //! - `y`: vector to write.
+  //! - `y`: vector to write, of the same size as `x`.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: copy](https://www.netlib.org/lapack/explore-html/d5/d2b/group__copy.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/copy.cpp}

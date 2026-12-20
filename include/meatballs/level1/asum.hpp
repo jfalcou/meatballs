@@ -23,6 +23,13 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_asum
   //!
+  //! \f[ \sum_{i=0}^{n-1} \vert x_i \vert. \f]
+  //!
+  //! The routine performs \f$n\f$ additions of absolute values.
+  //!
+  //! Each sum is computed in a different order than in the reference BLAS and can be rounded
+  //! differently.
+  //!
   //! @groupheader{Header file}
   //! @code
   //! #include <meatballs/meatballs.hpp>
@@ -39,8 +46,10 @@ namespace mbs
   //! @subgroupheader{Parameters}
   //! - `x`: vector to sum.
   //!
-  //! @subgroupheader{Return value}
-  //! \f$\sum_i |x_i|\f$, and zero for an empty vector.
+  //! @subgroupheader{Return value} \f$\sum_i |x_i|\f$, or zero for an empty vector.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: asum](https://www.netlib.org/lapack/explore-html/d5/d72/group__asum.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/asum.cpp}

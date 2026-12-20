@@ -14,20 +14,24 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_syr2 mbs::syr2
   //! @ingroup meatballs_level2
-  //! @brief Adds a symmetric rank-two update to a symmetric matrix.
+  //! @brief Performs a rank-two update of a symmetric matrix.
   //================================================================================================
   //! @ingroup meatballs_syr2
   //!
   //! Computes \f$A \leftarrow \alpha x y^T + \alpha y x^T + A\f$ for the symmetric matrix \f$A\f$
   //! given by its triangle `a`.
   //!
-  //! The routine reads and writes the triangle that mbs::lower or mbs::upper selects in a matrix
-  //! view. Of the n by n elements of the view, the routine updates the n(n + 1)/2 that lie in the
-  //! triangle, and leaves the elements outside it unchanged.
+  //! \f[ a_{ij} \leftarrow a_{ij} + \alpha\, (x_i\, y_j + y_i\, x_j), \qquad 0 \leq j \leq i < n,
+  //!     \f]
+  //! for mbs::lower. With mbs::upper, the indices run over \f$j \geq i\f$.
   //!
-  //! When `alpha` is zero, the routine reads neither the vectors nor `a`.
+  //! The routine updates only the n(n + 1)/2 elements of the triangle that mbs::lower or mbs::upper
+  //! selects in an n-by-n matrix view, and leaves the elements outside it unchanged.
   //!
-  //! The size of `x` and of `y` is the number of rows of the matrix.
+  //! When `alpha` is zero, the routine does not read `x`, `y`, or `a`.
+  //!
+  //! The routine performs \f$2n(n + 1)\f$ operations, two fused multiply-adds per element of the
+  //! triangle.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -44,9 +48,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of the update.
-  //! - `x`, `y`: vectors of the update.
+  //! - `alpha`: scale factor of the update.
+  //! - `x`, `y`: update vectors, with \f$n\f$ elements each.
   //! - `a`: triangle of the matrix to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: syr2](https://www.netlib.org/lapack/explore-html/dd/de5/group__her2.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/syr2.cpp}

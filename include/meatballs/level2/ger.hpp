@@ -21,9 +21,12 @@ namespace mbs
   //! Computes \f$A \leftarrow \alpha x y^T + A\f$, where \f$A\f$ is the \f$m \times n\f$ matrix
   //! `a`.
   //!
-  //! When `alpha` is zero, the routine reads neither the vectors nor `a`.
+  //! \f[ a_{ij} \leftarrow a_{ij} + \alpha\, x_i\, y_j, \qquad i = 0, \ldots, m-1, \quad j = 0,
+  //!     \ldots, n-1. \f]
   //!
-  //! `x` has \f$m\f$ elements, and `y` has \f$n\f$.
+  //! When `alpha` is zero, the routine reads neither `x` nor `a`.
+  //!
+  //! The routine performs \f$2mn\f$ operations, one fused multiply-add per element of \f$A\f$.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -40,9 +43,13 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of the outer product.
-  //! - `x`, `y`: vectors of the outer product.
+  //! - `alpha`: scale factor of the outer product.
+  //! - `x`: left vector of the outer product, with \f$m\f$ elements.
+  //! - `y`: right vector of the outer product, with \f$n\f$ elements.
   //! - `a`: matrix to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: ger](https://www.netlib.org/lapack/explore-html/d8/d75/group__ger.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/ger.cpp}

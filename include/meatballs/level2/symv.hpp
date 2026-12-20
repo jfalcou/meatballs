@@ -14,22 +14,27 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_symv mbs::symv
   //! @ingroup meatballs_level2
-  //! @brief Multiplies a vector by a symmetric matrix.
+  //! @brief Multiplies a symmetric matrix by a vector.
   //================================================================================================
   //! @ingroup meatballs_symv
   //!
   //! Computes \f$y \leftarrow \alpha A x + \beta y\f$ for the symmetric matrix \f$A\f$ given by its
   //! triangle `a`.
   //!
-  //! The routine reads the triangle that mbs::lower or mbs::upper selects in a matrix view. Of the
-  //! n by n elements of the view, the routine reads the n(n + 1)/2 that lie in the triangle, and
-  //! the elements outside it may contain any value.
+  //! \f[ y_i \leftarrow \alpha \sum_{j=0}^{n-1} a_{ij}\, x_j + \beta\, y_i, \qquad i = 0, \ldots,
+  //!     n-1, \f]
+  //! where \f$a_{ij} = a_{ji}\f$ is read from the triangle, below the diagonal for mbs::lower and
+  //! above it for mbs::upper.
+  //!
+  //! The routine reads only the n(n + 1)/2 elements of the triangle that mbs::lower or mbs::upper
+  //! selects in an n-by-n matrix view, and the elements outside it may contain any value.
   //!
   //! When `alpha` is zero, the routine reads neither `a` nor `x`.
+  //! When `beta` is zero, the routine does not read the initial values of `y`.
   //!
-  //! When `beta` is zero, the routine does not read the initial content of `y`.
-  //!
-  //! The size of `x` and of `y` is the number of rows of the matrix.
+  //! The routine performs \f$2n^2\f$ operations. From order 363 on, each thread adds the products
+  //! of its column range to a buffer of its own, so the rounding of the result depends on the
+  //! number of threads.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -47,11 +52,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A x\f$.
+  //! - `alpha`: scale factor of \f$A x\f$.
   //! - `a`: triangle of the matrix.
-  //! - `x`: vector to multiply.
-  //! - `beta`: scale of `y`.
-  //! - `y`: vector to update.
+  //! - `x`: vector of \f$n\f$ elements to multiply.
+  //! - `beta`: scale factor of `y`.
+  //! - `y`: vector of \f$n\f$ elements to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: symv](https://www.netlib.org/lapack/explore-html/db/d17/group__hemv.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/symv.cpp}

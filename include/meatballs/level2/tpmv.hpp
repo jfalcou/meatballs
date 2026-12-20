@@ -14,18 +14,23 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_tpmv mbs::tpmv
   //! @ingroup meatballs_level2
-  //! @brief Multiplies a vector by a triangular packed matrix.
+  //! @brief Multiplies a triangular packed matrix by a vector.
   //================================================================================================
   //! @ingroup meatballs_tpmv
   //!
   //! Computes \f$x \leftarrow A x\f$ in place, where \f$A\f$ is the triangular packed matrix `a`.
-  //! The vector `x` contains the operand before the call, and the product after it.
+  //! The vector `x` contains the operand before the call, and the product after it. With
+  //! @ref meatballs_transpose "mbs::transpose(a)", the routine multiplies by the transposed matrix.
   //!
-  //! The triangle comes from mbs::lower or mbs::upper applied to a view that mbs::packed builds.
-  //! mbs::unit_diagonal takes a diagonal of ones, which the routine does not read, and
-  //! `mbs::transpose(a)` multiplies by the transposed matrix.
+  //! \f[ x_i \leftarrow \sum_{j=0}^{i} a_{ij}\, x_j, \qquad i = n-1, \ldots, 0, \f]
+  //! for mbs::lower, with \f$a_{ij}\f$ read from the packed triangle. With mbs::upper, the sum runs
+  //! over \f$j \geq i\f$ and the index \f$i\f$ increases from 0.
+  //! With mbs::unit_diagonal, \f$a_{ii} = 1\f$.
   //!
-  //! The size of `x` is the number of rows of the matrix.
+  //! The triangle is selected by mbs::lower or mbs::upper in a view built by mbs::packed. With
+  //! mbs::unit_diagonal, the diagonal is taken as ones and is not read.
+  //!
+  //! The routine performs \f$n^2\f$ operations.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -43,7 +48,10 @@ namespace mbs
   //!
   //! @subgroupheader{Parameters}
   //! - `a`: triangle of the packed matrix built by mbs::packed.
-  //! - `x`: vector to multiply, replaced by the product.
+  //! - `x`: vector of \f$n\f$ elements to multiply, replaced by the product.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: tpmv](https://www.netlib.org/lapack/explore-html/db/d62/group__tpmv.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/tpmv.cpp}

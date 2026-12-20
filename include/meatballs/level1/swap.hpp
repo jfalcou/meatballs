@@ -22,7 +22,9 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_swap
   //!
-  //! `x` and `y` have the same size.
+  //! \f[ (x_i, y_i) \leftarrow (y_i, x_i), \qquad i = 0, \ldots, n-1. \f]
+  //!
+  //! The routine moves \f$2n\f$ elements and performs no arithmetic.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -38,7 +40,10 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `x`, `y`: vectors to exchange.
+  //! - `x`, `y`: vectors to exchange, of the same size.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: swap](https://www.netlib.org/lapack/explore-html/d7/d51/group__swap.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/swap.cpp}

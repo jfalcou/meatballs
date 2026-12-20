@@ -19,16 +19,27 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_syrk
   //!
-  //! Computes \f$C \leftarrow \alpha A A^T + \beta C\f$ for a matrix `a` of n rows and k columns,
-  //! and the symmetric matrix of n rows and columns whose triangle is `c`. Passing
-  //! @ref mbs::transpose "mbs::transpose(a)" in place of `a` computes
-  //! \f$C \leftarrow \alpha A^T A + \beta C\f$, where `c` has k rows and columns.
+  //! Computes \f$C \leftarrow \alpha A A^T + \beta C\f$, where `a` is n by k and \f$C\f$ is the
+  //! n-by-n symmetric matrix whose triangle is `c`. With
+  //! @ref meatballs_transpose "mbs::transpose(a)", the routine computes
+  //! \f$C \leftarrow \alpha A^T A + \beta C\f$, where `c` is k by k.
+  //!
+  //! \f[ c_{ij} \leftarrow \alpha \sum_{l=0}^{k-1} a_{il}\, a_{jl} + \beta\, c_{ij}, \qquad 0 \leq
+  //!     j \leq i < n, \f]
+  //! for mbs::lower. With mbs::upper, the indices run over \f$j \geq i\f$. For \f$A^T A\f$, the
+  //! sum is \f$\sum_l a_{li}\, a_{lj}\f$.
   //!
   //! Only the triangle that mbs::lower or mbs::upper selects in a matrix view is read and written,
   //! and the elements outside it are left unchanged.
   //!
-  //! If `alpha` is zero, `a` is never read. If `beta` is zero, the initial content of `c` is never
-  //! read.
+  //! When `alpha` is zero, the routine does not read `a`.
+  //! When `beta` is zero, the routine does not read the initial values of `c`.
+  //!
+  //! The routine performs \f$n(n + 1)k\f$ operations, about half as many as mbs::gemm on the same
+  //! operands, since only one triangle is computed.
+  //!
+  //! Each sum is computed in a different order than in the reference BLAS and can be rounded
+  //! differently.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -45,10 +56,13 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A A^T\f$.
+  //! - `alpha`: scale factor of \f$A A^T\f$.
   //! - `a`: matrix.
-  //! - `beta`: scale of `c`.
+  //! - `beta`: scale factor of `c`.
   //! - `c`: triangle of the matrix to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: syrk](https://www.netlib.org/lapack/explore-html/d4/d6e/group__herk.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level3/syrk.cpp}

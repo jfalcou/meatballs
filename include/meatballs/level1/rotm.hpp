@@ -16,24 +16,30 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_rotm mbs::rotm
   //! @ingroup meatballs_level1
-  //! @brief Applies a modified Givens rotation to two vectors.
+  //! @brief Applies a modified Givens transformation to two vectors.
   //================================================================================================
   //! @ingroup meatballs_rotm
   //!
-  //! Applies the 2 by 2 matrix \f$H\f$, encoded in `param`, to each pair of elements of `x` and `y`
-  //! that share an index.
+  //! Applies the 2-by-2 matrix \f$H\f$ encoded in `param` to each pair of elements of `x` and `y`
+  //! with the same index.
+  //!
+  //! \f[ \begin{pmatrix} x_i \\ y_i \end{pmatrix} \leftarrow \begin{pmatrix} h_{11} & h_{12}
+  //!     \\ h_{21} & h_{22} \end{pmatrix} \begin{pmatrix} x_i \\ y_i \end{pmatrix}, \qquad i = 0,
+  //!     \ldots, n-1. \f]
   //!
   //! The first element of `param` is a flag that selects the form of the matrix, and the four
-  //! following elements give h11, h21, h12, and h22 in that order. The flag takes the following
-  //! values:
+  //! following elements give \f$h_{11}\f$, \f$h_{21}\f$, \f$h_{12}\f$, and \f$h_{22}\f$ in that
+  //! order. The flag takes the following values:
   //!
-  //! - -2 denotes the identity, and the routine leaves both vectors unchanged.
-  //! - -1 denotes a matrix whose four elements are read from `param`.
-  //! - 0 denotes a matrix whose diagonal elements are 1, with h21 and h12 read from `param`.
-  //! - 1 denotes a matrix with h12 = 1 and h21 = -1, whose h11 and h22 are read from
-  //!   `param`.
+  //! - The flag -2 denotes the identity, and the routine leaves both vectors unchanged.
+  //! - The flag -1 denotes a matrix whose four elements are read from `param`.
+  //! - The flag 0 denotes a matrix with \f$h_{11} = h_{22} = 1\f$, whose \f$h_{21}\f$ and
+  //!   \f$h_{12}\f$ are read from `param`.
+  //! - The flag 1 denotes a matrix with \f$h_{12} = 1\f$ and \f$h_{21} = -1\f$, whose
+  //!   \f$h_{11}\f$ and \f$h_{22}\f$ are read from `param`.
   //!
-  //! `x` and `y` have the same size.
+  //! The routine performs at most \f$6n\f$ operations, and fewer when the flag fixes elements of
+  //! \f$H\f$ to 0 or 1.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -50,8 +56,11 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `x`, `y`: vectors to rotate.
+  //! - `x`, `y`: vectors to transform, of the same size.
   //! - `param`: flag and elements of \f$H\f$.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: rotm](https://www.netlib.org/lapack/explore-html/dc/d23/group__rotm.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/rotm.cpp}

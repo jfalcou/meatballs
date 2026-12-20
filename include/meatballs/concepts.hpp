@@ -21,39 +21,188 @@ namespace mbs
   //!
   //! A specialization of `view_traits` for a type `V` defines:
   //!
-  //! - `value_type`, the element type, `const` for a read-only view.
-  //! - `rank`, 1 for a vector and 2 for a matrix.
-  //! - `size(v, d)`, the number of elements along the dimension `d`.
-  //! - `stride(v, d)`, the distance in elements between two neighbors along the dimension `d`.
-  //! - `data(v)`, the address of the element of index 0.
+  //! - `value_type`: the element type, `const` for a read-only view.
+  //! - `rank`: 1 for a vector and 2 for a matrix.
+  //! - `size(v, d)`: the number of elements along the dimension `d`.
+  //! - `stride(v, d)`: the distance between two consecutive elements along the dimension `d`,
+  //!   counted in elements.
+  //! - `data(v)`: the address of the element at index 0.
   //!
   //! The primary template is not defined, so a type without a specialization models neither
   //! mbs::strided_vector nor mbs::strided_matrix.
   //====================================================================================================================
   template<typename V> struct view_traits;
 
-  //! Element type of a view, read from its mbs::view_traits
+  //! @}
+
+  //================================================================================================
+  //! @defgroup meatballs_element_t mbs::element_t
+  //! @ingroup meatballs_views
+  //! @brief Element type of a view, given by its mbs::view_traits.
+  //================================================================================================
+  //! @ingroup meatballs_element_t
+  //!
+  //! The type is `const` for a read-only view. References and cv-qualifiers on `V` are removed
+  //! before mbs::view_traits is read.
+  //!
+  //! @groupheader{Header file}
+  //! @code
+  //! #include <meatballs/meatballs.hpp>
+  //! @endcode
+  //!
+  //! @groupheader{Declaration}
+  //! @code
+  //! namespace mbs
+  //! {
+  //!   template<typename V>
+  //!   using element_t = typename view_traits<std::remove_cvref_t<V>>::value_type;
+  //! }
+  //! @endcode
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{doc/views/element_t.cpp}
+  //================================================================================================
   template<typename V> using element_t = typename view_traits<std::remove_cvref_t<V>>::value_type;
 
-  //! Element type of a view, without its `const`
+  //================================================================================================
+  //! @defgroup meatballs_value_t mbs::value_t
+  //! @ingroup meatballs_views
+  //! @brief Element type of a view, without its `const`.
+  //================================================================================================
+  //! @ingroup meatballs_value_t
+  //!
+  //! The routines' scalar arguments `alpha` and `beta` have this type, and so do the results of
+  //! mbs::dot, mbs::nrm2, and mbs::asum.
+  //!
+  //! @groupheader{Header file}
+  //! @code
+  //! #include <meatballs/meatballs.hpp>
+  //! @endcode
+  //!
+  //! @groupheader{Declaration}
+  //! @code
+  //! namespace mbs
+  //! {
+  //!   template<typename V> using value_t = std::remove_const_t<element_t<V>>;
+  //! }
+  //! @endcode
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{doc/views/value_t.cpp}
+  //================================================================================================
   template<typename V> using value_t   = std::remove_const_t<element_t<V>>;
 
-  //! Number of elements of a view along the dimension `d`
+  //================================================================================================
+  //! @defgroup meatballs_size mbs::size
+  //! @ingroup meatballs_views
+  //! @brief Returns the number of elements of a view along a dimension.
+  //================================================================================================
+  //! @ingroup meatballs_size
+  //!
+  //! Dimension 0 of a matrix indexes its rows, and dimension 1 its columns. A vector has only
+  //! dimension 0.
+  //!
+  //! @groupheader{Header file}
+  //! @code
+  //! #include <meatballs/meatballs.hpp>
+  //! @endcode
+  //!
+  //! @groupheader{Call Signature}
+  //! @code
+  //! namespace mbs
+  //! {
+  //!   template<typename V> constexpr std::ptrdiff_t size(V const& v, int d = 0);
+  //! }
+  //! @endcode
+  //!
+  //! @subgroupheader{Parameters}
+  //! - `v`: view of a type for which mbs::view_traits is specialized.
+  //! - `d`: dimension, 0 by default.
+  //!
+  //! @subgroupheader{Return value} The number of elements of `v` along the dimension `d`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{doc/views/size.cpp}
+  //================================================================================================
   template<typename V> constexpr std::ptrdiff_t size(V const& v, int d = 0)
   {
     return view_traits<V>::size(v, d);
   }
 
-  //! Distance in elements between two neighbors of a view along the dimension `d`
+  //================================================================================================
+  //! @defgroup meatballs_stride mbs::stride
+  //! @ingroup meatballs_views
+  //! @brief Returns the distance between consecutive elements of a view along a dimension.
+  //================================================================================================
+  //! @ingroup meatballs_stride
+  //!
+  //! The distance is counted in elements, and may be negative or zero for a vector.
+  //!
+  //! @groupheader{Header file}
+  //! @code
+  //! #include <meatballs/meatballs.hpp>
+  //! @endcode
+  //!
+  //! @groupheader{Call Signature}
+  //! @code
+  //! namespace mbs
+  //! {
+  //!   template<typename V> constexpr std::ptrdiff_t stride(V const& v, int d = 0);
+  //! }
+  //! @endcode
+  //!
+  //! @subgroupheader{Parameters}
+  //! - `v`: view of a type for which mbs::view_traits is specialized.
+  //! - `d`: dimension, 0 by default, as in mbs::size.
+  //!
+  //! @subgroupheader{Return value} The distance between two consecutive elements of `v` along the
+  //! dimension `d`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{doc/views/stride.cpp}
+  //================================================================================================
   template<typename V> constexpr std::ptrdiff_t stride(V const& v, int d = 0)
   {
     return view_traits<V>::stride(v, d);
   }
 
-  //! Address of the element of index 0 of a view
+  //================================================================================================
+  //! @defgroup meatballs_data mbs::data
+  //! @ingroup meatballs_views
+  //! @brief Returns the address of element 0 of a view.
+  //================================================================================================
+  //! @ingroup meatballs_data
+  //!
+  //! With a negative stride, the other elements of a vector are at lower addresses.
+  //!
+  //! @groupheader{Header file}
+  //! @code
+  //! #include <meatballs/meatballs.hpp>
+  //! @endcode
+  //!
+  //! @groupheader{Call Signature}
+  //! @code
+  //! namespace mbs
+  //! {
+  //!   template<typename V> constexpr auto data(V const& v);
+  //! }
+  //! @endcode
+  //!
+  //! @subgroupheader{Parameters}
+  //! - `v`: view of a type for which mbs::view_traits is specialized.
+  //!
+  //! @subgroupheader{Return value} A pointer to the element at index 0 of a vector, or at
+  //! \f$(0, 0)\f$ of a matrix.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{doc/views/data.cpp}
+  //================================================================================================
   template<typename V> constexpr auto data(V const& v) { return view_traits<V>::data(v); }
 
-  //! @brief An element type of the routines, `float` or `double`, possibly `const`
+  //! @addtogroup meatballs_views
+  //! @{
+
+  //! @brief An element type accepted by the routines: `float` or `double`, possibly `const`
   template<typename T>
   concept real =
       std::same_as<std::remove_const_t<T>, float> || std::same_as<std::remove_const_t<T>, double>;

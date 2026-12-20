@@ -17,21 +17,30 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_rotmg mbs::rotmg
   //! @ingroup meatballs_level1
-  //! @brief Builds a modified Givens rotation that zeroes the second component of a scaled vector.
+  //! @brief Builds a modified Givens transformation that zeroes the second component of a scaled
+  //! vector.
   //================================================================================================
   //! @ingroup meatballs_rotmg
   //!
-  //! Computes the modified Givens matrix H that maps the vector (x1, y1) to (x1', 0), and the
-  //! scales d1' and d2' that preserve the weighted norm, so that \f$H^T D' H = D\f$ for the
-  //! diagonal matrices D of (d1, d2) and D' of (d1', d2').
+  //! Computes the modified Givens matrix \f$H\f$ that maps the vector \f$(x_1, y_1)\f$ to
+  //! \f$(x_1', 0)\f$, and the scale factors \f$d_1'\f$ and \f$d_2'\f$ that preserve the weighted
+  //! norm.
   //!
-  //! On return, `d1`, `d2`, and `x1` contain d1', d2', and x1', and the array `param` contains H in
-  //! the form that mbs::rotm reads.
+  //! \f[ H \begin{pmatrix} x_1 \\ y_1 \end{pmatrix} = \begin{pmatrix} x_1' \\ 0 \end{pmatrix},
+  //!     \qquad H^T D' H = D, \f]
+  //! where \f$D = \mathrm{diag}(d_1, d_2)\f$ and \f$D' = \mathrm{diag}(d_1', d_2')\f$. The matrix
+  //! \f$G = D'^{1/2} H D^{-1/2}\f$ is then the plane rotation that maps
+  //! \f$(\sqrt{d_1}\,x_1, \sqrt{d_2}\,y_1)\f$ to \f$(\sqrt{d_1'}\,x_1', 0)\f$, and applying \f$H\f$
+  //! performs this rotation on the scaled vectors without a square root.
   //!
-  //! The routine rescales H by powers of 4096 so that d1' and d2' stay between 4096 to the power -2
-  //! and 4096 squared.
+  //! On return, `d1`, `d2`, and `x1` contain \f$d_1'\f$, \f$d_2'\f$, and \f$x_1'\f$, and the array
+  //! `param` contains \f$H\f$ in the form used by mbs::rotm.
   //!
-  //! A negative `d1` sets `d1`, `d2`, `x1`, and the elements of H to zero, with the flag -1.
+  //! The routine rescales \f$H\f$ by powers of 4096 so that \f$d_1'\f$ and \f$d_2'\f$ stay between
+  //! \f$4096^{-2}\f$ and \f$4096^2\f$. This rescaling is exact.
+  //!
+  //! If `d1` is negative, `d1`, `d2`, `x1`, and the elements of \f$H\f$ are set to zero, and the
+  //! flag to -1.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -47,10 +56,13 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `d1`, `d2`: scales of the two components, updated.
+  //! - `d1`, `d2`: scale factors of the two components, updated.
   //! - `x1`: first component, updated.
   //! - `y1`: second component.
-  //! - `param`: flag and elements of \f$H\f$, as mbs::rotm describes them.
+  //! - `param`: flag and elements of \f$H\f$, in the layout mbs::rotm takes.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: rotmg](https://www.netlib.org/lapack/explore-html/d3/dd5/group__rotmg.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/rotmg.cpp}

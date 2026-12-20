@@ -14,20 +14,23 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_syr mbs::syr
   //! @ingroup meatballs_level2
-  //! @brief Adds a symmetric rank-one update to a symmetric matrix.
+  //! @brief Performs a rank-one update of a symmetric matrix.
   //================================================================================================
   //! @ingroup meatballs_syr
   //!
   //! Computes \f$A \leftarrow \alpha x x^T + A\f$ for the symmetric matrix \f$A\f$ given by its
   //! triangle `a`.
   //!
-  //! The routine reads and writes the triangle that mbs::lower or mbs::upper selects in a matrix
-  //! view. Of the n by n elements of the view, the routine updates the n(n + 1)/2 that lie in the
-  //! triangle, and leaves the elements outside it unchanged.
+  //! \f[ a_{ij} \leftarrow a_{ij} + \alpha\, x_i\, x_j, \qquad 0 \leq j \leq i < n, \f]
+  //! for mbs::lower. With mbs::upper, the indices run over \f$j \geq i\f$.
   //!
-  //! When `alpha` is zero, the routine reads neither the vectors nor `a`.
+  //! The routine updates only the n(n + 1)/2 elements of the triangle that mbs::lower or mbs::upper
+  //! selects in an n-by-n matrix view, and leaves the elements outside it unchanged.
   //!
-  //! The size of `x` is the number of rows of the matrix.
+  //! When `alpha` is zero, the routine reads neither `x` nor `a`.
+  //!
+  //! The routine performs \f$n(n + 1)\f$ operations, one fused multiply-add per element of the
+  //! triangle.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -44,9 +47,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of the update.
-  //! - `x`: vector of the update.
+  //! - `alpha`: scale factor of the update.
+  //! - `x`: update vector, with \f$n\f$ elements.
   //! - `a`: triangle of the matrix to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: syr](https://www.netlib.org/lapack/explore-html/dc/d82/group__her.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/syr.cpp}

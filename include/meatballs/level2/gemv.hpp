@@ -102,18 +102,26 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_gemv mbs::gemv
   //! @ingroup meatballs_level2
-  //! @brief Multiplies a vector by a general matrix.
+  //! @brief Multiplies a general matrix by a vector.
   //================================================================================================
   //! @ingroup meatballs_gemv
   //!
   //! Computes \f$y \leftarrow \alpha A x + \beta y\f$, where \f$A\f$ is the \f$m \times n\f$ matrix
-  //! `a`, and `mbs::transpose(a)` gives \f$A^T\f$.
+  //! `a`. With @ref meatballs_transpose "mbs::transpose(a)", the routine computes the product with
+  //! \f$A^T\f$, and `x` has \f$m\f$ elements and `y` \f$n\f$.
+  //!
+  //! \f[ y_i \leftarrow \alpha \sum_{j=0}^{n-1} a_{ij}\, x_j + \beta\, y_i, \qquad i = 0, \ldots,
+  //!     m-1, \f]
+  //! and, for \f$A^T\f$, \f$y_j \leftarrow \alpha \sum_{i} a_{ij}\, x_i + \beta\, y_j\f$ for
+  //! \f$j = 0, \ldots, n-1\f$.
   //!
   //! When `alpha` is zero, the routine reads neither `a` nor `x`.
+  //! When `beta` is zero, the routine does not read the initial values of `y`.
   //!
-  //! When `beta` is zero, the routine does not read the initial content of `y`.
+  //! The routine performs \f$2mn\f$ operations, two per element of \f$A\f$.
   //!
-  //! `x` has \f$n\f$ elements, and `y` has \f$m\f$.
+  //! Each sum is computed in a different order than in the reference BLAS and can be rounded
+  //! differently.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -130,11 +138,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A x\f$.
+  //! - `alpha`: scale factor of \f$A x\f$.
   //! - `a`: matrix.
-  //! - `x`: vector to multiply.
-  //! - `beta`: scale of `y`.
-  //! - `y`: vector to update.
+  //! - `x`: vector of \f$n\f$ elements to multiply.
+  //! - `beta`: scale factor of `y`.
+  //! - `y`: vector of \f$m\f$ elements to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: gemv](https://www.netlib.org/lapack/explore-html/d7/dda/group__gemv.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/gemv.cpp}

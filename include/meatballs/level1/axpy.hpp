@@ -18,11 +18,11 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_axpy
   //!
-  //! Computes \f$y \leftarrow \alpha x + y\f$.
+  //! \f[ y_i \leftarrow \alpha\, x_i + y_i, \qquad i = 0, \ldots, n-1. \f]
   //!
   //! When `alpha` is zero, the routine reads neither `x` nor `y`.
   //!
-  //! `x` and `y` have the same size.
+  //! The routine performs \f$2n\f$ operations, one fused multiply-add per element.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -39,9 +39,12 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of `x`.
+  //! - `alpha`: scale factor of `x`.
   //! - `x`: vector to add.
-  //! - `y`: vector to update.
+  //! - `y`: vector to update, of the same size as `x`.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: axpy](https://www.netlib.org/lapack/explore-html/d5/d4b/group__axpy.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/axpy.cpp}

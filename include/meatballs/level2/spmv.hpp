@@ -14,23 +14,27 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_spmv mbs::spmv
   //! @ingroup meatballs_level2
-  //! @brief Multiplies a vector by a symmetric packed matrix.
+  //! @brief Multiplies a symmetric packed matrix by a vector.
   //================================================================================================
   //! @ingroup meatballs_spmv
   //!
   //! Computes \f$y \leftarrow \alpha A x + \beta y\f$ for the symmetric matrix \f$A\f$ given by its
   //! packed triangle `a`.
   //!
+  //! \f[ y_i \leftarrow \alpha \sum_{j=0}^{n-1} a_{ij}\, x_j + \beta\, y_i, \qquad i = 0, \ldots,
+  //!     n-1, \f]
+  //! where \f$a_{ij} = a_{ji}\f$ is read from the packed triangle.
+  //!
   //! The routine reads the triangle that mbs::lower or mbs::upper selects in a view built by
-  //! mbs::packed, and no element outside it. The packed storage contains the columns of the
-  //! triangle one after the other, or its rows in a row-major order, which makes n(n + 1)/2
-  //! elements for an n by n matrix.
+  //! mbs::packed. For an n-by-n matrix, the packed storage contains the n(n + 1)/2 elements of the
+  //! triangle. They are stored column by column, or row by row in row-major order.
   //!
   //! When `alpha` is zero, the routine reads neither `a` nor `x`.
+  //! When `beta` is zero, the routine does not read the initial values of `y`.
   //!
-  //! When `beta` is zero, the routine does not read the initial content of `y`.
-  //!
-  //! The size of `x` and of `y` is the number of rows of the matrix.
+  //! The routine performs \f$2n^2\f$ operations. From order 363 on, each thread adds the products
+  //! of its column range to a buffer of its own, so the rounding of the result depends on the
+  //! number of threads.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -48,11 +52,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A x\f$.
+  //! - `alpha`: scale factor of \f$A x\f$.
   //! - `a`: triangle of the packed matrix built by mbs::packed.
-  //! - `x`: vector to multiply.
-  //! - `beta`: scale of `y`.
-  //! - `y`: vector to update.
+  //! - `x`: vector of \f$n\f$ elements to multiply.
+  //! - `beta`: scale factor of `y`.
+  //! - `y`: vector of \f$n\f$ elements to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: spmv](https://www.netlib.org/lapack/explore-html/d0/d4b/group__hpmv.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/spmv.cpp}

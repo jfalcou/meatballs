@@ -14,18 +14,22 @@ namespace mbs
   //================================================================================================
   //! @defgroup meatballs_gbmv mbs::gbmv
   //! @ingroup meatballs_level2
-  //! @brief Multiplies a vector by a band matrix.
+  //! @brief Multiplies a band matrix by a vector.
   //================================================================================================
   //! @ingroup meatballs_gbmv
   //!
   //! Computes \f$y \leftarrow \alpha A x + \beta y\f$, where \f$A\f$ is the \f$m \times n\f$ band
-  //! matrix `a` built by mbs::band, and `mbs::transpose(a)` gives \f$A^T\f$.
+  //! matrix `a` built by mbs::band. With @ref meatballs_transpose "mbs::transpose(a)", the routine
+  //! computes the product with \f$A^T\f$, and `x` has \f$m\f$ elements and `y` \f$n\f$.
+  //!
+  //! \f[ y_i \leftarrow \alpha \sum_{j=\max(0,\, i-k_l)}^{\min(n-1,\, i+k_u)} a_{ij}\, x_j +
+  //!     \beta\, y_i, \qquad i = 0, \ldots, m-1, \f]
+  //! where \f$k_l\f$ and \f$k_u\f$ are the numbers of diagonals below and above the main one.
   //!
   //! When `alpha` is zero, the routine reads neither `a` nor `x`.
+  //! When `beta` is zero, the routine does not read the initial values of `y`.
   //!
-  //! When `beta` is zero, the routine does not read the initial content of `y`.
-  //!
-  //! `x` has \f$n\f$ elements, and `y` has \f$m\f$.
+  //! The routine performs at most \f$2m(k_l + k_u + 1)\f$ operations.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -42,11 +46,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A x\f$.
+  //! - `alpha`: scale factor of \f$A x\f$.
   //! - `a`: band matrix.
-  //! - `x`: vector to multiply.
-  //! - `beta`: scale of `y`.
-  //! - `y`: vector to update.
+  //! - `x`: vector of \f$n\f$ elements to multiply.
+  //! - `beta`: scale factor of `y`.
+  //! - `y`: vector of \f$m\f$ elements to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: gbmv](https://www.netlib.org/lapack/explore-html/dd/df4/group__gbmv.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level2/gbmv.cpp}

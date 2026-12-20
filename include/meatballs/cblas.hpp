@@ -16,13 +16,13 @@
 #include <cstddef>
 #include <span>
 
-//! @brief Functions with the argument lists of the CBLAS reference
+//! @brief Functions with the reference CBLAS argument lists
 namespace mbs::cblas
 {
   //! @addtogroup meatballs_cblas
   //! @{
 
-  //! @brief Order of a matrix, with the values of `CBLAS_ORDER`
+  //! @brief Matrix storage order, with the values of `CBLAS_ORDER`
   enum class order
   {
     row_major = 101, //!< `CblasRowMajor`, the elements of a row are contiguous
@@ -48,7 +48,7 @@ namespace mbs::cblas
   enum class diag
   {
     non_unit = 131, //!< `CblasNonUnit`, the diagonal is read from memory
-    unit     = 132  //!< `CblasUnit`, the diagonal is made of ones and is not read
+    unit     = 132  //!< `CblasUnit`, the diagonal is taken as ones and not read
   };
 
   //! @brief Side of a symmetric or triangular matrix in a product, with the values of `CBLAS_SIDE`
@@ -441,17 +441,17 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::rotg.
   //!
-  //! `srotg` and `drotg` take the arguments of `cblas_srotg` and `cblas_drotg`, and call mbs::rotg.
+  //! `srotg` and `drotg` take the arguments of `cblas_srotg` and `cblas_drotg` and call mbs::rotg.
   //================================================================================================
   //! @ingroup meatballs_cblas_rotg
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void srotg(float* a, float* b, float* c, float* s) noexcept
   {
     detail::rotg<float>(a, b, c, s);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void drotg(double* a, double* b, double* c, double* s) noexcept
   {
     detail::rotg<double>(a, b, c, s);
@@ -463,18 +463,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::rotmg.
   //!
-  //! `srotmg` and `drotmg` take the arguments of `cblas_srotmg` and `cblas_drotmg`, and call
+  //! `srotmg` and `drotmg` take the arguments of `cblas_srotmg` and `cblas_drotmg` and call
   //! mbs::rotmg.
   //================================================================================================
   //! @ingroup meatballs_cblas_rotmg
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void srotmg(float* d1, float* d2, float* x1, float y1, float* param) noexcept
   {
     detail::rotmg<float>(d1, d2, x1, y1, param);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void drotmg(double* d1, double* d2, double* x1, double y1, double* param) noexcept
   {
     detail::rotmg<double>(d1, d2, x1, y1, param);
@@ -486,18 +486,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::rot.
   //!
-  //! `srot` and `drot` take the arguments of `cblas_srot` and `cblas_drot`, and call mbs::rot on
-  //! the views they describe.
+  //! `srot` and `drot` take the arguments of `cblas_srot` and `cblas_drot` and call mbs::rot on the
+  //! views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_rot
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void srot(int n, float* x, int incx, float* y, int incy, float c, float s) noexcept
   {
     detail::rot<float>(n, x, incx, y, incy, c, s);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void drot(int n, double* x, int incx, double* y, int incy, double c, double s) noexcept
   {
     detail::rot<double>(n, x, incx, y, incy, c, s);
@@ -509,18 +509,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::rotm.
   //!
-  //! `srotm` and `drotm` take the arguments of `cblas_srotm` and `cblas_drotm`, and call mbs::rotm
-  //! on the views they describe.
+  //! `srotm` and `drotm` take the arguments of `cblas_srotm` and `cblas_drotm` and call mbs::rotm
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_rotm
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void srotm(int n, float* x, int incx, float* y, int incy, float const* param) noexcept
   {
     detail::rotm<float>(n, x, incx, y, incy, param);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void drotm(int n, double* x, int incx, double* y, int incy, double const* param) noexcept
   {
     detail::rotm<double>(n, x, incx, y, incy, param);
@@ -532,18 +532,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::swap.
   //!
-  //! `sswap` and `dswap` take the arguments of `cblas_sswap` and `cblas_dswap`, and call mbs::swap
-  //! on the views they describe.
+  //! `sswap` and `dswap` take the arguments of `cblas_sswap` and `cblas_dswap` and call mbs::swap
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_swap
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sswap(int n, float* x, int incx, float* y, int incy) noexcept
   {
     detail::swap<float>(n, x, incx, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dswap(int n, double* x, int incx, double* y, int incy) noexcept
   {
     detail::swap<double>(n, x, incx, y, incy);
@@ -555,20 +555,20 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::scal.
   //!
-  //! `sscal` and `dscal` take the arguments of `cblas_sscal` and `cblas_dscal`, and call mbs::scal
-  //! on the views they describe.
+  //! `sscal` and `dscal` take the arguments of `cblas_sscal` and `cblas_dscal` and call mbs::scal
+  //! on the views these arguments describe.
   //!
-  //! With `incx` zero or negative, the vector is left unchanged.
+  //! If `incx` is zero or negative, the vector is left unchanged.
   //================================================================================================
   //! @ingroup meatballs_cblas_scal
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sscal(int n, float alpha, float* x, int incx) noexcept
   {
     detail::scal<float>(n, alpha, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dscal(int n, double alpha, double* x, int incx) noexcept
   {
     detail::scal<double>(n, alpha, x, incx);
@@ -580,18 +580,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::copy.
   //!
-  //! `scopy` and `dcopy` take the arguments of `cblas_scopy` and `cblas_dcopy`, and call mbs::copy
-  //! on the views they describe.
+  //! `scopy` and `dcopy` take the arguments of `cblas_scopy` and `cblas_dcopy` and call mbs::copy
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_copy
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void scopy(int n, float const* x, int incx, float* y, int incy) noexcept
   {
     detail::copy<float>(n, x, incx, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dcopy(int n, double const* x, int incx, double* y, int incy) noexcept
   {
     detail::copy<double>(n, x, incx, y, incy);
@@ -603,18 +603,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::axpy.
   //!
-  //! `saxpy` and `daxpy` take the arguments of `cblas_saxpy` and `cblas_daxpy`, and call mbs::axpy
-  //! on the views they describe.
+  //! `saxpy` and `daxpy` take the arguments of `cblas_saxpy` and `cblas_daxpy` and call mbs::axpy
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_axpy
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void saxpy(int n, float alpha, float const* x, int incx, float* y, int incy) noexcept
   {
     detail::axpy<float>(n, alpha, x, incx, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void daxpy(int n, double alpha, double const* x, int incx, double* y, int incy) noexcept
   {
     detail::axpy<double>(n, alpha, x, incx, y, incy);
@@ -626,18 +626,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::dot.
   //!
-  //! `sdot` and `ddot` take the arguments of `cblas_sdot` and `cblas_ddot`, and call mbs::dot on
-  //! the views they describe.
+  //! `sdot` and `ddot` take the arguments of `cblas_sdot` and `cblas_ddot` and call mbs::dot on the
+  //! views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_dot
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline float sdot(int n, float const* x, int incx, float const* y, int incy) noexcept
   {
     return detail::dot<float>(n, x, incx, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline double ddot(int n, double const* x, int incx, double const* y, int incy) noexcept
   {
     return detail::dot<double>(n, x, incx, y, incy);
@@ -649,18 +649,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::nrm2.
   //!
-  //! `snrm2` and `dnrm2` take the arguments of `cblas_snrm2` and `cblas_dnrm2`, and call mbs::nrm2
-  //! on the views they describe.
+  //! `snrm2` and `dnrm2` take the arguments of `cblas_snrm2` and `cblas_dnrm2` and call mbs::nrm2
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_nrm2
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline float snrm2(int n, float const* x, int incx) noexcept
   {
     return detail::nrm2<float>(n, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline double dnrm2(int n, double const* x, int incx) noexcept
   {
     return detail::nrm2<double>(n, x, incx);
@@ -672,20 +672,20 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::asum.
   //!
-  //! `sasum` and `dasum` take the arguments of `cblas_sasum` and `cblas_dasum`, and call mbs::asum
-  //! on the views they describe.
+  //! `sasum` and `dasum` take the arguments of `cblas_sasum` and `cblas_dasum` and call mbs::asum
+  //! on the views these arguments describe.
   //!
-  //! With `incx` zero or negative, the result is zero.
+  //! If `incx` is zero or negative, the result is zero.
   //================================================================================================
   //! @ingroup meatballs_cblas_asum
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline float sasum(int n, float const* x, int incx) noexcept
   {
     return detail::asum<float>(n, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline double dasum(int n, double const* x, int incx) noexcept
   {
     return detail::asum<double>(n, x, incx);
@@ -697,12 +697,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::gemv.
   //!
-  //! `sgemv` and `dgemv` take the arguments of `cblas_sgemv` and `cblas_dgemv`, and call mbs::gemv
-  //! on the views they describe.
+  //! `sgemv` and `dgemv` take the arguments of `cblas_sgemv` and `cblas_dgemv` and call mbs::gemv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_gemv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sgemv(order        o,
                     transpose    t,
                     int          m,
@@ -719,7 +719,7 @@ namespace mbs::cblas
     detail::gemv<float>(o, t, m, n, alpha, a, lda, x, incx, beta, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dgemv(order         o,
                     transpose     t,
                     int           m,
@@ -742,12 +742,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::gbmv.
   //!
-  //! `sgbmv` and `dgbmv` take the arguments of `cblas_sgbmv` and `cblas_dgbmv`, and call mbs::gbmv
-  //! on the views they describe.
+  //! `sgbmv` and `dgbmv` take the arguments of `cblas_sgbmv` and `cblas_dgbmv` and call mbs::gbmv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_gbmv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sgbmv(order        o,
                     transpose    t,
                     int          m,
@@ -766,7 +766,7 @@ namespace mbs::cblas
     detail::gbmv<float>(o, t, m, n, kl, ku, alpha, a, lda, x, incx, beta, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dgbmv(order         o,
                     transpose     t,
                     int           m,
@@ -791,12 +791,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::symv.
   //!
-  //! `ssymv` and `dsymv` take the arguments of `cblas_ssymv` and `cblas_dsymv`, and call mbs::symv
-  //! on the views they describe.
+  //! `ssymv` and `dsymv` take the arguments of `cblas_ssymv` and `cblas_dsymv` and call mbs::symv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_symv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssymv(order        o,
                     uplo         u,
                     int          n,
@@ -812,7 +812,7 @@ namespace mbs::cblas
     detail::symv<float>(o, u, n, alpha, a, lda, x, incx, beta, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dsymv(order         o,
                     uplo          u,
                     int           n,
@@ -834,12 +834,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::sbmv.
   //!
-  //! `ssbmv` and `dsbmv` take the arguments of `cblas_ssbmv` and `cblas_dsbmv`, and call mbs::sbmv
-  //! on the views they describe.
+  //! `ssbmv` and `dsbmv` take the arguments of `cblas_ssbmv` and `cblas_dsbmv` and call mbs::sbmv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_sbmv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssbmv(order        o,
                     uplo         u,
                     int          n,
@@ -856,7 +856,7 @@ namespace mbs::cblas
     detail::sbmv<float>(o, u, n, k, alpha, a, lda, x, incx, beta, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dsbmv(order         o,
                     uplo          u,
                     int           n,
@@ -879,12 +879,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::spmv.
   //!
-  //! `sspmv` and `dspmv` take the arguments of `cblas_sspmv` and `cblas_dspmv`, and call mbs::spmv
-  //! on the views they describe.
+  //! `sspmv` and `dspmv` take the arguments of `cblas_sspmv` and `cblas_dspmv` and call mbs::spmv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_spmv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sspmv(order        o,
                     uplo         u,
                     int          n,
@@ -899,7 +899,7 @@ namespace mbs::cblas
     detail::spmv<float>(o, u, n, alpha, ap, x, incx, beta, y, incy);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dspmv(order         o,
                     uplo          u,
                     int           n,
@@ -920,19 +920,19 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::trmv.
   //!
-  //! `strmv` and `dtrmv` take the arguments of `cblas_strmv` and `cblas_dtrmv`, and call mbs::trmv
-  //! on the views they describe.
+  //! `strmv` and `dtrmv` take the arguments of `cblas_strmv` and `cblas_dtrmv` and call mbs::trmv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_trmv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void
   strmv(order o, uplo u, transpose t, diag d, int n, float const* a, int lda, float* x, int incx)
   {
     detail::trmv<float>(o, u, t, d, n, a, lda, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void
   dtrmv(order o, uplo u, transpose t, diag d, int n, double const* a, int lda, double* x, int incx)
   {
@@ -945,12 +945,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::tbmv.
   //!
-  //! `stbmv` and `dtbmv` take the arguments of `cblas_stbmv` and `cblas_dtbmv`, and call mbs::tbmv
-  //! on the views they describe.
+  //! `stbmv` and `dtbmv` take the arguments of `cblas_stbmv` and `cblas_dtbmv` and call mbs::tbmv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_tbmv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void stbmv(order        o,
                     uplo         u,
                     transpose    t,
@@ -965,7 +965,7 @@ namespace mbs::cblas
     detail::tbmv<float>(o, u, t, d, n, k, a, lda, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dtbmv(order         o,
                     uplo          u,
                     transpose     t,
@@ -986,19 +986,19 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::tpmv.
   //!
-  //! `stpmv` and `dtpmv` take the arguments of `cblas_stpmv` and `cblas_dtpmv`, and call mbs::tpmv
-  //! on the views they describe.
+  //! `stpmv` and `dtpmv` take the arguments of `cblas_stpmv` and `cblas_dtpmv` and call mbs::tpmv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_tpmv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void
   stpmv(order o, uplo u, transpose t, diag d, int n, float const* ap, float* x, int incx)
   {
     detail::tpmv<float>(o, u, t, d, n, ap, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void
   dtpmv(order o, uplo u, transpose t, diag d, int n, double const* ap, double* x, int incx)
   {
@@ -1011,19 +1011,19 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::trsv.
   //!
-  //! `strsv` and `dtrsv` take the arguments of `cblas_strsv` and `cblas_dtrsv`, and call mbs::trsv
-  //! on the views they describe.
+  //! `strsv` and `dtrsv` take the arguments of `cblas_strsv` and `cblas_dtrsv` and call mbs::trsv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_trsv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void
   strsv(order o, uplo u, transpose t, diag d, int n, float const* a, int lda, float* x, int incx)
   {
     detail::trsv<float>(o, u, t, d, n, a, lda, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void
   dtrsv(order o, uplo u, transpose t, diag d, int n, double const* a, int lda, double* x, int incx)
   {
@@ -1036,12 +1036,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::tbsv.
   //!
-  //! `stbsv` and `dtbsv` take the arguments of `cblas_stbsv` and `cblas_dtbsv`, and call mbs::tbsv
-  //! on the views they describe.
+  //! `stbsv` and `dtbsv` take the arguments of `cblas_stbsv` and `cblas_dtbsv` and call mbs::tbsv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_tbsv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void stbsv(order        o,
                     uplo         u,
                     transpose    t,
@@ -1056,7 +1056,7 @@ namespace mbs::cblas
     detail::tbsv<float>(o, u, t, d, n, k, a, lda, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dtbsv(order         o,
                     uplo          u,
                     transpose     t,
@@ -1077,19 +1077,19 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::tpsv.
   //!
-  //! `stpsv` and `dtpsv` take the arguments of `cblas_stpsv` and `cblas_dtpsv`, and call mbs::tpsv
-  //! on the views they describe.
+  //! `stpsv` and `dtpsv` take the arguments of `cblas_stpsv` and `cblas_dtpsv` and call mbs::tpsv
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_tpsv
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void
   stpsv(order o, uplo u, transpose t, diag d, int n, float const* ap, float* x, int incx)
   {
     detail::tpsv<float>(o, u, t, d, n, ap, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void
   dtpsv(order o, uplo u, transpose t, diag d, int n, double const* ap, double* x, int incx)
   {
@@ -1102,12 +1102,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::ger.
   //!
-  //! `sger` and `dger` take the arguments of `cblas_sger` and `cblas_dger`, and call mbs::ger on
-  //! the views they describe.
+  //! `sger` and `dger` take the arguments of `cblas_sger` and `cblas_dger` and call mbs::ger on the
+  //! views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_ger
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sger(order        o,
                    int          m,
                    int          n,
@@ -1122,7 +1122,7 @@ namespace mbs::cblas
     detail::ger<float>(o, m, n, alpha, x, incx, y, incy, a, lda);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dger(order         o,
                    int           m,
                    int           n,
@@ -1143,18 +1143,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::syr.
   //!
-  //! `ssyr` and `dsyr` take the arguments of `cblas_ssyr` and `cblas_dsyr`, and call mbs::syr on
-  //! the views they describe.
+  //! `ssyr` and `dsyr` take the arguments of `cblas_ssyr` and `cblas_dsyr` and call mbs::syr on the
+  //! views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_syr
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssyr(order o, uplo u, int n, float alpha, float const* x, int incx, float* a, int lda)
   {
     detail::syr<float>(o, u, n, alpha, x, incx, a, lda);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void
   dsyr(order o, uplo u, int n, double alpha, double const* x, int incx, double* a, int lda)
   {
@@ -1167,18 +1167,18 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::spr.
   //!
-  //! `sspr` and `dspr` take the arguments of `cblas_sspr` and `cblas_dspr`, and call mbs::spr on
-  //! the views they describe.
+  //! `sspr` and `dspr` take the arguments of `cblas_sspr` and `cblas_dspr` and call mbs::spr on the
+  //! views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_spr
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sspr(order o, uplo u, int n, float alpha, float const* x, int incx, float* ap)
   {
     detail::spr<float>(o, u, n, alpha, x, incx, ap);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dspr(order o, uplo u, int n, double alpha, double const* x, int incx, double* ap)
   {
     detail::spr<double>(o, u, n, alpha, x, incx, ap);
@@ -1190,12 +1190,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::syr2.
   //!
-  //! `ssyr2` and `dsyr2` take the arguments of `cblas_ssyr2` and `cblas_dsyr2`, and call mbs::syr2
-  //! on the views they describe.
+  //! `ssyr2` and `dsyr2` take the arguments of `cblas_ssyr2` and `cblas_dsyr2` and call mbs::syr2
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_syr2
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssyr2(order        o,
                     uplo         u,
                     int          n,
@@ -1210,7 +1210,7 @@ namespace mbs::cblas
     detail::syr2<float>(o, u, n, alpha, x, incx, y, incy, a, lda);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dsyr2(order         o,
                     uplo          u,
                     int           n,
@@ -1231,12 +1231,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::spr2.
   //!
-  //! `sspr2` and `dspr2` take the arguments of `cblas_sspr2` and `cblas_dspr2`, and call mbs::spr2
-  //! on the views they describe.
+  //! `sspr2` and `dspr2` take the arguments of `cblas_sspr2` and `cblas_dspr2` and call mbs::spr2
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_spr2
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sspr2(order        o,
                     uplo         u,
                     int          n,
@@ -1250,7 +1250,7 @@ namespace mbs::cblas
     detail::spr2<float>(o, u, n, alpha, x, incx, y, incy, ap);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dspr2(order         o,
                     uplo          u,
                     int           n,
@@ -1270,20 +1270,20 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::iamax.
   //!
-  //! `isamax` and `idamax` take the arguments of `cblas_isamax` and `cblas_idamax`, and call
-  //! mbs::iamax on the views they describe.
+  //! `isamax` and `idamax` take the arguments of `cblas_isamax` and `cblas_idamax` and call
+  //! mbs::iamax on the views these arguments describe.
   //!
-  //! With `incx` zero or negative, the result is zero.
+  //! If `incx` is zero or negative, the result is zero.
   //================================================================================================
   //! @ingroup meatballs_cblas_iamax
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline std::size_t isamax(int n, float const* x, int incx) noexcept
   {
     return detail::iamax<float>(n, x, incx);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline std::size_t idamax(int n, double const* x, int incx) noexcept
   {
     return detail::iamax<double>(n, x, incx);
@@ -1295,11 +1295,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::dsdot.
   //!
-  //! `dsdot` takes the arguments of `cblas_dsdot`, and calls mbs::dsdot on the views they describe.
+  //! `dsdot` takes the arguments of `cblas_dsdot` and calls mbs::dsdot on the views these arguments
+  //! describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_dsdot
   //! @{
-  //! Form on vectors of `float`, accumulated in `double`
+  //! Overload for vectors of `float`, with the sum accumulated in `double`.
   inline double dsdot(int n, float const* x, int incx, float const* y, int incy) noexcept
   {
     return mbs::dsdot(detail::vec(x, n, incx), detail::vec(y, n, incy));
@@ -1311,12 +1312,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::gemm.
   //!
-  //! `sgemm` and `dgemm` take the arguments of `cblas_sgemm` and `cblas_dgemm`, and call
-  //! mbs::gemm on the views they describe.
+  //! `sgemm` and `dgemm` take the arguments of `cblas_sgemm` and `cblas_dgemm` and call mbs::gemm
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_gemm
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void sgemm(order        o,
                     transpose    transa,
                     transpose    transb,
@@ -1335,7 +1336,7 @@ namespace mbs::cblas
     detail::gemm<float>(o, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dgemm(order         o,
                     transpose     transa,
                     transpose     transb,
@@ -1360,12 +1361,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::symm.
   //!
-  //! `ssymm` and `dsymm` take the arguments of `cblas_ssymm` and `cblas_dsymm`, and call
-  //! mbs::symm on the views they describe.
+  //! `ssymm` and `dsymm` take the arguments of `cblas_ssymm` and `cblas_dsymm` and call mbs::symm
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_symm
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssymm(order        o,
                     side         s,
                     uplo         u,
@@ -1383,7 +1384,7 @@ namespace mbs::cblas
     detail::symm<float>(o, s, u, m, n, alpha, a, lda, b, ldb, beta, c, ldc);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dsymm(order         o,
                     side          s,
                     uplo          u,
@@ -1407,12 +1408,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::syrk.
   //!
-  //! `ssyrk` and `dsyrk` take the arguments of `cblas_ssyrk` and `cblas_dsyrk`, and call
-  //! mbs::syrk on the views they describe.
+  //! `ssyrk` and `dsyrk` take the arguments of `cblas_ssyrk` and `cblas_dsyrk` and call mbs::syrk
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_syrk
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssyrk(order        o,
                     uplo         u,
                     transpose    t,
@@ -1428,7 +1429,7 @@ namespace mbs::cblas
     detail::syrk<float>(o, u, t, n, k, alpha, a, lda, beta, c, ldc);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dsyrk(order         o,
                     uplo          u,
                     transpose     t,
@@ -1450,12 +1451,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::syr2k.
   //!
-  //! `ssyr2k` and `dsyr2k` take the arguments of `cblas_ssyr2k` and `cblas_dsyr2k`, and call
-  //! mbs::syr2k on the views they describe.
+  //! `ssyr2k` and `dsyr2k` take the arguments of `cblas_ssyr2k` and `cblas_dsyr2k` and call
+  //! mbs::syr2k on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_syr2k
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void ssyr2k(order        o,
                      uplo         u,
                      transpose    t,
@@ -1473,7 +1474,7 @@ namespace mbs::cblas
     detail::syr2k<float>(o, u, t, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dsyr2k(order         o,
                      uplo          u,
                      transpose     t,
@@ -1497,12 +1498,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::trmm.
   //!
-  //! `strmm` and `dtrmm` take the arguments of `cblas_strmm` and `cblas_dtrmm`, and call
-  //! mbs::trmm on the views they describe.
+  //! `strmm` and `dtrmm` take the arguments of `cblas_strmm` and `cblas_dtrmm` and call mbs::trmm
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_trmm
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void strmm(order        o,
                     side         s,
                     uplo         u,
@@ -1519,7 +1520,7 @@ namespace mbs::cblas
     detail::triangular_mm<false, float>(o, s, u, t, d, m, n, alpha, a, lda, b, ldb);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dtrmm(order         o,
                     side          s,
                     uplo          u,
@@ -1542,12 +1543,12 @@ namespace mbs::cblas
   //! @ingroup meatballs_cblas
   //! @brief CBLAS form of mbs::trsm.
   //!
-  //! `strsm` and `dtrsm` take the arguments of `cblas_strsm` and `cblas_dtrsm`, and call
-  //! mbs::trsm on the views they describe.
+  //! `strsm` and `dtrsm` take the arguments of `cblas_strsm` and `cblas_dtrsm` and call mbs::trsm
+  //! on the views these arguments describe.
   //================================================================================================
   //! @ingroup meatballs_cblas_trsm
   //! @{
-  //! Form on `float`
+  //! Overload for `float`.
   inline void strsm(order        o,
                     side         s,
                     uplo         u,
@@ -1564,7 +1565,7 @@ namespace mbs::cblas
     detail::triangular_mm<true, float>(o, s, u, t, d, m, n, alpha, a, lda, b, ldb);
   }
 
-  //! Form on `double`
+  //! Overload for `double`.
   inline void dtrsm(order         o,
                     side          s,
                     uplo          u,

@@ -19,17 +19,29 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_syr2k
   //!
-  //! Computes \f$C \leftarrow \alpha (A B^T + B A^T) + \beta C\f$ for matrices `a` and `b` of n
-  //! rows and k columns, and the symmetric matrix of n rows and columns whose triangle is `c`.
-  //! Passing @ref mbs::transpose "mbs::transpose(a)" and @ref mbs::transpose "mbs::transpose(b)"
-  //! computes \f$C \leftarrow \alpha (A^T B + B^T A) + \beta C\f$, where `c` has k rows and
-  //! columns.
+  //! Computes \f$C \leftarrow \alpha (A B^T + B A^T) + \beta C\f$, where `a` and `b` are n by k and
+  //! \f$C\f$ is the n-by-n symmetric matrix whose triangle is `c`.
+  //! With @ref meatballs_transpose "mbs::transpose(a)" and
+  //! @ref meatballs_transpose "mbs::transpose(b)", the routine computes
+  //! \f$C \leftarrow \alpha (A^T B + B^T A) + \beta C\f$, where `c` is k by k.
+  //!
+  //! \f[ c_{ij} \leftarrow \alpha \sum_{l=0}^{k-1} \left( a_{il}\, b_{jl} + b_{il}\, a_{jl} \right)
+  //!     + \beta\, c_{ij}, \qquad 0 \leq j \leq i < n, \f]
+  //! for mbs::lower. With mbs::upper, the indices run over \f$j \geq i\f$. For \f$A^T B + B^T A\f$,
+  //! the sum is \f$\sum_l (a_{li}\, b_{lj} + b_{li}\, a_{lj})\f$. The routine computes
+  //! this sum as the product of \f$\begin{bmatrix} A & B \end{bmatrix}\f$ by
+  //! \f$\begin{bmatrix} B & A \end{bmatrix}^T\f$, of depth \f$2k\f$.
   //!
   //! Only the triangle that mbs::lower or mbs::upper selects in a matrix view is read and written,
   //! and the elements outside it are left unchanged.
   //!
-  //! If `alpha` is zero, neither `a` nor `b` is read. If `beta` is zero, the initial content of `c`
-  //! is never read.
+  //! When `alpha` is zero, the routine reads neither `a` nor `b`.
+  //! When `beta` is zero, the routine does not read the initial values of `c`.
+  //!
+  //! The routine performs \f$2n(n + 1)k\f$ operations.
+  //!
+  //! Each sum is computed in a different order than in the reference BLAS and can be rounded
+  //! differently.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -47,11 +59,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of \f$A B^T + B A^T\f$.
+  //! - `alpha`: scale factor of \f$A B^T + B A^T\f$.
   //! - `a`: first matrix.
   //! - `b`: second matrix.
-  //! - `beta`: scale of `c`.
+  //! - `beta`: scale factor of `c`.
   //! - `c`: triangle of the matrix to update.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: syr2k](https://www.netlib.org/lapack/explore-html/d8/d94/group__her2k.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level3/syr2k.cpp}

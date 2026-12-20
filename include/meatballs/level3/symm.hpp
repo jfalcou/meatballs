@@ -35,16 +35,24 @@ namespace mbs
   //! @ingroup meatballs_symm
   //!
   //! Computes \f$C \leftarrow \alpha A B + \beta C\f$, where \f$A\f$ is the symmetric matrix `a`
-  //! placed before `b`. Placed after `b`, the matrix `a` gives the product \f$\alpha B A\f$.
+  //! passed before `b`. With `a` passed after `b`, the product is \f$\alpha B A\f$.
+  //!
+  //! \f[ c_{ij} \leftarrow \alpha \sum_{l=0}^{m-1} a_{il}\, b_{lj} + \beta\, c_{ij}, \qquad i = 0,
+  //!     \ldots, m-1, \quad j = 0, \ldots, n-1, \f]
+  //! for `a` passed before `b`, where \f$a_{il} = a_{li}\f$ is read from the triangle. With `a`
+  //! passed after `b`, the product is \f$\sum_l b_{il}\, a_{lj}\f$ with \f$l = 0, \ldots, n-1\f$.
   //!
   //! Only the triangle that mbs::lower or mbs::upper selects in a matrix view is read, and the
   //! elements outside it may contain any value.
   //!
-  //! If `alpha` is zero, neither `a` nor `b` is read. If `beta` is zero, the initial content of `c`
-  //! is never read.
+  //! When `alpha` is zero, the routine reads neither `a` nor `b`.
+  //! When `beta` is zero, the routine does not read the initial values of `c`.
   //!
-  //! The matrices `b` and `c` have the same size, and the triangle is n by n, where n is the number
-  //! of rows of `c` on the left and its number of columns on the right.
+  //! The routine performs \f$2m^2 n\f$ operations with `a` on the left, and \f$2mn^2\f$ with `a` on
+  //! the right.
+  //!
+  //! Each sum is computed in a different order than in the reference BLAS and can be rounded
+  //! differently.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -66,11 +74,14 @@ namespace mbs
   //! @endcode
   //!
   //! @subgroupheader{Parameters}
-  //! - `alpha`: scale of the product.
-  //! - `a`: triangle of the symmetric matrix.
-  //! - `b`: general matrix.
-  //! - `beta`: scale of `c`.
-  //! - `c`: matrix to update.
+  //! - `alpha`: scale factor of the product.
+  //! - `a`: triangle of the symmetric matrix, m by m on the left of `b` and n by n on its right.
+  //! - `b`: general matrix, m by n.
+  //! - `beta`: scale factor of `c`.
+  //! - `c`: matrix to update, m by n.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: symm](https://www.netlib.org/lapack/explore-html/d0/d16/group__hemm.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level3/symm.cpp}

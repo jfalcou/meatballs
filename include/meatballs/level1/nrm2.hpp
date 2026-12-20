@@ -86,12 +86,21 @@ namespace mbs
   //================================================================================================
   //! @ingroup meatballs_nrm2
   //!
+  //! \f[ \|x\|_2 = \sqrt{\sum_{i=0}^{n-1} x_i^2}. \f]
+  //!
   //! The sum of the squares does not overflow for a vector of finite elements. For `float`, it is
-  //! computed in `double`. For `double`, it is split into three sums, of the small, medium, and
-  //! large magnitudes, each scaled by a power of 2, as in the reference BLAS since LAPACK 3.10.
+  //! computed in `double`.
+  //!
+  //! For `double`, the sum is split into three sums of squares, one per magnitude range, as in
+  //! @ref biblio "Anderson (2017)" and in the reference BLAS since LAPACK 3.10. Each element is
+  //! multiplied by a power of 2 chosen according to its magnitude, so that its square neither
+  //! overflows nor underflows. That square is then added to the sum for its magnitude, and the
+  //! three sums are combined after the loop.
   //!
   //! The result is NaN when an element is NaN, and infinite when an element is infinite and none is
   //! NaN.
+  //!
+  //! The routine performs between \f$2n\f$ and \f$3n\f$ operations and one square root.
   //!
   //! @groupheader{Header file}
   //! @code
@@ -109,8 +118,10 @@ namespace mbs
   //! @subgroupheader{Parameters}
   //! - `x`: vector to measure.
   //!
-  //! @subgroupheader{Return value}
-  //! \f$\sqrt{\sum_i x_i^2}\f$, and zero for an empty vector.
+  //! @subgroupheader{Return value} \f$\sqrt{\sum_i x_i^2}\f$, or zero for an empty vector.
+  //!
+  //! @groupheader{External references}
+  //!   *  [Netlib: nrm2](https://www.netlib.org/lapack/explore-html/d1/d2a/group__nrm2.html)
   //!
   //! @groupheader{Example}
   //! @godbolt{doc/level1/nrm2.cpp}
