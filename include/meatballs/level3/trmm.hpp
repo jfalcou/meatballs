@@ -56,7 +56,7 @@ namespace mbs
   //! - `b`: general matrix, replaced by the product.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level3/trmm.cpp snippet
+  //! @godbolt{doc/level3/trmm.cpp}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_matrix B>
     requires(detail::is_matrix_view<S> && detail::storage_of<S, B>)

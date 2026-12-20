@@ -41,7 +41,7 @@ namespace mbs
   //! - `x`, `y`: vectors to exchange.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/swap.cpp snippet
+  //! @godbolt{doc/level1/swap.cpp}
   //================================================================================================
   template<writable_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

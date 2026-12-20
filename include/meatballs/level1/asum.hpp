@@ -43,7 +43,7 @@ namespace mbs
   //! \f$\sum_i |x_i|\f$, and zero for an empty vector.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/asum.cpp snippet
+  //! @godbolt{doc/level1/asum.cpp}
   //================================================================================================
   template<strided_vector X> value_t<X> asum(X const& x) noexcept
   {

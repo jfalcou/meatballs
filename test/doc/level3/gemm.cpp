@@ -1,17 +1,8 @@
-//======================================================================================================================
-/*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
-  SPDX-License-Identifier: BSL-1.0
-*/
-//======================================================================================================================
-//! [snippet]
-#define TTS_MAIN
+#include <iostream>
 #include <meatballs/meatballs.hpp>
-#include <tts/tts.hpp>
 #include <vector>
 
-TTS_CASE("Multiply a matrix by the transpose of another")
+int main()
 {
   std::vector<double>    a = {1, 2, 3, 4, 5, 6}, b = {1, 0, 1, 0, 1, 1}, c(4);
 
@@ -22,6 +13,6 @@ TTS_CASE("Multiply a matrix by the transpose of another")
   // C is A times the transpose of B
   mbs::gemm(1., A, mbs::transpose(B), 0., C);
 
-  TTS_EQUAL(c, (std::vector<double> {4, 5, 10, 11}));
-};
-//! [snippet]
+  std::cout << "C = " << C(0, 0) << " " << C(0, 1) << "\n";
+  std::cout << "    " << C(1, 0) << " " << C(1, 1) << "\n";
+}

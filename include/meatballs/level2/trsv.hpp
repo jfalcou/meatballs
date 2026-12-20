@@ -48,7 +48,7 @@ namespace mbs
   //! - `x`: right-hand side, replaced by the solution.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/trsv.cpp snippet
+  //! @godbolt{doc/level2/trsv.cpp}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_vector X>
     requires(detail::is_matrix_view<S> && detail::storage_of<S, X>)

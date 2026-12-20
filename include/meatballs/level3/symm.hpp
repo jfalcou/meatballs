@@ -73,7 +73,7 @@ namespace mbs
   //! - `c`: matrix to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level3/symm.cpp snippet
+  //! @godbolt{doc/level3/symm.cpp}
   //================================================================================================
   template<typename S, uplo P, strided_matrix B, writable_matrix C>
     requires(detail::is_matrix_view<S> && detail::same_element<B, C> && detail::storage_of<S, C>)

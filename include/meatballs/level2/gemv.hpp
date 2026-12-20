@@ -137,7 +137,7 @@ namespace mbs
   //! - `y`: vector to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/gemv.cpp snippet
+  //! @godbolt{doc/level2/gemv.cpp}
   //================================================================================================
   template<strided_matrix M, strided_vector X, writable_vector Y>
     requires(detail::same_element<M, X> && detail::same_element<M, Y>)

@@ -41,7 +41,7 @@ namespace mbs
   //! \f$\sum_i x_i\,y_i\f$, and zero for empty vectors.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/dot.cpp snippet
+  //! @godbolt{doc/level1/dot.cpp}
   //================================================================================================
   template<strided_vector X, strided_vector Y>
     requires detail::same_element<X, Y>

@@ -49,7 +49,7 @@ namespace mbs
   //! - `a`: triangle of the matrix to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/syr.cpp snippet
+  //! @godbolt{doc/level2/syr.cpp}
   //================================================================================================
   template<strided_vector X, typename S, uplo P>
     requires(detail::is_matrix_view<S> && detail::writable_storage<S> && detail::storage_of<S, X>)

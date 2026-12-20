@@ -45,7 +45,7 @@ namespace mbs
   //! - `a`: matrix to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/ger.cpp snippet
+  //! @godbolt{doc/level2/ger.cpp}
   //================================================================================================
   template<strided_vector X, strided_vector Y, writable_matrix M>
     requires(detail::same_element<X, Y> && detail::same_element<X, M>)

@@ -1,23 +1,15 @@
-//======================================================================================================================
-/*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
-  SPDX-License-Identifier: BSL-1.0
-*/
-//======================================================================================================================
-//! [snippet]
-#define TTS_MAIN
-#include <meatballs/meatballs.hpp>
-#include <tts/tts.hpp>
 #include <cstddef>
+#include <iostream>
+#include <meatballs/meatballs.hpp>
 #include <span>
 #include <vector>
 
-TTS_CASE("Find the first element of largest magnitude")
+int main()
 {
-  std::vector<double> x = {1, -7, 7, 3};
+  std::vector<double>  x = {1, -7, 7, 3};
 
-  // -7 and 7 tie, and the first of them wins
-  TTS_EQUAL(mbs::iamax(std::span(x)), std::ptrdiff_t {1});
-};
-//! [snippet]
+  // -7 and 7 have the same magnitude, and the index of the first is returned
+  std::ptrdiff_t const i = mbs::iamax(std::span(x));
+
+  std::cout << "i = " << i << "\n";
+}

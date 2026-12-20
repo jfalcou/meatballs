@@ -38,7 +38,7 @@ namespace mbs
   //! - `x`: vector to scale.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/scal.cpp snippet
+  //! @godbolt{doc/level1/scal.cpp}
   //================================================================================================
   template<writable_vector X> void scal(value_t<X> alpha, X const& x) noexcept
   {

@@ -45,7 +45,7 @@ namespace mbs
   //! - `x`: vector to multiply, replaced by the product.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/trmv.cpp snippet
+  //! @godbolt{doc/level2/trmv.cpp}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_vector X>
     requires(detail::is_matrix_view<S> && detail::storage_of<S, X>)

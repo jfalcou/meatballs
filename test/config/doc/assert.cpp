@@ -1,19 +1,16 @@
-//======================================================================================================================
-/*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
-  SPDX-License-Identifier: BSL-1.0
-*/
-//======================================================================================================================
-//! [snippet]
-#define TTS_MAIN
+#include <iostream>
 #include <meatballs/meatballs.hpp>
-#include <tts/tts.hpp>
 #include <stdexcept>
 
-TTS_CASE("Report a failed check to the handler of mbs_config.hpp")
+int main()
 {
-  // The handler of mbs_config.hpp throws in place of the report on std::cerr
-  TTS_THROW(MEATBALLS_ASSERT(1 + 1 == 3, "arithmetic"), std::logic_error);
-};
-//! [snippet]
+  // The handler in mbs_config.hpp throws instead of printing the report to std::cerr
+  try
+  {
+    MEATBALLS_ASSERT(1 + 1 == 3, "arithmetic");
+  }
+  catch(std::logic_error const& e)
+  {
+    std::cout << "failed check: " << e.what() << "\n";
+  }
+}

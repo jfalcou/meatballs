@@ -43,7 +43,7 @@ namespace mbs
   //! - `s`: sine of the rotation.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/rot.cpp snippet
+  //! @godbolt{doc/level1/rot.cpp}
   //================================================================================================
   template<writable_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

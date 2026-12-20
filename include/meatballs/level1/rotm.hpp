@@ -54,7 +54,7 @@ namespace mbs
   //! - `param`: flag and elements of \f$H\f$.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/rotm.cpp snippet
+  //! @godbolt{doc/level1/rotm.cpp}
   //================================================================================================
   template<writable_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

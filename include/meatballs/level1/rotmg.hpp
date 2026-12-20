@@ -53,7 +53,7 @@ namespace mbs
   //! - `param`: flag and elements of \f$H\f$, as mbs::rotm describes them.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/rotmg.cpp snippet
+  //! @godbolt{doc/level1/rotmg.cpp}
   //================================================================================================
   template<real T> void rotmg(T& d1, T& d2, T& x1, T y1, std::span<T, 5> param) noexcept
   {

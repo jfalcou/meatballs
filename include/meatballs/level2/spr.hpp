@@ -49,7 +49,7 @@ namespace mbs
   //! - `a`: triangle of the packed matrix built by mbs::packed to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/spr.cpp snippet
+  //! @godbolt{doc/level2/spr.cpp}
   //================================================================================================
   template<strided_vector X, typename S, uplo P>
     requires(detail::is_packed_view<S> && detail::writable_storage<S> && detail::storage_of<S, X>)

@@ -49,7 +49,7 @@ namespace mbs
   //! - `c`: matrix to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level3/gemm.cpp snippet
+  //! @godbolt{doc/level3/gemm.cpp}
   //================================================================================================
   template<strided_matrix A, strided_matrix B, writable_matrix C>
     requires(detail::same_element<A, C> && detail::same_element<B, C>)

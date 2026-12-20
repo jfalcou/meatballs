@@ -52,7 +52,7 @@ namespace mbs
   //! - `s`: sine of the rotation.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/rotg.cpp snippet
+  //! @godbolt{doc/level1/rotg.cpp}
   //================================================================================================
   template<real T> void rotg(T& a, T& b, T& c, T& s) noexcept
   {

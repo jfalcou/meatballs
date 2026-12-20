@@ -45,7 +45,7 @@ namespace mbs
   //! Index from zero of the first element of largest absolute value, and zero for an empty vector.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/iamax.cpp snippet
+  //! @godbolt{doc/level1/iamax.cpp}
   //================================================================================================
   template<strided_vector X> std::ptrdiff_t iamax(X const& x) noexcept
   {

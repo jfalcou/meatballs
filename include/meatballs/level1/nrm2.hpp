@@ -113,7 +113,7 @@ namespace mbs
   //! \f$\sqrt{\sum_i x_i^2}\f$, and zero for an empty vector.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/nrm2.cpp snippet
+  //! @godbolt{doc/level1/nrm2.cpp}
   //================================================================================================
   template<strided_vector X> value_t<X> nrm2(X const& x) noexcept
   {

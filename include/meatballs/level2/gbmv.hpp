@@ -49,7 +49,7 @@ namespace mbs
   //! - `y`: vector to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/gbmv.cpp snippet
+  //! @godbolt{doc/level2/gbmv.cpp}
   //================================================================================================
   template<real S, strided_vector X, writable_vector Y>
     requires(detail::same_element<X, Y> && std::same_as<std::remove_const_t<S>, value_t<Y>>)

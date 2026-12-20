@@ -96,7 +96,7 @@ namespace mbs::detail
 //! - `...`: values appended to the diagnostic.
 //!
 //! @groupheader{Example}
-//! @snippet config/doc/assert.cpp snippet
+//! @include config/doc/assert.cpp
 //======================================================================================================================
 #if !defined(MEATBALLS_ASSERT)
 #define MEATBALLS_ASSERT(COND, ...)                                                                \
@@ -137,7 +137,7 @@ namespace mbs::detail
 //! - `...`: values appended to the diagnostic.
 //!
 //! @groupheader{Example}
-//! @snippet config/doc/assume.cpp snippet
+//! @include config/doc/assume.cpp
 //======================================================================================================================
 #if !defined(MEATBALLS_ASSUME)
 #if defined(NDEBUG)

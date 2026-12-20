@@ -58,7 +58,7 @@ namespace mbs
   //! - `y`: vector to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/sbmv.cpp snippet
+  //! @godbolt{doc/level2/sbmv.cpp}
   //================================================================================================
   template<typename S, uplo P, strided_vector X, writable_vector Y>
     requires(detail::is_band_view<S> && detail::same_element<X, Y> && detail::storage_of<S, Y>)

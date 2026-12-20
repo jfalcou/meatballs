@@ -54,7 +54,7 @@ namespace mbs
   //! - `y`: vector to update.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level2/symv.cpp snippet
+  //! @godbolt{doc/level2/symv.cpp}
   //================================================================================================
   template<typename S, uplo P, strided_vector X, writable_vector Y>
     requires(detail::is_matrix_view<S> && detail::same_element<X, Y> && detail::storage_of<S, Y>)

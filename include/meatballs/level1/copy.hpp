@@ -42,7 +42,7 @@ namespace mbs
   //! - `y`: vector to write.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/level1/copy.cpp snippet
+  //! @godbolt{doc/level1/copy.cpp}
   //================================================================================================
   template<strided_vector X, writable_vector Y>
     requires detail::same_element<X, Y>
