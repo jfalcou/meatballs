@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-19 13:16:28</td>
+      <td>2026-12-20 21:09:36</td>
     </tr>
   </table>
 </div>
@@ -73,10 +73,10 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l51">double mbs::dsdot&lt;mbs::vector_view&lt;float&gt;, mbs::vector_view&lt;float&gt; &gt;(mbs::vector_view&lt;float&gt; const&amp;, mbs::vector_view&lt;float&gt; const&amp;) (line 51)</a></td><td>called 18 times, returned 18 times</td><td>91.0%</td></tr>
-    <tr><td><a href="#l51">double mbs::dsdot&lt;std::span&lt;float, 18446744073709551615ul&gt;, std::span&lt;float, 18446744073709551615ul&gt; &gt;(std::span&lt;float, 18446744073709551615ul&gt; const&amp;, std::span&lt;float, 18446744073709551615ul&gt; const&amp;) (line 51)</a></td><td>called 2 times, returned 1 time</td><td>61.0%</td></tr>
-    <tr><td><a href="#l61">mbs::dsdot&lt;mbs::vector_view&lt;float&gt;, mbs::vector_view&lt;float&gt; &gt;(mbs::vector_view&lt;float&gt; const&amp;, mbs::vector_view&lt;float&gt; const&amp;)::{lambda(long, long)#1}::operator()(long, long) const (line 61)</a></td><td>called 6 times, returned 6 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l61">mbs::dsdot&lt;std::span&lt;float, 18446744073709551615ul&gt;, std::span&lt;float, 18446744073709551615ul&gt; &gt;(std::span&lt;float, 18446744073709551615ul&gt; const&amp;, std::span&lt;float, 18446744073709551615ul&gt; const&amp;)::{lambda(long, long)#1}::operator()(long, long) const (line 61)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
+    <tr><td><a href="#l53">double mbs::dsdot&lt;mbs::vector_view&lt;float&gt;, mbs::vector_view&lt;float&gt; &gt;(mbs::vector_view&lt;float&gt; const&amp;, mbs::vector_view&lt;float&gt; const&amp;) (line 53)</a></td><td>called 18 times, returned 18 times</td><td>91.0%</td></tr>
+    <tr><td><a href="#l53">double mbs::dsdot&lt;std::span&lt;float, 18446744073709551615ul&gt;, std::span&lt;float, 18446744073709551615ul&gt; &gt;(std::span&lt;float, 18446744073709551615ul&gt; const&amp;, std::span&lt;float, 18446744073709551615ul&gt; const&amp;) (line 53)</a></td><td>called 2 times, returned 1 time</td><td>61.0%</td></tr>
+    <tr><td><a href="#l63">mbs::dsdot&lt;mbs::vector_view&lt;float&gt;, mbs::vector_view&lt;float&gt; &gt;(mbs::vector_view&lt;float&gt; const&amp;, mbs::vector_view&lt;float&gt; const&amp;)::{lambda(long, long)#1}::operator()(long, long) const (line 63)</a></td><td>called 6 times, returned 6 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l63">mbs::dsdot&lt;std::span&lt;float, 18446744073709551615ul&gt;, std::span&lt;float, 18446744073709551615ul&gt; &gt;(std::span&lt;float, 18446744073709551615ul&gt; const&amp;, std::span&lt;float, 18446744073709551615ul&gt; const&amp;)::{lambda(long, long)#1}::operator()(long, long) const (line 63)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
   </table>
 </details>
 
@@ -222,7 +222,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Computes the dot product of two vectors of `float` in `double`.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Computes in `double` the dot product of two `float` vectors.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l20" href="#l20">20</a></td>
@@ -250,21 +250,21 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! The products and their sum are computed in `double`.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! \f[ x^T y = \sum_{i=0}^{n-1} \hat{x}_i\, \hat{y}_i, \f]</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l24" href="#l24">24</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! where \f$\hat{x}_i\f$ and \f$\hat{y}_i\f$ are the elements converted exactly to `double`. The</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l25" href="#l25">25</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `x` and `y` have the same size.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! routine performs \f$2n\f$ operations in `double` and does not round its result to `float`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l26" href="#l26">26</a></td>
@@ -376,7 +376,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! - `x`, `y`: vectors of `float` to multiply.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! - `x`, `y`: `float` vectors to multiply, of the same size.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l42" href="#l42">42</a></td>
@@ -390,73 +390,87 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @subgroupheader{Return value}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @subgroupheader{Return value} \f$\sum_i x_i\,y_i\f$, or zero for empty vectors.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l44" href="#l44">44</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! \f$\sum_i x_i\,y_i\f$, and zero for empty vectors.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l45" href="#l45">45</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{External references}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l46" href="#l46">46</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!   *  [Netlib: dsdot](https://www.netlib.org/lapack/explore-html/d1/dcc/group__dot.html)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l47" href="#l47">47</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @snippet doc/level1/dsdot.cpp snippet</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l48" href="#l48">48</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l49" href="#l49">49</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">strided_vector</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">strided_vector</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{doc/level1/dsdot.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l50" href="#l50">50</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="k">requires</span><span class="p">(</span><span class="n">detail</span><span class="o">::</span><span class="n">same_element</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">same_as</span><span class="o">&lt;</span><span class="n">value_t</span><span class="o">&lt;</span><span class="n">X</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span><span class="p">)</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l51" href="#l51">51</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">20</td>
-      <td class="src coveredLine"><span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">dsdot</span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span></td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">strided_vector</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">strided_vector</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l52" href="#l52">52</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+      <td class="src "><span class="w">    </span><span class="k">requires</span><span class="p">(</span><span class="n">detail</span><span class="o">::</span><span class="n">same_element</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">same_as</span><span class="o">&lt;</span><span class="n">value_t</span><span class="o">&lt;</span><span class="n">X</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l53" href="#l53">53</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">20</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">dsdot</span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l54" href="#l54">54</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l55" href="#l55">55</a></td>
       <td class="linebranch">
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
@@ -470,28 +484,28 @@
       <td class="src coveredLine"><span class="w">    </span><span class="n">MEATBALLS_ASSUME</span><span class="p">(</span><span class="n">as_vector</span><span class="p">(</span><span class="n">x</span><span class="p">).</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">as_vector</span><span class="p">(</span><span class="n">y</span><span class="p">).</span><span class="n">size</span><span class="p">());</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l54" href="#l54">54</a></td>
+      <td class="lineno"><a id="l56" href="#l56">56</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">19</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">vx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as_vector</span><span class="p">(</span><span class="n">x</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l55" href="#l55">55</a></td>
+      <td class="lineno"><a id="l57" href="#l57">57</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">19</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">vy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as_vector</span><span class="p">(</span><span class="n">y</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l56" href="#l56">56</a></td>
+      <td class="lineno"><a id="l58" href="#l58">58</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">19</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">n</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">vx</span><span class="p">.</span><span class="n">size</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l57" href="#l57">57</a></td>
+      <td class="lineno"><a id="l59" href="#l59">59</a></td>
       <td class="linebranch">
         <details class="linebranchDetails">
         <summary class="linebranchSummary">5/6</summary>
@@ -509,56 +523,56 @@
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">vx</span><span class="p">.</span><span class="n">stride</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">vy</span><span class="p">.</span><span class="n">stride</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l58" href="#l58">58</a></td>
+      <td class="lineno"><a id="l60" href="#l60">60</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
       <td class="src "><span class="w">    </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l59" href="#l59">59</a></td>
+      <td class="lineno"><a id="l61" href="#l61">61</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">7</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">detail</span><span class="o">::</span><span class="n">blocked_reduce</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l60" href="#l60">60</a></td>
+      <td class="lineno"><a id="l62" href="#l62">62</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
       <td class="src "><span class="w">          </span><span class="n">n</span><span class="p">,</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l61" href="#l61">61</a></td>
+      <td class="lineno"><a id="l63" href="#l63">63</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">14</td>
       <td class="src coveredLine"><span class="w">          </span><span class="p">[</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">](</span><span class="n">std</span><span class="o">::</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">len</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l62" href="#l62">62</a></td>
+      <td class="lineno"><a id="l64" href="#l64">64</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">14</td>
       <td class="src coveredLine"><span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">detail</span><span class="o">::</span><span class="n">dot_double</span><span class="p">(</span><span class="n">vx</span><span class="p">.</span><span class="n">data</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">vy</span><span class="p">.</span><span class="n">data</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">);</span><span class="w"> </span><span class="p">});</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l63" href="#l63">63</a></td>
+      <td class="lineno"><a id="l65" href="#l65">65</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
       <td class="src "><span class="w">    </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l64" href="#l64">64</a></td>
+      <td class="lineno"><a id="l66" href="#l66">66</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">12</td>
       <td class="src coveredLine"><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l65" href="#l65">65</a></td>
+      <td class="lineno"><a id="l67" href="#l67">67</a></td>
       <td class="linebranch">
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
@@ -572,28 +586,28 @@
       <td class="src coveredLine"><span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">fma</span><span class="p">(</span><span class="kt">double</span><span class="p">(</span><span class="n">vx</span><span class="p">[</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">]),</span><span class="w"> </span><span class="kt">double</span><span class="p">(</span><span class="n">vy</span><span class="p">[</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">]),</span><span class="w"> </span><span class="n">s</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l66" href="#l66">66</a></td>
+      <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">12</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l67" href="#l67">67</a></td>
+      <td class="lineno"><a id="l69" href="#l69">69</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
       <td class="src "><span class="w">  </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l68" href="#l68">68</a></td>
+      <td class="lineno"><a id="l70" href="#l70">70</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
       <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l69" href="#l69">69</a></td>
+      <td class="lineno"><a id="l71" href="#l71">71</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>

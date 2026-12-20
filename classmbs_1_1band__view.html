@@ -136,20 +136,73 @@ $(function(){initNavTree('classmbs_1_1band__view.html','','classmbs_1_1band__vie
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="classmbs_1_1band__view-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">mbs::band_view&lt; T &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__meatballs__views.html">Views and concepts</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>View of a band matrix stored in the band format of the BLAS.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/views.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;real T&gt;<br />
-class mbs::band_view&lt; T &gt;</div><p>View of a band matrix stored in the band format of the BLAS. </p>
-<p>The matrix has <span class="tt">kl</span> diagonals below the main one and <span class="tt">ku</span> above it. The element <span class="tt">(i, j)</span> of the band is at <span class="tt">origin() + i * step(0) + j * step(1)</span>, where <span class="tt">origin()</span> is the address of <span class="tt">(0, 0)</span>. <a class="el" href="group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930.html#ga6365b9e7f043c13b3a63a06e39fa4930" title="The band view of a rows by cols matrix with kl lower and ku upper diagonals.">mbs::band</a> builds the view from the storage of the BLAS. </p>
-</div></div><!-- contents -->
+class mbs::band_view&lt; T &gt;</div><p>View of a band matrix addressed by an origin and two steps. </p>
+<p>The matrix has <span class="tt">kl</span> diagonals below the main one and <span class="tt">ku</span> above it. Element <span class="tt">(i, j)</span> of the band is at <span class="tt"><a class="el" href="#a08ebb684da1909d026a02a6042bc87ca" title="Address of the band&#39;s element (0, 0).">origin()</a> + i * step(0) + j * step(1)</span>, where <span class="tt"><a class="el" href="#a08ebb684da1909d026a02a6042bc87ca" title="Address of the band&#39;s element (0, 0).">origin()</a></span> is the address of <span class="tt">(0, 0)</span>. <a class="el" href="group__meatballs__band.html#ga6365b9e7f043c13b3a63a06e39fa4930">mbs::band</a> builds the view from BLAS band storage, and <a class="el" href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a> builds the transpose of a view on the same storage. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a63a9c953d9de440664de454490747327" id="r_a63a9c953d9de440664de454490747327"><td class="memItemLeft"><a id="a63a9c953d9de440664de454490747327" name="a63a9c953d9de440664de454490747327"></a>
+constexpr&#160;</td><td class="memItemRight"><b>band_view</b> (T *<a class="el" href="#a08ebb684da1909d026a02a6042bc87ca">origin</a>, std::ptrdiff_t <a class="el" href="#a7a99a939465d59ace373f793a2b15961">rows</a>, std::ptrdiff_t <a class="el" href="#a2b63019e662742c2df8bc66a8eeb7290">cols</a>, std::ptrdiff_t kl, std::ptrdiff_t ku, std::ptrdiff_t step0, std::ptrdiff_t step1) noexcept</td></tr>
+<tr class="memdesc:a63a9c953d9de440664de454490747327"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of a band whose element <span class="tt">(i, j)</span> is at <span class="tt"><a class="el" href="#a08ebb684da1909d026a02a6042bc87ca" title="Address of the band&#39;s element (0, 0).">origin</a> + i * step0 + j * step1</span>. <br /></td></tr>
+<tr class="memitem:a2b63019e662742c2df8bc66a8eeb7290" id="r_a2b63019e662742c2df8bc66a8eeb7290"><td class="memItemLeft"><a id="a2b63019e662742c2df8bc66a8eeb7290" name="a2b63019e662742c2df8bc66a8eeb7290"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>cols</b> () const noexcept</td></tr>
+<tr class="memdesc:a2b63019e662742c2df8bc66a8eeb7290"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of columns. <br /></td></tr>
+<tr class="memitem:a3fdedeab041c6c7fbd7888b70602fd11" id="r_a3fdedeab041c6c7fbd7888b70602fd11"><td class="memItemLeft"><a id="a3fdedeab041c6c7fbd7888b70602fd11" name="a3fdedeab041c6c7fbd7888b70602fd11"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>lower_bandwidth</b> () const noexcept</td></tr>
+<tr class="memdesc:a3fdedeab041c6c7fbd7888b70602fd11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of diagonals below the main one, <span class="tt">kl</span>. <br /></td></tr>
+<tr class="memitem:a8dfa179d974722a1adb534fe709baf76" id="r_a8dfa179d974722a1adb534fe709baf76"><td class="memItemLeft"><a id="a8dfa179d974722a1adb534fe709baf76" name="a8dfa179d974722a1adb534fe709baf76"></a>
+constexpr T &amp;&#160;</td><td class="memItemRight"><b>operator()</b> (std::ptrdiff_t i, std::ptrdiff_t j) const noexcept</td></tr>
+<tr class="memdesc:a8dfa179d974722a1adb534fe709baf76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element <span class="tt">(i, j)</span> of the band, for <span class="tt">i - kl &lt;= j &lt;= i + ku</span>. <br /></td></tr>
+<tr class="memitem:a08ebb684da1909d026a02a6042bc87ca" id="r_a08ebb684da1909d026a02a6042bc87ca"><td class="memItemLeft"><a id="a08ebb684da1909d026a02a6042bc87ca" name="a08ebb684da1909d026a02a6042bc87ca"></a>
+constexpr T *&#160;</td><td class="memItemRight"><b>origin</b> () const noexcept</td></tr>
+<tr class="memdesc:a08ebb684da1909d026a02a6042bc87ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address of the band's element <span class="tt">(0, 0)</span>. <br /></td></tr>
+<tr class="memitem:a7a99a939465d59ace373f793a2b15961" id="r_a7a99a939465d59ace373f793a2b15961"><td class="memItemLeft"><a id="a7a99a939465d59ace373f793a2b15961" name="a7a99a939465d59ace373f793a2b15961"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>rows</b> () const noexcept</td></tr>
+<tr class="memdesc:a7a99a939465d59ace373f793a2b15961"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of rows. <br /></td></tr>
+<tr class="memitem:a9abad94a5a303c5af83a60cbf74eed45" id="r_a9abad94a5a303c5af83a60cbf74eed45"><td class="memItemLeft">constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a9abad94a5a303c5af83a60cbf74eed45">step</a> (int d) const noexcept</td></tr>
+<tr class="memitem:a2d3e98283fd6350b3c20755b4ce0da2c" id="r_a2d3e98283fd6350b3c20755b4ce0da2c"><td class="memItemLeft"><a id="a2d3e98283fd6350b3c20755b4ce0da2c" name="a2d3e98283fd6350b3c20755b4ce0da2c"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>upper_bandwidth</b> () const noexcept</td></tr>
+<tr class="memdesc:a2d3e98283fd6350b3c20755b4ce0da2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of diagonals above the main one, <span class="tt">ku</span>. <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a9abad94a5a303c5af83a60cbf74eed45" name="a9abad94a5a303c5af83a60cbf74eed45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9abad94a5a303c5af83a60cbf74eed45">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;real T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ptrdiff_t <a class="el" href="classmbs_1_1band__view.html">mbs::band_view</a>&lt; T &gt;::step </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Distance in elements from <span class="tt">(i, j)</span> to <span class="tt">(i + 1, j)</span> with <span class="tt">d</span> = 0, and to <span class="tt">(i, j + 1)</span> with <span class="tt">d</span> = 1 </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -139,14 +139,11 @@ $(function(){initNavTree('structmbs_1_1config_1_1overrides.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>User settings that replace the defaults of the library.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/configuration.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>User settings that replace the defaults of the library. </p>
-<p>The library defines it empty. A file <span class="tt">mbs_config.hpp</span> on the include path defines it instead, and each member it declares replaces one default of the library.</p>
-<p>A static function <span class="tt">assertion_failed(char const*, std::source_location, auto const&amp;...)</span> replaces the report of a failed check of MEATBALLS_ASSERT. Its arguments are:</p><ul>
+<div class="textblock"><p>User settings that override the library defaults. </p>
+<p>The library defines it as an empty struct. A file <span class="tt">mbs_config.hpp</span> on the include path defines it instead, and each member declared there overrides one library default.</p>
+<p>A static function <span class="tt">assertion_failed(char const*, std::source_location, auto const&amp;...)</span> replaces the report that MEATBALLS_ASSERT prints when a check fails. It receives:</p><ul>
 <li>the text of the condition.</li>
 <li>the location of the check.</li>
 <li>the extra arguments of the check.</li>

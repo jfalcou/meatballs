@@ -140,18 +140,77 @@ $(function(){initNavTree('group__meatballs__swap.html','',''); });
   <div class="headertitle"><div class="title">mbs::swap <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Exchanges the elements of two vectors.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Exchanges the elements of two vectors. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga1da5d314bb2bf5772b5111fc51879b96" id="r_ga1da5d314bb2bf5772b5111fc51879b96"><td class="memTemplParams" colspan="2">template&lt;writable_vector X, writable_vector Y&gt; </td></tr>
-<tr class="memitem:ga1da5d314bb2bf5772b5111fc51879b96 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a> (X const &amp;x, Y const &amp;y)</td></tr>
+<tr class="memitem:ga1da5d314bb2bf5772b5111fc51879b96 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a> (X const &amp;x, Y const &amp;y)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Exchanges the elements of two vectors. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga1da5d314bb2bf5772b5111fc51879b96" name="ga1da5d314bb2bf5772b5111fc51879b96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1da5d314bb2bf5772b5111fc51879b96">&#9670;&#160;</a></span>swap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;writable_vector X, writable_vector Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::swap </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Y const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/swap.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ (x_i, y_i) \leftarrow (y_i, x_i), \qquad i = 0, \ldots, n-1. \]
+</p>
+<p>The routine moves \(2n\) elements and performs no arithmetic.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;writable_vector X, writable_vector Y&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="#ga1da5d314bb2bf5772b5111fc51879b96">swap</a>(X <span class="keyword">const</span>&amp; x, Y <span class="keyword">const</span>&amp; y);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__swap_html_ga1da5d314bb2bf5772b5111fc51879b96"><div class="ttname"><a href="#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a></div><div class="ttdeci">void swap(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> swap.hpp:53</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>, <span class="tt">y</span>: vectors to exchange, of the same size.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d7/d51/group__swap.html">Netlib: swap</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2}, y = {3, 4};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a>(std::span(x), std::span(y));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

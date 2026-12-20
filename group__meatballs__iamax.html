@@ -140,18 +140,85 @@ $(function(){initNavTree('group__meatballs__iamax.html','',''); });
   <div class="headertitle"><div class="title">mbs::iamax <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Finds the element of largest absolute value in a vector.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Finds the index of the element of largest absolute value in a vector. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gaec6f420392bec52f9fba74ca055a779a" id="r_gaec6f420392bec52f9fba74ca055a779a"><td class="memTemplParams" colspan="2">template&lt;strided_vector X&gt; </td></tr>
-<tr class="memitem:gaec6f420392bec52f9fba74ca055a779a template"><td class="memItemLeft">std::ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a.html#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a> (X const &amp;x) noexcept</td></tr>
+<tr class="memitem:gaec6f420392bec52f9fba74ca055a779a template"><td class="memItemLeft">std::ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a> (X const &amp;x) noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Finds the element of largest absolute value in a vector. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gaec6f420392bec52f9fba74ca055a779a" name="gaec6f420392bec52f9fba74ca055a779a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec6f420392bec52f9fba74ca055a779a">&#9670;&#160;</a></span>iamax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ptrdiff_t mbs::iamax </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/iamax.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ \min \left\{ i : \vert x_i \vert = \max_{0 \leq j &lt; n} \vert x_j \vert \right\}. \]
+</p>
+<p>When the vector has a NaN element, the result is the index of the first one.</p>
+<p>The routine performs \(n\) comparisons.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X&gt; std::ptrdiff_t <a class="code hl_function" href="#gaec6f420392bec52f9fba74ca055a779a">iamax</a>(X <span class="keyword">const</span>&amp; x) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__iamax_html_gaec6f420392bec52f9fba74ca055a779a"><div class="ttname"><a href="#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a></div><div class="ttdeci">std::ptrdiff_t iamax(X const &amp;x) noexcept</div><div class="ttdef"><b>Definition</b> iamax.hpp:57</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>: vector to search.</li>
+</ul>
+<h3 class="groupheader">Return value </h3>
+<p>Zero-based index of the first element of largest absolute value, or zero for an empty vector.</p>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/dd/d52/group__iamax.html">Netlib: iamax</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;  x = {1, -7, 7, 3};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// -7 and 7 have the same magnitude, and the index of the first is returned</span></div>
+<div class="line">  std::ptrdiff_t <span class="keyword">const</span> i = <a class="code hl_function" href="#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a>(std::span(x));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;i = &quot;</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

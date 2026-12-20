@@ -136,16 +136,32 @@ $(function(){initNavTree('group__meatballs__level1.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a>  </div>
+<a href="#groups">Components</a>  </div>
   <div class="headertitle"><div class="title">BLAS level 1 </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Routines on vectors.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Routines on vectors. </p>
+<p>A level 1 routine takes its vectors as an <a class="el" href="classmbs_1_1vector__view.html" title="View of size elements of type T, stride elements apart.">mbs::vector_view</a> or a <span class="tt">std::span</span>, or as any other type that models <a class="el" href="conceptmbs_1_1strided__vector.html" title="A view of a vector of float or double with a stride.">mbs::strided_vector</a>.</p>
+<p>The stride of an <a class="el" href="classmbs_1_1vector__view.html" title="View of size elements of type T, stride elements apart.">mbs::vector_view</a> may be negative, and a stride of zero repeats one element.</p>
+<p>The sizes given in each entry are preconditions, checked by <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a>.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3}, y = {4, 5, 6};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span>        d = <a class="code hl_function" href="group__meatballs__dot.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a>(std::span(x), std::span(y));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d = &quot;</span> &lt;&lt; d &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__dot_html_ga4663d58fa296f9985e3398627ca045f6"><div class="ttname"><a href="group__meatballs__dot.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a></div><div class="ttdeci">value_t&lt; X &gt; dot(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> dot.hpp:57</div></div>
+</div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
-Topics</h2></td></tr>
+Components</h2></td></tr>
 <tr class="memitem:meatballs_5Fasum" id="r_meatballs_5Fasum"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__asum.html">mbs::asum</a></td></tr>
 <tr class="memdesc:group__meatballs__asum"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the sum of the absolute values of a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Faxpy" id="r_meatballs_5Faxpy"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__axpy.html">mbs::axpy</a></td></tr>
@@ -155,9 +171,9 @@ Topics</h2></td></tr>
 <tr class="memitem:meatballs_5Fdot" id="r_meatballs_5Fdot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__dot.html">mbs::dot</a></td></tr>
 <tr class="memdesc:group__meatballs__dot"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the dot product of two vectors. <br /></td></tr>
 <tr class="memitem:meatballs_5Fdsdot" id="r_meatballs_5Fdsdot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__dsdot.html">mbs::dsdot</a></td></tr>
-<tr class="memdesc:group__meatballs__dsdot"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the dot product of two vectors of <span class="tt">float</span> in <span class="tt">double</span>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__dsdot"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes in <span class="tt">double</span> the dot product of two <span class="tt">float</span> vectors. <br /></td></tr>
 <tr class="memitem:meatballs_5Fiamax" id="r_meatballs_5Fiamax"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__iamax.html">mbs::iamax</a></td></tr>
-<tr class="memdesc:group__meatballs__iamax"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the element of largest absolute value in a vector. <br /></td></tr>
+<tr class="memdesc:group__meatballs__iamax"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the index of the element of largest absolute value in a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fnrm2" id="r_meatballs_5Fnrm2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__nrm2.html">mbs::nrm2</a></td></tr>
 <tr class="memdesc:group__meatballs__nrm2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the Euclidean norm of a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Frot" id="r_meatballs_5Frot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rot.html">mbs::rot</a></td></tr>
@@ -165,21 +181,15 @@ Topics</h2></td></tr>
 <tr class="memitem:meatballs_5Frotg" id="r_meatballs_5Frotg"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rotg.html">mbs::rotg</a></td></tr>
 <tr class="memdesc:group__meatballs__rotg"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a Givens rotation that zeroes the second component of a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Frotm" id="r_meatballs_5Frotm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rotm.html">mbs::rotm</a></td></tr>
-<tr class="memdesc:group__meatballs__rotm"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a modified Givens rotation to two vectors. <br /></td></tr>
+<tr class="memdesc:group__meatballs__rotm"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a modified Givens transformation to two vectors. <br /></td></tr>
 <tr class="memitem:meatballs_5Frotmg" id="r_meatballs_5Frotmg"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rotmg.html">mbs::rotmg</a></td></tr>
-<tr class="memdesc:group__meatballs__rotmg"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a modified Givens rotation that zeroes the second component of a scaled vector. <br /></td></tr>
+<tr class="memdesc:group__meatballs__rotmg"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a modified Givens transformation that zeroes the second component of a scaled vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fscal" id="r_meatballs_5Fscal"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__scal.html">mbs::scal</a></td></tr>
 <tr class="memdesc:group__meatballs__scal"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a scalar. <br /></td></tr>
 <tr class="memitem:meatballs_5Fswap" id="r_meatballs_5Fswap"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__swap.html">mbs::swap</a></td></tr>
 <tr class="memdesc:group__meatballs__swap"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges the elements of two vectors. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Routines on vectors. </p>
-<p>A level 1 routine takes its vectors as views that model <a class="el" href="conceptmbs_1_1strided__vector.html" title="A view of a vector of float or double with a stride.">mbs::strided_vector</a>, such as a <span class="tt">std::span</span> or an <a class="el" href="classmbs_1_1vector__view.html" title="View of size elements of type T, stride elements apart.">mbs::vector_view</a>, whose stride may be negative, or zero to repeat one element. The sizes an entry states are preconditions, which <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a> checks.</p>
-<div class="fragment"><div class="line">std::vector&lt;double&gt; x = {1, 2, 3}, y = {4, 5, 6};</div>
-<div class="line"><span class="keywordtype">double</span> <span class="keyword">const</span> d = <a class="code hl_function" href="group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a>(std::span(x), std::span(y));</div>
-<div class="ttc" id="agroup__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_html_ga4663d58fa296f9985e3398627ca045f6"><div class="ttname"><a href="group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a></div><div class="ttdeci">value_t&lt; X &gt; dot(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> dot.hpp:48</div></div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

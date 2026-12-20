@@ -1,0 +1,83 @@
+\doxysubsection{mbs::\+as\+\_\+vector }
+\hypertarget{group__meatballs__as__vector}{}\label{group__meatballs__as__vector}\index{mbs::as\_vector@{mbs::as\_vector}}
+
+
+\doxysubsubsection{Detailed Description}
+Converts a strided vector to an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view}. 
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+vector V$>$ }\\constexpr auto \doxymbox{\hyperlink{group__meatballs__as__vector_gabf2013d03dc76732509ba9597a271b77}{mbs::\+as\+\_\+vector}} (V const \&v) noexcept
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__as__vector_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__as__vector_gabf2013d03dc76732509ba9597a271b77}\index{mbs::as\_vector@{mbs::as\_vector}!as\_vector@{as\_vector}}
+\index{as\_vector@{as\_vector}!mbs::as\_vector@{mbs::as\_vector}}
+\doxysubsubsubsection{\texorpdfstring{as\_vector()}{as\_vector()}}
+{\footnotesize\ttfamily \label{group__meatballs__as__vector_gabf2013d03dc76732509ba9597a271b77} 
+template$<$strided\+\_\+vector V$>$ \\
+auto mbs::\+as\+\_\+vector (\begin{DoxyParamCaption}\item[{V const \&}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+views.\+hpp$>$}
+
+The view refers to the elements of {\ttfamily v}, with the size and the stride that its \doxylink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits} gives. Its elements are {\ttfamily const} when the elements of {\ttfamily v} are.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ V>\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{group__meatballs__as__vector_gabf2013d03dc76732509ba9597a271b77}{as\_vector}}(V\ \textcolor{keyword}{const}\&\ v)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily v}:\+ vector to view.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+An {\ttfamily \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view}\texorpdfstring{$<$}{<}\doxylink{group__meatballs__element__t_ga10f03f413610d978d1f96aea9f3a7af1}{mbs::\+element\+\_\+t}\texorpdfstring{$<$}{<}V\texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>}} of the elements of {\ttfamily v}.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2,\ 3,\ 4\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ A\ std::span\ becomes\ a\ view\ with\ a\ stride\ of\ one}}
+\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ v\ =\ \doxymbox{\hyperlink{group__meatballs__as__vector_gabf2013d03dc76732509ba9597a271b77}{mbs::as\_vector}}(std::span(x));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}size\ "{}}\ <<\ v.size()\ <<\ \textcolor{stringliteral}{"{},\ stride\ "{}}\ <<\ v.stride()\ <<\ \textcolor{stringliteral}{"{},\ v[2]\ =\ "{}}\ <<\ v[\ 2\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ 

@@ -140,18 +140,79 @@ $(function(){initNavTree('group__meatballs__copy.html','',''); });
   <div class="headertitle"><div class="title">mbs::copy <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Copies a vector into another.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Copies a vector into another. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga3239f95306a900a457e9a8531cc54a42" id="r_ga3239f95306a900a457e9a8531cc54a42"><td class="memTemplParams" colspan="2">template&lt;strided_vector X, writable_vector Y&gt; </td></tr>
-<tr class="memitem:ga3239f95306a900a457e9a8531cc54a42 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a> (X const &amp;x, Y const &amp;y)</td></tr>
+<tr class="memitem:ga3239f95306a900a457e9a8531cc54a42 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a> (X const &amp;x, Y const &amp;y)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Copies a vector into another. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga3239f95306a900a457e9a8531cc54a42" name="ga3239f95306a900a457e9a8531cc54a42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3239f95306a900a457e9a8531cc54a42">&#9670;&#160;</a></span>copy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X, writable_vector Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::copy </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Y const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/copy.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ y_i \leftarrow x_i, \qquad i = 0, \ldots, n-1. \]
+</p>
+<p>The routine moves \(n\) elements and performs no arithmetic.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X, writable_vector Y&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="#ga3239f95306a900a457e9a8531cc54a42">copy</a>(X <span class="keyword">const</span>&amp; x, Y <span class="keyword">const</span>&amp; y);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__copy_html_ga3239f95306a900a457e9a8531cc54a42"><div class="ttname"><a href="#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a></div><div class="ttdeci">void copy(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> copy.hpp:52</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>: vector to read.</li>
+<li><span class="tt">y</span>: vector to write, of the same size as <span class="tt">x</span>.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d5/d2b/group__copy.html">Netlib: copy</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3}, y(3);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// With a negative stride, the elements are at decreasing addresses from the one given</span></div>
+<div class="line">  <a class="code hl_function" href="#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a>(<a class="code hl_class" href="classmbs_1_1vector__view.html">mbs::vector_view</a>(x.data() + 2, 3, -1), std::span(y));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 2 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1vector__view_html"><div class="ttname"><a href="classmbs_1_1vector__view.html">mbs::vector_view</a></div><div class="ttdoc">View of size elements of type T, stride elements apart.</div><div class="ttdef"><b>Definition</b> views.hpp:53</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

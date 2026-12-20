@@ -140,18 +140,106 @@ $(function(){initNavTree('group__meatballs__rotg.html','',''); });
   <div class="headertitle"><div class="title">mbs::rotg <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Builds a Givens rotation that zeroes the second component of a vector.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds a Givens rotation that zeroes the second component of a vector. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga244c43ecf86cbb7463c21306f5429c61" id="r_ga244c43ecf86cbb7463c21306f5429c61"><td class="memTemplParams" colspan="2">template&lt;real T&gt; </td></tr>
-<tr class="memitem:ga244c43ecf86cbb7463c21306f5429c61 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rotg_ga244c43ecf86cbb7463c21306f5429c61.html#ga244c43ecf86cbb7463c21306f5429c61">mbs::rotg</a> (T &amp;a, T &amp;b, T &amp;c, T &amp;s) noexcept</td></tr>
+<tr class="memitem:ga244c43ecf86cbb7463c21306f5429c61 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga244c43ecf86cbb7463c21306f5429c61">mbs::rotg</a> (T &amp;a, T &amp;b, T &amp;c, T &amp;s) noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds a Givens rotation that zeroes the second component of a vector. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga244c43ecf86cbb7463c21306f5429c61" name="ga244c43ecf86cbb7463c21306f5429c61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga244c43ecf86cbb7463c21306f5429c61">&#9670;&#160;</a></span>rotg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;real T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::rotg </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/rotg.hpp&gt;</code></p>
+<p>Computes the cosine <span class="tt">c</span> and the sine <span class="tt">s</span> of the plane rotation that maps the vector \((a, b)\) to \((r, 0)\).</p>
+<p class="formulaDsp">
+\[ r = \sigma \sqrt{a^2 + b^2}, \qquad c = \frac{a}{r}, \qquad s = \frac{b}{r}, \]
+</p>
+<p> where \(\sigma\) is the sign of \(a\) if \(\vert a \vert &gt; \vert b \vert\), and the sign of \(b\) otherwise. Then \(c^2 + s^2 = 1\) and</p>
+<p class="formulaDsp">
+\[ \begin{pmatrix} c &amp; s \\ -s &amp; c \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} =
+    \begin{pmatrix} r \\ 0 \end{pmatrix}. \]
+</p>
+<p>The norm \(\sqrt{a^2 + b^2}\) does not overflow even when \(a^2 + b^2\) exceeds the largest value of the type.</p>
+<p>If <span class="tt">b</span> is zero, \(c = 1\), \(s = 0\), \(z = 0\), and <span class="tt">a</span> is unchanged. If <span class="tt">a</span> is zero and <span class="tt">b</span> is not, \(c = 0\) and \(s = 1\).</p>
+<p>On return, <span class="tt">a</span> contains \(r\), and <span class="tt">b</span> contains the value \(z\) defined by the reference BLAS, from which <span class="tt">c</span> and <span class="tt">s</span> can be recovered. Unless <span class="tt">b</span> is zero, \(z\) is \(s\) if \(\vert a \vert &gt; \vert b \vert\), \(1 / c\) if \(c\) is not zero, and 1 otherwise.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;real T&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="#ga244c43ecf86cbb7463c21306f5429c61">rotg</a>(T&amp; a, T&amp; b, T&amp; c, T&amp; s) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__rotg_html_ga244c43ecf86cbb7463c21306f5429c61"><div class="ttname"><a href="#ga244c43ecf86cbb7463c21306f5429c61">mbs::rotg</a></div><div class="ttdeci">void rotg(T &amp;a, T &amp;b, T &amp;c, T &amp;s) noexcept</div><div class="ttdef"><b>Definition</b> rotg.hpp:69</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">a</span>: first component, replaced by \(r\).</li>
+<li><span class="tt">b</span>: second component, replaced by \(z\).</li>
+<li><span class="tt">c</span>: set to the cosine of the rotation.</li>
+<li><span class="tt">s</span>: set to the sine of the rotation.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d7/dc5/group__rotg.html">Netlib: rotg</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordtype">double</span> a = 3, b = 4, c = 0, s = 0;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// a is replaced by the norm of (a, b), with the sign of b since |b| &gt; |a|</span></div>
+<div class="line">  <a class="code hl_function" href="#ga244c43ecf86cbb7463c21306f5429c61">mbs::rotg</a>(a, b, c, s);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a = &quot;</span> &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c = &quot;</span> &lt;&lt; c &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;s = &quot;</span> &lt;&lt; s &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

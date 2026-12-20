@@ -140,18 +140,98 @@ $(function(){initNavTree('group__meatballs__ger.html','',''); });
   <div class="headertitle"><div class="title">mbs::ger <div class="ingroups"><a class="el" href="group__meatballs__level2.html">BLAS level 2</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Adds the outer product of two vectors to a general matrix.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Adds the outer product of two vectors to a general matrix. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga8160c036a2e048e2bd9425e26ab8b030" id="r_ga8160c036a2e048e2bd9425e26ab8b030"><td class="memTemplParams" colspan="2">template&lt;strided_vector X, strided_vector Y, writable_matrix M&gt; </td></tr>
-<tr class="memitem:ga8160c036a2e048e2bd9425e26ab8b030 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030.html#ga8160c036a2e048e2bd9425e26ab8b030">mbs::ger</a> (<a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; M &gt; alpha, X const &amp;x, Y const &amp;y, M const &amp;a)</td></tr>
+<tr class="memitem:ga8160c036a2e048e2bd9425e26ab8b030 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8160c036a2e048e2bd9425e26ab8b030">mbs::ger</a> (<a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; M &gt; alpha, X const &amp;x, Y const &amp;y, M const &amp;a)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Adds the outer product of two vectors to a general matrix. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga8160c036a2e048e2bd9425e26ab8b030" name="ga8160c036a2e048e2bd9425e26ab8b030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8160c036a2e048e2bd9425e26ab8b030">&#9670;&#160;</a></span>ger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X, strided_vector Y, writable_matrix M&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::ger </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; M &gt;</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Y const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">M const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level2/ger.hpp&gt;</code></p>
+<p>Computes \(A \leftarrow \alpha x y^T + A\), where \(A\) is the \(m \times n\) matrix <span class="tt">a</span>.</p>
+<p class="formulaDsp">
+\[ a_{ij} \leftarrow a_{ij} + \alpha\, x_i\, y_j, \qquad i = 0, \ldots, m-1, \quad j = 0,
+    \ldots, n-1. \]
+</p>
+<p>When <span class="tt">alpha</span> is zero, the routine reads neither <span class="tt">x</span> nor <span class="tt">a</span>.</p>
+<p>The routine performs \(2mn\) operations, one fused multiply-add per element of \(A\).</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X, str<span class="keywordtype">id</span>ed_vector Y, writable_matrix M&gt;</div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="#ga8160c036a2e048e2bd9425e26ab8b030">ger</a>(<a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;M&gt;</a> alpha, X <span class="keyword">const</span>&amp; x, Y <span class="keyword">const</span>&amp; y, M <span class="keyword">const</span>&amp; a);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__ger_html_ga8160c036a2e048e2bd9425e26ab8b030"><div class="ttname"><a href="#ga8160c036a2e048e2bd9425e26ab8b030">mbs::ger</a></div><div class="ttdeci">void ger(value_t&lt; M &gt; alpha, X const &amp;x, Y const &amp;y, M const &amp;a)</div><div class="ttdef"><b>Definition</b> ger.hpp:59</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">alpha</span>: scale factor of the outer product.</li>
+<li><span class="tt">x</span>: left vector of the outer product, with \(m\) elements.</li>
+<li><span class="tt">y</span>: right vector of the outer product, with \(n\) elements.</li>
+<li><span class="tt">a</span>: matrix to update.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d8/d75/group__ger.html">Netlib: ger</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    a(4), x = {1, 2}, y = {3, 4};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_function" href="#ga8160c036a2e048e2bd9425e26ab8b030">mbs::ger</a>(1., std::span(x), std::span(y), A);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A = &quot;</span> &lt;&lt; A(0, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; A(0, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;    &quot;</span> &lt;&lt; A(1, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; A(1, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:96</div></div>
+<div class="ttc" id="agroup__meatballs__views_html_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"><div class="ttname"><a href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a></div><div class="ttdeci">@ col_major</div><div class="ttdoc">The elements of a column are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:24</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -2,61 +2,78 @@
 \hypertarget{group__meatballs__level2}{}\label{group__meatballs__level2}\index{BLAS level 2@{BLAS level 2}}
 
 
-Routines on a matrix and vectors.  
-
-
-\doxysubsubsection*{Topics}
-\begin{DoxyCompactItemize}
-\item 
-\doxymbox{\hyperlink{group__meatballs__gbmv}{mbs::\+gbmv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a band matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__gemv}{mbs::\+gemv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a general matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__ger}{mbs::\+ger}}
-\begin{DoxyCompactList}\small\item\em Adds the outer product of two vectors to a general matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__sbmv}{mbs::\+sbmv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a symmetric band matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__spmv}{mbs::\+spmv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a symmetric packed matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__spr}{mbs::\+spr}}
-\begin{DoxyCompactList}\small\item\em Adds a symmetric rank-\/one update to a symmetric packed matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__spr2}{mbs::\+spr2}}
-\begin{DoxyCompactList}\small\item\em Adds a symmetric rank-\/two update to a symmetric packed matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__symv}{mbs::\+symv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a symmetric matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__syr}{mbs::\+syr}}
-\begin{DoxyCompactList}\small\item\em Adds a symmetric rank-\/one update to a symmetric matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__syr2}{mbs::\+syr2}}
-\begin{DoxyCompactList}\small\item\em Adds a symmetric rank-\/two update to a symmetric matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__tbmv}{mbs::\+tbmv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a triangular band matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__tbsv}{mbs::\+tbsv}}
-\begin{DoxyCompactList}\small\item\em Solves a triangular band system of linear equations. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__tpmv}{mbs::\+tpmv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a triangular packed matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__tpsv}{mbs::\+tpsv}}
-\begin{DoxyCompactList}\small\item\em Solves a triangular packed system of linear equations. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__trmv}{mbs::\+trmv}}
-\begin{DoxyCompactList}\small\item\em Multiplies a vector by a triangular matrix. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{group__meatballs__trsv}{mbs::\+trsv}}
-\begin{DoxyCompactList}\small\item\em Solves a triangular system of linear equations. \end{DoxyCompactList}\end{DoxyCompactItemize}
-
-
 \doxysubsection{Detailed Description}
 Routines on a matrix and vectors. 
 
-A level 2 routine takes a general matrix as a view that models \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}, and a band or packed matrix as the view \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band} or \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed} builds. A symmetric or triangular routine takes the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} designates, and refuses a plain matrix at compile time.
-
-The vectors of a level 2 routine have a nonzero stride. This condition and the sizes an entry states are preconditions, which \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME} checks.
+A level 2 routine takes a matrix and up to two vectors. The argument type depends on how the matrix is stored.
 
 
-\begin{DoxyCode}{0}
-\DoxyCodeLine{std::vector<double>\ a\ =\ \{2,\ 1,\ 0,\ 4\},\ x\ =\ \{2,\ 5\};}
-\DoxyCodeLine{\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
-\DoxyCodeLine{\doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::trsv}}(\doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x));}
+\begin{DoxyItemize}
+\item A general matrix is passed as an \doxylink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view}, or as any type modeling \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}.
+\item A band matrix is passed as a view built by \doxylink{group__meatballs__band_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}.
+\item A packed matrix is passed as a view built by \doxylink{group__meatballs__packed_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}.
+\item A symmetric or triangular matrix is passed as the triangle selected by \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}. A call with a plain matrix does not compile.
+\end{DoxyItemize}
 
-\end{DoxyCode}
- \input{group__meatballs__gbmv}
+The vectors are level 1 vectors with a nonzero stride.
+
+The nonzero stride and the sizes given in each entry are preconditions, checked by \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME}.
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{2,\ 1,\ 0,\ 4\},\ x\ =\ \{2,\ 5\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ lower\ triangle\ of\ A\ =\ [[2,\ 0],\ [1,\ 4]],\ stored\ by\ columns}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::trsv}}(\doxymbox{\hyperlink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}x\ =\ "{}}\ <<\ x[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ x[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ \doxysubsubsection*{Components}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{group__meatballs__gbmv}{mbs::\+gbmv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a band matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__gemv}{mbs::\+gemv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a general matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__ger}{mbs::\+ger}}
+\begin{DoxyCompactList}\small\item\em Adds the outer product of two vectors to a general matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__sbmv}{mbs::\+sbmv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a symmetric band matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__spmv}{mbs::\+spmv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a symmetric packed matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__spr}{mbs::\+spr}}
+\begin{DoxyCompactList}\small\item\em Performs a rank-\/one update of a symmetric packed matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__spr2}{mbs::\+spr2}}
+\begin{DoxyCompactList}\small\item\em Performs a rank-\/two update of a symmetric packed matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__symv}{mbs::\+symv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a symmetric matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__syr}{mbs::\+syr}}
+\begin{DoxyCompactList}\small\item\em Performs a rank-\/one update of a symmetric matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__syr2}{mbs::\+syr2}}
+\begin{DoxyCompactList}\small\item\em Performs a rank-\/two update of a symmetric matrix. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__tbmv}{mbs::\+tbmv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a triangular band matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__tbsv}{mbs::\+tbsv}}
+\begin{DoxyCompactList}\small\item\em Solves a triangular band system of linear equations. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__tpmv}{mbs::\+tpmv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a triangular packed matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__tpsv}{mbs::\+tpsv}}
+\begin{DoxyCompactList}\small\item\em Solves a triangular packed system of linear equations. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__trmv}{mbs::\+trmv}}
+\begin{DoxyCompactList}\small\item\em Multiplies a triangular matrix by a vector. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__trsv}{mbs::\+trsv}}
+\begin{DoxyCompactList}\small\item\em Solves a triangular system of linear equations. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\input{group__meatballs__gbmv}
 \input{group__meatballs__gemv}
 \input{group__meatballs__ger}
 \input{group__meatballs__sbmv}

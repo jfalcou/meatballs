@@ -2,42 +2,40 @@
 \hypertarget{group__meatballs__trsv}{}\label{group__meatballs__trsv}\index{mbs::trsv@{mbs::trsv}}
 
 
-Solves a triangular system of linear equations.  
-
+\doxysubsubsection{Detailed Description}
+Solves a triangular system of linear equations. 
 
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::\+trsv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::\+trsv}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&a, X const \&x)
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Solves a triangular system of linear equations. 
-
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__trsv_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}\index{mbs::trsv@{mbs::trsv}!trsv@{trsv}}
+\Hypertarget{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5}\index{mbs::trsv@{mbs::trsv}!trsv@{trsv}}
 \index{trsv@{trsv}!mbs::trsv@{mbs::trsv}}
 \doxysubsubsubsection{\texorpdfstring{trsv()}{trsv()}}
-{\footnotesize\ttfamily \label{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5} 
-template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ \\
+{\footnotesize\ttfamily \label{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D, writable\+\_\+vector X$>$ \\
 void mbs::\+trsv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&}]{a}{, }\item[{X const \&}]{x}{}\end{DoxyParamCaption})}
 
 
 
 {\ttfamily \+\#include $<$meatballs/\+level2/\+trsv.\+hpp$>$}
 
-Solves the triangular system $A x = b$ in place. The vector {\ttfamily x} contains $b$ before the call, and the solution after it.
+Solves the triangular system $A x = b$ in place. The vector {\ttfamily x} contains $b$ before the call, and the solution after it. With \doxylink{group__meatballs__transpose}{mbs::\+transpose(a)}, the routine solves the transposed system.
 
-The routine does not test the matrix for singularity, and a zero in its diagonal gives infinite or NaN elements.
+\[ x_i \leftarrow \frac{1}{a_{ii}} \left( x_i - \sum_{j=0}^{i-1} a_{ij}\, x_j \right), \qquad
+    i = 0, \ldots, n-1, \] the forward substitution for \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower}, where each $x_j$ of the sum is already a component of the solution. With \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}, the back substitution runs from $i = n-1$ down, with the sum over $j > i$. With \doxylink{group__meatballs__unit__diagonal_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal}, $a_{ii} = 1$.
 
-The triangle comes from \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}. \doxylink{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal} takes a diagonal of ones, which the routine does not read, and {\ttfamily mbs::\+transpose(a)} solves the transposed system.
+The routine does not test the matrix for singularity, and a zero on its diagonal gives infinite or NaN elements in the solution.
 
-The size of {\ttfamily x} is the number of rows of the matrix.
+The triangle is selected by \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} in a matrix view. With \doxylink{group__meatballs__unit__diagonal_gae394ea9fae4a351684431e471ff10f85}{mbs::\+unit\+\_\+diagonal}, the diagonal is taken as ones and is not read.
+
+The routine performs $n^2$ operations. When the columns of the triangle are contiguous, the routine skips column $j$ if $x_j$ is zero, as the reference BLAS does. A NaN or an infinity in that column is then not added to $x$.
 
 \doxysubsubsubsection*{Header file }
 
@@ -55,7 +53,7 @@ The size of {\ttfamily x} is the number of rows of the matrix.
 \DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D,\ writable\_vector\ X>}
-\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}{trsv}}(\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x);}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5}{trsv}}(\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x);}
 \DoxyCodeLine{\}}
 
 \end{DoxyCode}
@@ -66,30 +64,36 @@ The size of {\ttfamily x} is the number of rows of the matrix.
 
 \begin{DoxyItemize}
 \item {\ttfamily a}:\+ triangle of the matrix.
-\item {\ttfamily x}:\+ right-\/hand side, replaced by the solution.
+\item {\ttfamily x}:\+ right-\/hand side of $n$ elements, replaced by the solution.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{External references }
+
+
+\begin{DoxyItemize}
+\item \href{https://www.netlib.org/lapack/explore-html/dd/dc3/group__trsv.html}{\texttt{Netlib:\+ trsv}}
 \end{DoxyItemize}
 
 \doxysubsubsubsection*{Example }
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Solve\ a\ lower\ triangular\ system"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ A\ =\ [[2,\ 0],\ [1,\ 4]],\ with\ 99\ outside\ the\ lower\ triangle}}
 \DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{2,\ 1,\ 99,\ 4\};}
 \DoxyCodeLine{\ \ std::vector<double>\ \ \ \ x\ =\ \{2,\ 5\};}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::trsv}}(\doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x));}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::trsv}}(\doxymbox{\hyperlink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x));}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{1,\ 1\}));}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}x\ =\ "{}}\ <<\ x[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ x[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

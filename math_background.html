@@ -1,0 +1,335 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="BLAS levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads" />
+<link rel="canonical" href="https://jfalcou.github.io/meatballs/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta property="og:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/meatballs/" />
+<meta property="og:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<meta property="og:site_name" content="MEATBALLS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<title>meatballs: Mathematical Background</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/meatballs" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">meatballs<span id="projectnumber">&#160;v0.1.0</span>
+   </div>
+   <div id="projectbrief">Algebra simple as 1, 2, 3</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('math_background.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Mathematical Background </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__2____w_2meatballs_2meatballs_2doc_2math"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Basic Linear Algebra Subprograms</h1>
+<p>The BLAS (Basic Linear Algebra Subprograms) are a standard set of routines for basic vector and matrix operations, organized in three levels:</p>
+<ul>
+<li>level 1: vector operations, such as \(y \leftarrow \alpha x + y\) (<a class="el" href="biblio.html" title="Bibliography">Lawson et al., 1979</a>).</li>
+<li>level 2: matrix-vector operations, such as \(y \leftarrow \alpha A x + \beta y\) (<a class="el" href="biblio.html" title="Bibliography">Dongarra et al., 1988</a>).</li>
+<li>level 3: matrix-matrix operations, such as \(C \leftarrow \alpha A B + \beta C\) (<a class="el" href="biblio.html" title="Bibliography">Dongarra et al., 1990</a>).</li>
+</ul>
+<p>LAPACK's solvers do as much of their computation as possible through calls to the BLAS (<a class="el" href="biblio.html" title="Bibliography">Anderson et al., 1999</a>). They solve:</p>
+<ul>
+<li>linear systems and least squares problems.</li>
+<li>eigenvalue problems and singular value decompositions.</li>
+</ul>
+<p>NumPy, R, and Julia in turn call LAPACK.</p>
+<p>A program written against the BLAS runs as fast as the implementation it is linked with, and each processor has tuned implementations (OpenBLAS or the vendor's library) behind the same interface. The untuned Fortran reference implementation is part of Reference-LAPACK, and CBLAS is its C interface (<a class="el" href="biblio.html" title="Bibliography">Blackford et al., 2002</a>).</p>
+<p>Arithmetic intensity is the ratio of operations to elements read and written. It differs between the levels:</p>
+<ul>
+<li>levels 1 and 2 perform \(O(n)\) and \(O(n^2)\) operations on as many elements, and are limited by memory bandwidth.</li>
+<li>level 3 performs \(O(n^3)\) operations on \(O(n^2)\) elements, and runs at the peak arithmetic rate when its elements stay in cache.</li>
+</ul>
+<p>For this reason, LAPACK's blocked factorizations (LU, Cholesky, and QR) work on blocks of columns, so that most of their arithmetic is done in level 3.</p>
+<p><b>MEATBALLS</b> implements the three levels as a header-only C++20 library:</p>
+<ul>
+<li>its kernels are vectorized with <a href="https://jfalcou.github.io/eve">EVE</a>, which provides portable SIMD wrappers.</li>
+<li>the work of a large call is divided among OpenMP threads.</li>
+<li>no <span class="tt">cblas_</span> or Fortran symbol is exported, so LAPACK cannot link against it.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Notation</h1>
+<ul>
+<li>\(A\) is a matrix with \(m\) rows and \(n\) columns, and \(T\) a triangular matrix.</li>
+<li>\(x\) and \(y\) are vectors whose sizes match the operation.</li>
+<li>\(\alpha\) and \(\beta\) are scalars.</li>
+<li>\(\mathrm{op}(A)\) is \(A\) or \(A^T\).</li>
+<li>\(w\) is the number of elements of a SIMD register:<ul>
+<li>4 <span class="tt">double</span> or 8 <span class="tt">float</span> with AVX2.</li>
+<li>8 <span class="tt">double</span> or 16 <span class="tt">float</span> with AVX-512.</li>
+<li>2 <span class="tt">double</span> or 4 <span class="tt">float</span> with NEON.</li>
+</ul>
+</li>
+</ul>
+<p>Each routine exists for <span class="tt">float</span> and <span class="tt">double</span>, with the CBLAS prefixes <span class="tt">s</span> and <span class="tt">d</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Level 1</h1>
+<p>The level 1 routines operate on vectors of \(n\) elements:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Routine  </th><th class="markdownTableHeadNone">Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__axpy.html" title="mbs::axpy">axpy</a>  </td><td class="markdownTableBodyNone">\(y \leftarrow \alpha x + y\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__scal.html" title="mbs::scal">scal</a>  </td><td class="markdownTableBodyNone">\(x \leftarrow \alpha x\)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__dot.html" title="mbs::dot">dot</a>  </td><td class="markdownTableBodyNone">\(x^T y\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__dsdot.html" title="mbs::dsdot">dsdot</a>  </td><td class="markdownTableBodyNone">\(x^T y\) in <span class="tt">double</span>, from vectors of <span class="tt">float</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__nrm2.html" title="mbs::nrm2">nrm2</a>  </td><td class="markdownTableBodyNone">\(\|x\|_2 = \sqrt{\sum_i x_i^2}\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__asum.html" title="mbs::asum">asum</a>  </td><td class="markdownTableBodyNone">\(\sum_i \vert x_i \vert\)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__iamax.html" title="mbs::iamax">iamax</a>  </td><td class="markdownTableBodyNone">the index \(i\) of the first largest \(\vert x_i \vert\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__rot.html" title="mbs::rot">rot</a>  </td><td class="markdownTableBodyNone">a plane rotation applied to the pairs \((x_i, y_i)\)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__rotm.html" title="mbs::rotm">rotm</a>  </td><td class="markdownTableBodyNone">a modified Givens transformation applied to the pairs \((x_i, y_i)\)  </td></tr>
+</table>
+<p><a class="el" href="group__meatballs__copy.html" title="mbs::copy">copy</a> and <a class="el" href="group__meatballs__swap.html" title="mbs::swap">swap</a> move the elements.</p>
+<p><a class="el" href="group__meatballs__rotg.html" title="mbs::rotg">rotg</a> computes the rotation that zeroes the second component of a pair: it gives \(c\) and \(s\) such that \(c^2 + s^2 = 1\) and</p>
+<p class="formulaDsp">
+\[ \begin{pmatrix} c &amp; s \\ -s &amp; c \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix}
+    = \begin{pmatrix} r \\ 0 \end{pmatrix}. \]
+</p>
+<p><a class="el" href="group__meatballs__rotmg.html" title="mbs::rotmg">rotmg</a> computes the modified Givens matrix \(H\) that does the same for a pair scaled by a diagonal matrix. \(H\) is not orthogonal.</p>
+<p><span class="tt">nrm2</span> avoids overflow and underflow in the sum of squares:</p>
+<ul>
+<li>in <span class="tt">double</span>, by three sums of squares, one per range of magnitudes, each scaled by a power of two (<a class="el" href="biblio.html" title="Bibliography">Anderson, 2017</a>).</li>
+<li>in <span class="tt">float</span>, by a sum in <span class="tt">double</span>.</li>
+</ul>
+<p>The result overflows only when the norm itself exceeds the largest value of the type.</p>
+<p>On a contiguous vector, a level 1 routine of <b>MEATBALLS</b>:</p>
+<ul>
+<li>processes \(w\) elements at a time, with fused multiply-adds.</li>
+<li>stores the partial sums of a reduction in several registers (4 for <span class="tt">dot</span>) and adds them after the loop.</li>
+<li>splits a vector of \(2^{15}\) elements or more into 64 blocks shared among the threads. The partial results of the blocks are added in block order, so the result is the same with or without OpenMP and for any number of threads.</li>
+</ul>
+<p>On a vector whose stride is not 1, a level 1 routine processes one element at a time on one thread.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Level 2</h1>
+<p>The level 2 routines operate on a matrix and vectors:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Routine  </th><th class="markdownTableHeadNone">Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__gemv.html" title="mbs::gemv">gemv</a>  </td><td class="markdownTableBodyNone">\(y \leftarrow \alpha\,\mathrm{op}(A)\,x + \beta y\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__ger.html" title="mbs::ger">ger</a>  </td><td class="markdownTableBodyNone">\(A \leftarrow \alpha x y^T + A\)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__symv.html" title="mbs::symv">symv</a>  </td><td class="markdownTableBodyNone">\(y \leftarrow \alpha A x + \beta y\), \(A\) symmetric  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__syr.html" title="mbs::syr">syr</a>  </td><td class="markdownTableBodyNone">\(A \leftarrow \alpha x x^T + A\), \(A\) symmetric  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__syr2.html" title="mbs::syr2">syr2</a>  </td><td class="markdownTableBodyNone">\(A \leftarrow \alpha (x y^T + y x^T) + A\), \(A\) symmetric  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__trmv.html" title="mbs::trmv">trmv</a>  </td><td class="markdownTableBodyNone">\(x \leftarrow \mathrm{op}(T)\,x\)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__trsv.html" title="mbs::trsv">trsv</a>  </td><td class="markdownTableBodyNone">the solution of \(\mathrm{op}(T)\,z = x\), written to \(x\)  </td></tr>
+</table>
+<p>A band matrix has its nonzero elements on \(k_l\) diagonals below the main one and \(k_u\) above it. A symmetric or triangular band matrix stores \(k\) such diagonals on one side of the main one. The band versions of <span class="tt">gemv</span>, <span class="tt">symv</span>, <span class="tt">trmv</span>, and <span class="tt">trsv</span> are <a class="el" href="group__meatballs__gbmv.html" title="mbs::gbmv">gbmv</a>, <a class="el" href="group__meatballs__sbmv.html" title="mbs::sbmv">sbmv</a>, <a class="el" href="group__meatballs__tbmv.html" title="mbs::tbmv">tbmv</a>, and <a class="el" href="group__meatballs__tbsv.html" title="mbs::tbsv">tbsv</a>.</p>
+<p>In packed storage, the elements of one triangle are stored one after the other, column by column in column-major order and row by row in row-major order. The packed versions of <span class="tt">symv</span>, <span class="tt">syr</span>, <span class="tt">syr2</span>, <span class="tt">trmv</span>, and <span class="tt">trsv</span> are <a class="el" href="group__meatballs__spmv.html" title="mbs::spmv">spmv</a>, <a class="el" href="group__meatballs__spr.html" title="mbs::spr">spr</a>, <a class="el" href="group__meatballs__spr2.html" title="mbs::spr2">spr2</a>, <a class="el" href="group__meatballs__tpmv.html" title="mbs::tpmv">tpmv</a>, and <a class="el" href="group__meatballs__tpsv.html" title="mbs::tpsv">tpsv</a>.</p>
+<p><span class="tt">gemv</span> performs \(2mn\) operations, two per element of \(A\), so its speed is bounded by the memory bandwidth. <b>MEATBALLS</b> therefore reads the matrix once, in storage order:</p>
+<ul>
+<li>on a matrix stored by columns, <span class="tt">gemv</span> adds 8 columns to \(y\) per pass, \(w\) rows at a time, so \(y\) is loaded and stored once per 8 columns. Each thread computes one range of rows.</li>
+<li>on a matrix stored by rows, <span class="tt">gemv</span> computes the dot products of 4 rows with \(x\) in one pass, each accumulated in its own register. These groups of rows are divided among the threads.</li>
+</ul>
+<p><span class="tt">symv</span> and <span class="tt">trsv</span> process 4 columns at a time.</p>
+<p>From order 363 on, where \(n^2\) reaches \(2^{17}\), <span class="tt">symv</span> and <span class="tt">spmv</span> split the columns into one range of equal work per thread. Each thread adds its products to a vector of its own. The rounding of their sum, and so the last bits of the result, depends on the number of threads.</p>
+<h1 class="doxsection"><a class="anchor" id="math-level3"></a>
+Level 3</h1>
+<p>The level 3 routines operate on matrices:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Routine  </th><th class="markdownTableHeadNone">Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__gemm.html" title="mbs::gemm">gemm</a>  </td><td class="markdownTableBodyNone">\(C \leftarrow \alpha\,\mathrm{op}(A)\,\mathrm{op}(B) + \beta C\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__symm.html" title="mbs::symm">symm</a>  </td><td class="markdownTableBodyNone">\(C \leftarrow \alpha A B + \beta C\) or \(\alpha B A + \beta C\), \(A\) symmetric  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__syrk.html" title="mbs::syrk">syrk</a>  </td><td class="markdownTableBodyNone">\(C \leftarrow \alpha\,\mathrm{op}(A)\,\mathrm{op}(A)^T + \beta C\), \(C\) symmetric  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__syr2k.html" title="mbs::syr2k">syr2k</a>  </td><td class="markdownTableBodyNone">\(C \leftarrow \alpha (\mathrm{op}(A)\,\mathrm{op}(B)^T + \mathrm{op}(B)\,\mathrm{op}(A)^T) + \beta C\), \(C\) symmetric  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__trmm.html" title="mbs::trmm">trmm</a>  </td><td class="markdownTableBodyNone">\(B \leftarrow \alpha\,\mathrm{op}(T)\,B\) or \(\alpha B\,\mathrm{op}(T)\)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__meatballs__trsm.html" title="mbs::trsm">trsm</a>  </td><td class="markdownTableBodyNone">the solution of \(\mathrm{op}(T)\,X = \alpha B\) or \(X\,\mathrm{op}(T) = \alpha B\), written to \(B\)  </td></tr>
+</table>
+<p>In a product of square matrices of order \(n\), each element takes part in \(O(n)\) operations, which run at the peak arithmetic rate only if the element stays in the caches and registers between uses. <a class="el" href="biblio.html" title="Bibliography">Goto and van de Geijn (2008)</a> described the blocking that achieves this, and <a class="el" href="biblio.html" title="Bibliography">Van Zee and van de Geijn (2015)</a> added its outer level:</p>
+<ul>
+<li>a panel of \(B\) with \(k_c\) rows and \(n_c\) columns, copied once into a contiguous buffer that stays in the last-level cache.</li>
+<li>a block of \(A\) with \(m_c\) rows and \(k_c\) columns, copied in the same way into a buffer that stays in the second-level cache.</li>
+<li>a sliver of the panel with \(k_c\) rows and \(n_r\) columns, which the kernel reads to update one tile.</li>
+<li>a tile of \(C\) with \(m_r\) rows and \(n_r\) columns, which stays in registers while the kernel adds to it \(k_c\) products of \(m_r\) elements of a block column by \(n_r\) elements of a sliver row.</li>
+</ul>
+<p>Most of the arithmetic of the six level 3 routines is in this product. The kernel stores the tile in SIMD registers, two per column, and adds each product with a fused multiply-add. With \(r\) SIMD registers (16 with AVX2, 32 with AVX-512 and NEON), <b>MEATBALLS</b> uses:</p>
+<ul>
+<li>\(m_r = 2w\) and \(n_r = (r - 4) / 2\), which gives a <span class="tt">double</span> tile of 8 by 6 with AVX2, 16 by 14 with AVX-512, and 4 by 14 with NEON.</li>
+<li>\(k_c = 256\) with 16 registers and \(k_c = 512\) with 32.</li>
+<li>\(m_c = 12\,m_r\), and \(n_c\) the largest multiple of \(n_r\) up to 4096.</li>
+</ul>
+<p><span class="tt">syr2k</span> computes one product of depth \(2k\), \(\begin{bmatrix} A &amp; B \end{bmatrix}\) by \(\begin{bmatrix} B &amp; A \end{bmatrix}^T\). <span class="tt">trmm</span> and <span class="tt">trsm</span> split the triangle in half recursively, and compute the off-diagonal block with <span class="tt">gemm</span>.</p>
+<p>A product of at most \(64^3\) multiply-adds runs on one thread. Up to that size, <span class="tt">gemm</span> and <span class="tt">syrk</span> read \(A\) in place when its columns are contiguous.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Rounding</h1>
+<p>The routines add the terms of a sum in a different order from the reference BLAS:</p>
+<ul>
+<li>across the \(w\) elements of a register, and across the partial sums kept in several registers and added after the loop.</li>
+<li>in blocks of \(k_c\) terms in level 3.</li>
+</ul>
+<p>They also use fused multiply-adds, which round once where the reference rounds twice. The last bits of a result may then differ from the reference. The rounding error bounds hold for any order and with fused multiply-adds (<a class="el" href="biblio.html" title="Bibliography">Higham, 2002</a>). Let \(u\) be the unit roundoff of the type, \(\gamma_n = nu / (1 - nu)\) for \(nu &lt; 1\), and assume that no underflow or overflow occurs. For vectors of \(n\) elements and a product of depth \(k\),</p>
+<p class="formulaDsp">
+\[ \vert \mathrm{fl}(x^T y) - x^T y \vert \leq \gamma_n\, \vert x \vert^T \vert y \vert,
+    \qquad \vert \mathrm{fl}(AB) - AB \vert \leq \gamma_k\, \vert A \vert\, \vert B \vert, \]
+</p>
+<p>where the second bound holds elementwise. The <span class="tt">gemm</span> update \(C&#39; = \alpha AB + \beta C\) adds at most two roundings to each term, so that</p>
+<p class="formulaDsp">
+\[ \vert \mathrm{fl}(C&#39;) - C&#39; \vert \leq \gamma_{k+2}\, (\vert \alpha \vert\, \vert A \vert\,
+    \vert B \vert + \vert \beta \vert\, \vert C \vert). \]
+</p>
+<p>The solution \(\hat{x}\) of a triangular system \(Tx = b\) of order \(n\), computed by substitution, satisfies \((T + \Delta T)\,\hat{x} = b\) for some \(\Delta T\) with \(\vert \Delta T \vert \leq \gamma_n\, \vert T \vert\).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Interfaces</h1>
+<p>The C++ routines take views, which describe a vector or a matrix by its first element, its extents, and a stride per dimension.</p>
+<ul>
+<li><span class="tt"><a class="el" href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a></span> swaps the extents and the strides of a view, so \(A^T\) needs no copy.</li>
+<li><span class="tt"><a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a></span> and <span class="tt"><a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a></span> select the triangle that a symmetric or triangular routine reads.</li>
+<li>the <span class="tt"><a class="el" href="namespacembs_1_1cblas.html" title="Functions with the reference CBLAS argument lists.">mbs::cblas</a></span> functions take the CBLAS argument lists, build the views these lists describe, and call the C++ routines. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

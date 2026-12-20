@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['installing_0',['Installing',['../index.html#install',1,'']]]
+  ['3_0',['Level 3',['../math_background.html#math-level3',1,'']]]
 ];

@@ -140,18 +140,87 @@ $(function(){initNavTree('group__meatballs__tpmv.html','',''); });
   <div class="headertitle"><div class="title">mbs::tpmv <div class="ingroups"><a class="el" href="group__meatballs__level2.html">BLAS level 2</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Multiplies a vector by a triangular packed matrix.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Multiplies a triangular packed matrix by a vector. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga31ade75bce4a6da4c7a4667f0c23d5c9" id="r_ga31ade75bce4a6da4c7a4667f0c23d5c9"><td class="memTemplParams" colspan="2">template&lt;typename S, <a class="el" href="group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> P, <a class="el" href="group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71.html#ga81581df1f9c58fa9a0d92716f092bf71">diagonal</a> D, writable_vector X&gt; </td></tr>
-<tr class="memitem:ga31ade75bce4a6da4c7a4667f0c23d5c9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__tpmv_ga31ade75bce4a6da4c7a4667f0c23d5c9.html#ga31ade75bce4a6da4c7a4667f0c23d5c9">mbs::tpmv</a> (<a class="el" href="structmbs_1_1triangle.html">triangle</a>&lt; S, P, D &gt; const &amp;a, X const &amp;x)</td></tr>
+<tr class="memitem:ga31ade75bce4a6da4c7a4667f0c23d5c9" id="r_ga31ade75bce4a6da4c7a4667f0c23d5c9"><td class="memTemplParams" colspan="2">template&lt;typename S, <a class="el" href="group__meatballs__views.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> P, <a class="el" href="group__meatballs__views.html#ga81581df1f9c58fa9a0d92716f092bf71">diagonal</a> D, writable_vector X&gt; </td></tr>
+<tr class="memitem:ga31ade75bce4a6da4c7a4667f0c23d5c9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga31ade75bce4a6da4c7a4667f0c23d5c9">mbs::tpmv</a> (<a class="el" href="structmbs_1_1triangle.html">triangle</a>&lt; S, P, D &gt; const &amp;a, X const &amp;x)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Multiplies a vector by a triangular packed matrix. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga31ade75bce4a6da4c7a4667f0c23d5c9" name="ga31ade75bce4a6da4c7a4667f0c23d5c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31ade75bce4a6da4c7a4667f0c23d5c9">&#9670;&#160;</a></span>tpmv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename S, <a class="el" href="group__meatballs__views.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> P, <a class="el" href="group__meatballs__views.html#ga81581df1f9c58fa9a0d92716f092bf71">diagonal</a> D, writable_vector X&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::tpmv </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structmbs_1_1triangle.html">triangle</a>&lt; S, P, D &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level2/tpmv.hpp&gt;</code></p>
+<p>Computes \(x \leftarrow A x\) in place, where \(A\) is the triangular packed matrix <span class="tt">a</span>. The vector <span class="tt">x</span> contains the operand before the call, and the product after it. With <a class="el" href="group__meatballs__transpose.html" title="mbs::transpose">mbs::transpose(a)</a>, the routine multiplies by the transposed matrix.</p>
+<p class="formulaDsp">
+\[ x_i \leftarrow \sum_{j=0}^{i} a_{ij}\, x_j, \qquad i = n-1, \ldots, 0, \]
+</p>
+<p> for <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a>, with \(a_{ij}\) read from the packed triangle. With <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a>, the sum runs over \(j \geq i\) and the index \(i\) increases from 0. With <a class="el" href="group__meatballs__unit__diagonal.html#gae394ea9fae4a351684431e471ff10f85">mbs::unit_diagonal</a>, \(a_{ii} = 1\).</p>
+<p>The triangle is selected by <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a> or <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a> in a view built by <a class="el" href="group__meatballs__packed.html#ga0db10bf60d1d6369106ef40fd3adf289">mbs::packed</a>. With <a class="el" href="group__meatballs__unit__diagonal.html#gae394ea9fae4a351684431e471ff10f85">mbs::unit_diagonal</a>, the diagonal is taken as ones and is not read.</p>
+<p>The routine performs \(n^2\) operations.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> S, uplo P, diagonal D, writable_vector X&gt;</div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="#ga31ade75bce4a6da4c7a4667f0c23d5c9">tpmv</a>(<a class="code hl_struct" href="structmbs_1_1triangle.html">triangle&lt;S, P, D&gt;</a> <span class="keyword">const</span>&amp; a, X <span class="keyword">const</span>&amp; x);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__tpmv_html_ga31ade75bce4a6da4c7a4667f0c23d5c9"><div class="ttname"><a href="#ga31ade75bce4a6da4c7a4667f0c23d5c9">mbs::tpmv</a></div><div class="ttdeci">void tpmv(triangle&lt; S, P, D &gt; const &amp;a, X const &amp;x)</div><div class="ttdef"><b>Definition</b> tpmv.hpp:61</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+<div class="ttc" id="astructmbs_1_1triangle_html"><div class="ttname"><a href="structmbs_1_1triangle.html">mbs::triangle</a></div><div class="ttdoc">Triangle of a matrix, band, or packed view, read by a symmetric or triangular routine.</div><div class="ttdef"><b>Definition</b> views.hpp:261</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">a</span>: triangle of the packed matrix built by <a class="el" href="group__meatballs__packed.html#ga0db10bf60d1d6369106ef40fd3adf289">mbs::packed</a>.</li>
+<li><span class="tt">x</span>: vector of \(n\) elements to multiply, replaced by the product.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/db/d62/group__tpmv.html">Netlib: tpmv</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// The upper triangle of [[1, 2], [0, 3]], packed column by column</span></div>
+<div class="line">  std::vector&lt;double&gt; ap = {1, 2, 3};</div>
+<div class="line">  std::vector&lt;double&gt; x  = {1, 1};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#ga31ade75bce4a6da4c7a4667f0c23d5c9">mbs::tpmv</a>(<a class="code hl_function" href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a>(<a class="code hl_function" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a>(<a class="code hl_function" href="group__meatballs__packed.html#ga0db10bf60d1d6369106ef40fd3adf289">mbs::packed</a>(ap.data(), 2))), std::span(x));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__packed_html_ga0db10bf60d1d6369106ef40fd3adf289"><div class="ttname"><a href="group__meatballs__packed.html#ga0db10bf60d1d6369106ef40fd3adf289">mbs::packed</a></div><div class="ttdeci">constexpr auto packed(T *data, std::ptrdiff_t n, layout order=layout::col_major)</div><div class="ttdef"><b>Definition</b> views.hpp:477</div></div>
+<div class="ttc" id="agroup__meatballs__transpose_html_gacb1522874be28952e8b099a8f185d003"><div class="ttname"><a href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a></div><div class="ttdeci">constexpr auto transpose(M const &amp;m) noexcept</div><div class="ttdef"><b>Definition</b> views.hpp:529</div></div>
+<div class="ttc" id="agroup__meatballs__upper_html_gaaeef370c56c6bbe4566e3d7a9e9568ad"><div class="ttname"><a href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a></div><div class="ttdeci">constexpr auto upper(S const &amp;s) noexcept</div><div class="ttdef"><b>Definition</b> views.hpp:641</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

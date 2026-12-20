@@ -141,14 +141,11 @@ $(function(){initNavTree('structmbs_1_1triangle.html','','structmbs_1_1triangle-
 </div><!--header-->
 <div class="contents">
 
-<p>Triangle of a matrix, band, or packed view, read by a symmetric or triangular routine.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/views.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename Storage, <a class="el" href="group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> Part, <a class="el" href="group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71.html#ga81581df1f9c58fa9a0d92716f092bf71">diagonal</a> Diag = diagonal::non_unit&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Storage, <a class="el" href="group__meatballs__views.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> Part, <a class="el" href="group__meatballs__views.html#ga81581df1f9c58fa9a0d92716f092bf71">diagonal</a> Diag = diagonal::non_unit&gt;<br />
 struct mbs::triangle&lt; Storage, Part, Diag &gt;</div><p>Triangle of a matrix, band, or packed view, read by a symmetric or triangular routine. </p>
-<p><a class="el" href="group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136" title="The lower triangle of a matrix, band, or packed view.">mbs::lower</a> and <a class="el" href="group__meatballs__views.html#gaaeef370c56c6bbe4566e3d7a9e9568ad" title="The upper triangle of a matrix, band, or packed view.">mbs::upper</a> build it, and <a class="el" href="group__meatballs__views.html#gae394ea9fae4a351684431e471ff10f85" title="A triangle whose diagonal is made of ones, and is never read.">mbs::unit_diagonal</a> marks its diagonal as made of ones. </p>
+<p><a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a> and <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a> build it, and <a class="el" href="group__meatballs__unit__diagonal.html#gae394ea9fae4a351684431e471ff10f85">mbs::unit_diagonal</a> marks a diagonal of ones that is not read. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

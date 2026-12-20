@@ -1,0 +1,95 @@
+\doxysubsection{mbs::\+transpose }
+\hypertarget{group__meatballs__transpose}{}\label{group__meatballs__transpose}\index{mbs::transpose@{mbs::transpose}}
+
+
+\doxysubsubsection{Detailed Description}
+Transposes a view without copying its elements. 
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$strided\+\_\+matrix M$>$ }\\constexpr auto \doxymbox{\hyperlink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose}} (M const \&m) noexcept
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__transpose_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}\index{mbs::transpose@{mbs::transpose}!transpose@{transpose}}
+\index{transpose@{transpose}!mbs::transpose@{mbs::transpose}}
+\doxysubsubsubsection{\texorpdfstring{transpose()}{transpose()}}
+{\footnotesize\ttfamily \label{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003} 
+template$<$strided\+\_\+matrix M$>$ \\
+auto mbs::\+transpose (\begin{DoxyParamCaption}\item[{M const \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+views.\+hpp$>$}
+
+The result refers to the memory of its argument and describes the transposed matrix. No element is copied.
+
+
+\begin{DoxyItemize}
+\item For an \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}, the result is an \doxylink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view} whose extents and strides are swapped.
+\item For an \doxylink{classmbs_1_1band__view}{mbs::\+band\+\_\+view}, the extents, the bandwidths, and the two values of \doxylink{classmbs_1_1band__view_a9abad94a5a303c5af83a60cbf74eed45}{mbs::\+band\+\_\+view::\+step} are swapped in the result.
+\item For an \doxylink{classmbs_1_1packed__view}{mbs::\+packed\+\_\+view}, the result reads the packed storage in the opposite layout.
+\item For an \doxylink{structmbs_1_1triangle}{mbs::\+triangle}, the result is the opposite triangle of the transposed storage, with the same diagonal, so that {\ttfamily mbs::\+transpose(mbs::\+lower(a))} and {\ttfamily \doxylink{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+upper(mbs::\+transpose(a))}} designate the same matrix.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signatures }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_matrix\ M>\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{transpose}}(M\ \textcolor{keyword}{const}\&\ m)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<real\ T>\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{transpose}}(\doxymbox{\hyperlink{classmbs_1_1band__view}{band\_view<T>}}\ \textcolor{keyword}{const}\&\ b)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<real\ T>\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{transpose}}(\doxymbox{\hyperlink{classmbs_1_1packed__view}{packed\_view<T>}}\ \textcolor{keyword}{const}\&\ p)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ diagonal\ D>}
+\DoxyCodeLine{\ \ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{transpose}}(\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P,\ D>}}\ \textcolor{keyword}{const}\&\ t)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily m}, {\ttfamily b}, {\ttfamily p}, {\ttfamily t}:\+ view to transpose.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+The transposed view:\+ an \doxylink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view} for an \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}, and a view of the argument\textquotesingle{}s type otherwise.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ mbs::transpose\ swaps\ a\ view's\ extents\ and\ strides,\ and\ copies\ no\ element}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ \ \ \ \ \ \ At\ =\ \doxymbox{\hyperlink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{mbs::transpose}}(A);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}At\ is\ "{}}\ <<\ At.rows()\ <<\ \textcolor{stringliteral}{"{}\ by\ "{}}\ <<\ At.cols()\ <<\ \textcolor{stringliteral}{"{},\ At(2,\ 1)\ =\ "{}}\ <<\ At(2,\ 1)\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ 

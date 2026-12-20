@@ -1,0 +1,84 @@
+\doxysubsection{mbs::\+stride }
+\hypertarget{group__meatballs__stride}{}\label{group__meatballs__stride}\index{mbs::stride@{mbs::stride}}
+
+
+\doxysubsubsection{Detailed Description}
+Returns the distance between consecutive elements of a view along a dimension. 
+
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename V$>$ }\\constexpr std::\+ptrdiff\+\_\+t \doxymbox{\hyperlink{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c}{mbs::\+stride}} (V const \&v, int d=0)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{group__meatballs__stride_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c}\index{mbs::stride@{mbs::stride}!stride@{stride}}
+\index{stride@{stride}!mbs::stride@{mbs::stride}}
+\doxysubsubsubsection{\texorpdfstring{stride()}{stride()}}
+{\footnotesize\ttfamily \label{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c} 
+template$<$typename V$>$ \\
+std::\+ptrdiff\+\_\+t mbs::\+stride (\begin{DoxyParamCaption}\item[{V const \&}]{v}{, }\item[{int}]{d}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+concepts.\+hpp$>$}
+
+The distance is counted in elements, and may be negative or zero for a vector.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Call Signature }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ V>\ \textcolor{keyword}{constexpr}\ std::ptrdiff\_t\ \doxymbox{\hyperlink{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c}{stride}}(V\ \textcolor{keyword}{const}\&\ v,\ \textcolor{keywordtype}{int}\ d\ =\ 0);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsubsection*{Parameters }
+
+
+\begin{DoxyItemize}
+\item {\ttfamily v}:\+ view of a type for which \doxylink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits} is specialized.
+\item {\ttfamily d}:\+ dimension, 0 by default, as in \doxylink{group__meatballs__size_ga796a61a86a63b0e0790bd081f6e9bb29}{mbs::\+size}.
+\end{DoxyItemize}
+
+\doxysubsubsubsubsection*{Return value }
+
+The distance between two consecutive elements of {\ttfamily v} along the dimension {\ttfamily d}.
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a(6);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ In\ this\ row-\/major\ matrix,\ the\ elements\ of\ a\ row\ are\ adjacent\ and\ those\ of\ a\ column\ are\ 3\ apart}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}stride(A,\ 0)\ =\ "{}}\ <<\ \doxymbox{\hyperlink{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c}{mbs::stride}}(A,\ 0)\ <<\ \textcolor{stringliteral}{"{},\ stride(A,\ 1)\ =\ "{}}\ <<\ \doxymbox{\hyperlink{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c}{mbs::stride}}(A,\ 1)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ 

@@ -140,17 +140,71 @@ $(function(){initNavTree('group__meatballs__assert.html','',''); });
   <div class="headertitle"><div class="title">MEATBALLS_ASSERT <div class="ingroups"><a class="el" href="group__meatballs__configuration.html">Configuration</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Checks a run-time condition in every build.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:ga6cd327944543973d0d000e7772d2c6c6" id="r_ga6cd327944543973d0d000e7772d2c6c6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6.html#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a>(COND, ...)</td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Checks a run-time condition in every build. </p>
-</div></div><!-- contents -->
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga6cd327944543973d0d000e7772d2c6c6" id="r_ga6cd327944543973d0d000e7772d2c6c6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a>(COND, ...)</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga6cd327944543973d0d000e7772d2c6c6" name="ga6cd327944543973d0d000e7772d2c6c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cd327944543973d0d000e7772d2c6c6">&#9670;&#160;</a></span>MEATBALLS_ASSERT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MEATBALLS_ASSERT</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>COND</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/configuration.hpp&gt;</code></p>
+<b>Value:</b><div class="fragment"><div class="line">(<span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(COND)                                                                         \</div>
+<div class="line">     ? void(0)                                                                                   \</div>
+<div class="line">     : ::mbs::detail::assertion_failed(                                                          \</div>
+<div class="line">           #COND, std::source_location::current() __VA_OPT__(, ) __VA_ARGS__))</div>
+</div><!-- fragment --><p>If <span class="tt">COND</span> is false, writes a diagnostic to the standard error stream and calls <span class="tt">std::abort()</span>. The diagnostic contains the text of <span class="tt">COND</span> and its source location, followed by the extra arguments. <span class="tt">NDEBUG</span> has no effect on it.</p>
+<p>A static member function <span class="tt">assertion_failed</span> in <a class="el" href="structmbs_1_1config_1_1overrides.html" title="User settings that override the library defaults.">mbs::config::overrides</a> replaces the diagnostic, and <span class="tt">std::abort()</span> is still called after it returns. A <span class="tt"><a class="el" href="#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a></span> defined before any <b>MEATBALLS</b> header is included replaces this macro.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Macro form </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define MEATBALLS_ASSERT(COND, ...)</span></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">COND</span>: expression converted to <span class="tt">bool</span>.</li>
+<li><span class="tt">...</span>: values appended to the diagnostic.</li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// The handler in mbs_config.hpp throws instead of printing the report to std::cerr</span></div>
+<div class="line">  <span class="keywordflow">try</span></div>
+<div class="line">  {</div>
+<div class="line">    <a class="code hl_define" href="#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a>(1 + 1 == 3, <span class="stringliteral">&quot;arithmetic&quot;</span>);</div>
+<div class="line">  }</div>
+<div class="line">  <span class="keywordflow">catch</span>(std::logic_error <span class="keyword">const</span>&amp; e)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;failed check: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__assert_html_ga6cd327944543973d0d000e7772d2c6c6"><div class="ttname"><a href="#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a></div><div class="ttdeci">#define MEATBALLS_ASSERT(COND,...)</div><div class="ttdef"><b>Definition</b> configuration.hpp:102</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

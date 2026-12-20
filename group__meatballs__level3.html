@@ -136,16 +136,41 @@ $(function(){initNavTree('group__meatballs__level3.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a>  </div>
+<a href="#groups">Components</a>  </div>
   <div class="headertitle"><div class="title">BLAS level 3 </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Routines on matrices.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Routines on matrices. </p>
+<p>A level 3 routine takes its general matrices as an <a class="el" href="classmbs_1_1matrix__view.html" title="View of a rows by cols matrix of elements of type T, with a stride per dimension.">mbs::matrix_view</a>, or as any other type that models <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a>.</p>
+<p>A symmetric or triangular matrix is passed as the triangle that <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a> or <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a> selects.</p>
+<p><a class="el" href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a> gives the transpose of a matrix or of a triangle, and <a class="el" href="group__meatballs__unit__diagonal.html#gae394ea9fae4a351684431e471ff10f85">mbs::unit_diagonal</a> marks a triangle with a unit diagonal.</p>
+<p>In <a class="el" href="group__meatballs__symm.html#ga09d715ad8c7b178e84939173c8819d98">mbs::symm</a>, <a class="el" href="group__meatballs__trmm.html#ga9bc0dd7228681cbb5e9f2cd6052e45a7">mbs::trmm</a>, and <a class="el" href="group__meatballs__trsm.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a>, the position of the triangle in the argument list gives its side. A triangle passed before the general matrix is on the left, and one passed after it is on the right.</p>
+<p>The sizes given in each entry are preconditions, checked by <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a>.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    a = {1, 2, 3, 4}, b = {1, 0, 0, 1}, c(4);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> B(b.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> C(c.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// B is the identity, so C is A</span></div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__gemm.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a>(1., A, B, 0., C);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;C = &quot;</span> &lt;&lt; C(0, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; C(0, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;    &quot;</span> &lt;&lt; C(1, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; C(1, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:96</div></div>
+<div class="ttc" id="agroup__meatballs__gemm_html_ga859b016b3bc545336133b57bf9e52c80"><div class="ttname"><a href="group__meatballs__gemm.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a></div><div class="ttdeci">void gemm(value_t&lt; C &gt; alpha, A const &amp;a, B const &amp;b, value_t&lt; C &gt; beta, C const &amp;c)</div><div class="ttdef"><b>Definition</b> gemm.hpp:73</div></div>
+<div class="ttc" id="agroup__meatballs__views_html_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"><div class="ttname"><a href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a></div><div class="ttdeci">@ col_major</div><div class="ttdoc">The elements of a column are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:24</div></div>
+</div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
-Topics</h2></td></tr>
+Components</h2></td></tr>
 <tr class="memitem:meatballs_5Fgemm" id="r_meatballs_5Fgemm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__gemm.html">mbs::gemm</a></td></tr>
 <tr class="memdesc:group__meatballs__gemm"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies two general matrices. <br /></td></tr>
 <tr class="memitem:meatballs_5Fsymm" id="r_meatballs_5Fsymm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__symm.html">mbs::symm</a></td></tr>
@@ -159,18 +184,7 @@ Topics</h2></td></tr>
 <tr class="memitem:meatballs_5Ftrsm" id="r_meatballs_5Ftrsm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__trsm.html">mbs::trsm</a></td></tr>
 <tr class="memdesc:group__meatballs__trsm"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves a triangular system of linear equations with several right-hand sides. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Routines on matrices. </p>
-<p>A level 3 routine takes its general matrices as views that model <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a>, and a symmetric or triangular matrix as the triangle that <a class="el" href="group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136" title="The lower triangle of a matrix, band, or packed view.">mbs::lower</a> or <a class="el" href="group__meatballs__views.html#gaaeef370c56c6bbe4566e3d7a9e9568ad" title="The upper triangle of a matrix, band, or packed view.">mbs::upper</a> designates. <a class="el" href="group__meatballs__views.html#gacb1522874be28952e8b099a8f185d003" title="The transpose of an mbs::strided_matrix, which swaps its extents and its strides.">mbs::transpose</a> gives the transpose of a matrix or of a triangle, and <a class="el" href="group__meatballs__views.html#gae394ea9fae4a351684431e471ff10f85" title="A triangle whose diagonal is made of ones, and is never read.">mbs::unit_diagonal</a> marks a triangle whose diagonal is made of ones.</p>
-<p><a class="el" href="group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98.html#ga09d715ad8c7b178e84939173c8819d98">mbs::symm</a>, <a class="el" href="group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7.html#ga9bc0dd7228681cbb5e9f2cd6052e45a7">mbs::trmm</a>, and <a class="el" href="group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a> multiply or solve on the left when the triangle comes before the general matrix in their arguments, and on the right when it comes after it. The sizes an entry states are preconditions, which <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a> checks.</p>
-<div class="fragment"><div class="line">std::vector&lt;double&gt; a = {1, 2, 3, 4}, b = {1, 0, 0, 1}, c(4);</div>
-<div class="line"><a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
-<div class="line"><a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> B(b.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
-<div class="line"><a class="code hl_function" href="group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a>(1., A, B, 0., <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a>(c.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>));</div>
-<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:92</div></div>
-<div class="ttc" id="agroup__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_html_ga859b016b3bc545336133b57bf9e52c80"><div class="ttname"><a href="group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a></div><div class="ttdeci">void gemm(value_t&lt; C &gt; alpha, A const &amp;a, B const &amp;b, value_t&lt; C &gt; beta, C const &amp;c)</div><div class="ttdef"><b>Definition</b> gemm.hpp:56</div></div>
-<div class="ttc" id="agroup__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_html_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"><div class="ttname"><a href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a></div><div class="ttdeci">@ col_major</div><div class="ttdoc">The elements of a column are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:24</div></div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

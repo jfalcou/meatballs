@@ -2,10 +2,12 @@
 \hypertarget{group__meatballs__configuration}{}\label{group__meatballs__configuration}\index{Configuration@{Configuration}}
 
 
-Checks of the preconditions, and the user settings that replace their defaults.  
+\doxysubsection{Detailed Description}
+Precondition checks, and the user settings that override the library defaults. 
 
+The routines check their preconditions with \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME}, which {\ttfamily NDEBUG} disables. On a failed check, the macro reports the condition and calls {\ttfamily std::\+abort()}.
 
-\doxysubsubsection*{Topics}
+A file {\ttfamily mbs\+\_\+config.\+hpp} on the include path can define \doxylink{structmbs_1_1config_1_1overrides}{mbs::\+config::\+overrides}, whose static member function {\ttfamily assertion\+\_\+failed} replaces the report. \doxysubsubsection*{Components}
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{group__meatballs__assert}{MEATBALLS\+\_\+\+ASSERT}}
@@ -16,13 +18,6 @@ Checks of the preconditions, and the user settings that replace their defaults.
 \begin{DoxyCompactItemize}
 \item 
 struct \doxymbox{\hyperlink{structmbs_1_1config_1_1overrides}{mbs::\+config::\+overrides}}
-\begin{DoxyCompactList}\small\item\em User settings that replace the defaults of the library. \end{DoxyCompactList}\end{DoxyCompactItemize}
-
-
-\doxysubsection{Detailed Description}
-Checks of the preconditions, and the user settings that replace their defaults. 
-
-The routines check their preconditions with \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME}, which a build with {\ttfamily NDEBUG} removes. A failed check reports the condition and calls {\ttfamily std::\+abort()}.
-
-A file {\ttfamily mbs\+\_\+config.\+hpp} on the include path defines \doxylink{structmbs_1_1config_1_1overrides}{mbs::\+config::\+overrides}, whose function {\ttfamily assertion\+\_\+failed} replaces the report. \input{group__meatballs__assert}
+\begin{DoxyCompactList}\small\item\em User settings that override the library defaults. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\input{group__meatballs__assert}
 \input{group__meatballs__assume}

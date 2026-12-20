@@ -142,11 +142,12 @@ $(function(){initNavTree('classmbs_1_1matrix__view.html','','classmbs_1_1matrix_
 </div><!--header-->
 <div class="contents">
 
-<p>View of a <span class="tt"><a class="el" href="#af47138fdc44a3cf1ab8216843858b620" title="Number of rows.">rows</a></span> by <span class="tt"><a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c" title="Number of columns.">cols</a></span> matrix of elements of type <span class="tt">T</span>, with a stride per dimension.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/views.hpp&gt;</code></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;real T&gt;<br />
+class mbs::matrix_view&lt; T &gt;</div><p>View of a <span class="tt"><a class="el" href="#af47138fdc44a3cf1ab8216843858b620" title="Number of rows.">rows</a></span> by <span class="tt"><a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c" title="Number of columns.">cols</a></span> matrix of elements of type <span class="tt">T</span>, with a stride per dimension. </p>
+<p>Element <span class="tt">(i, j)</span> is at <span class="tt"><a class="el" href="#a68c8a2b7977a83f89d5e293895484a63" title="Address of the element (0, 0).">data()</a> + i * stride(0) + j * stride(1)</span>. A column-major matrix with a leading dimension <span class="tt">ld</span> has the strides <span class="tt">(1, ld)</span>, and a row-major one <span class="tt">(ld, 1)</span>. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a0b40207f3f3c9cfa4d1bc555f548347c" id="r_a0b40207f3f3c9cfa4d1bc555f548347c"><td class="memItemLeft"><a id="a0b40207f3f3c9cfa4d1bc555f548347c" name="a0b40207f3f3c9cfa4d1bc555f548347c"></a>
@@ -155,10 +156,12 @@ constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>cols</b> () const
 <tr class="memitem:a68c8a2b7977a83f89d5e293895484a63" id="r_a68c8a2b7977a83f89d5e293895484a63"><td class="memItemLeft"><a id="a68c8a2b7977a83f89d5e293895484a63" name="a68c8a2b7977a83f89d5e293895484a63"></a>
 constexpr T *&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
 <tr class="memdesc:a68c8a2b7977a83f89d5e293895484a63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address of the element <span class="tt">(0, 0)</span>. <br /></td></tr>
-<tr class="memitem:a8030493e33b1b42c87b97a605bc30647" id="r_a8030493e33b1b42c87b97a605bc30647"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="classmbs_1_1matrix__view_a8030493e33b1b42c87b97a605bc30647.html#a8030493e33b1b42c87b97a605bc30647">matrix_view</a> (T *<a class="el" href="#a68c8a2b7977a83f89d5e293895484a63">data</a>, std::ptrdiff_t <a class="el" href="#af47138fdc44a3cf1ab8216843858b620">rows</a>, std::ptrdiff_t <a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c">cols</a>, <a class="el" href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#ga8b0950f88f276caf8b22c223c4f7f822">layout</a> order)</td></tr>
+<tr class="memitem:a8030493e33b1b42c87b97a605bc30647" id="r_a8030493e33b1b42c87b97a605bc30647"><td class="memItemLeft"><a id="a8030493e33b1b42c87b97a605bc30647" name="a8030493e33b1b42c87b97a605bc30647"></a>
+constexpr&#160;</td><td class="memItemRight"><b>matrix_view</b> (T *<a class="el" href="#a68c8a2b7977a83f89d5e293895484a63">data</a>, std::ptrdiff_t <a class="el" href="#af47138fdc44a3cf1ab8216843858b620">rows</a>, std::ptrdiff_t <a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c">cols</a>, <a class="el" href="group__meatballs__views.html#ga8b0950f88f276caf8b22c223c4f7f822">layout</a> order)</td></tr>
+<tr class="memdesc:a8030493e33b1b42c87b97a605bc30647"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of a matrix stored in the layout <span class="tt">order</span>, without padding between its columns or rows. <br /></td></tr>
 <tr class="memitem:a7fc312cc5a9a9efacb4770342259673d" id="r_a7fc312cc5a9a9efacb4770342259673d"><td class="memItemLeft"><a id="a7fc312cc5a9a9efacb4770342259673d" name="a7fc312cc5a9a9efacb4770342259673d"></a>
-constexpr&#160;</td><td class="memItemRight"><b>matrix_view</b> (T *<a class="el" href="#a68c8a2b7977a83f89d5e293895484a63">data</a>, std::ptrdiff_t <a class="el" href="#af47138fdc44a3cf1ab8216843858b620">rows</a>, std::ptrdiff_t <a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c">cols</a>, <a class="el" href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#ga8b0950f88f276caf8b22c223c4f7f822">layout</a> order, std::ptrdiff_t ld)</td></tr>
-<tr class="memdesc:a7fc312cc5a9a9efacb4770342259673d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of a matrix stored in the <span class="tt">order</span> of a layout, with the leading dimension <span class="tt">ld</span>. <br /></td></tr>
+constexpr&#160;</td><td class="memItemRight"><b>matrix_view</b> (T *<a class="el" href="#a68c8a2b7977a83f89d5e293895484a63">data</a>, std::ptrdiff_t <a class="el" href="#af47138fdc44a3cf1ab8216843858b620">rows</a>, std::ptrdiff_t <a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c">cols</a>, <a class="el" href="group__meatballs__views.html#ga8b0950f88f276caf8b22c223c4f7f822">layout</a> order, std::ptrdiff_t ld)</td></tr>
+<tr class="memdesc:a7fc312cc5a9a9efacb4770342259673d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of a matrix stored in the layout <span class="tt">order</span>, with the leading dimension <span class="tt">ld</span>. <br /></td></tr>
 <tr class="memitem:aecc18250c7fcbd3f3193088eaa665da2" id="r_aecc18250c7fcbd3f3193088eaa665da2"><td class="memItemLeft"><a id="aecc18250c7fcbd3f3193088eaa665da2" name="aecc18250c7fcbd3f3193088eaa665da2"></a>
 constexpr&#160;</td><td class="memItemRight"><b>matrix_view</b> (T *<a class="el" href="#a68c8a2b7977a83f89d5e293895484a63">data</a>, std::ptrdiff_t <a class="el" href="#af47138fdc44a3cf1ab8216843858b620">rows</a>, std::ptrdiff_t <a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c">cols</a>, std::ptrdiff_t stride0, std::ptrdiff_t stride1)</td></tr>
 <tr class="memdesc:aecc18250c7fcbd3f3193088eaa665da2"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of a matrix whose element <span class="tt">(i, j)</span> is at <span class="tt"><a class="el" href="#a68c8a2b7977a83f89d5e293895484a63" title="Address of the element (0, 0).">data</a> + i * stride0 + j * stride1</span>. <br /></td></tr>
@@ -168,13 +171,38 @@ constexpr T &amp;&#160;</td><td class="memItemRight"><b>operator()</b> (std::ptr
 <tr class="memitem:af47138fdc44a3cf1ab8216843858b620" id="r_af47138fdc44a3cf1ab8216843858b620"><td class="memItemLeft"><a id="af47138fdc44a3cf1ab8216843858b620" name="af47138fdc44a3cf1ab8216843858b620"></a>
 constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>rows</b> () const noexcept</td></tr>
 <tr class="memdesc:af47138fdc44a3cf1ab8216843858b620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of rows. <br /></td></tr>
-<tr class="memitem:addb2c046dc540236e5adb46108dc2442" id="r_addb2c046dc540236e5adb46108dc2442"><td class="memItemLeft">constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="classmbs_1_1matrix__view_addb2c046dc540236e5adb46108dc2442.html#addb2c046dc540236e5adb46108dc2442">stride</a> (int d) const noexcept</td></tr>
+<tr class="memitem:addb2c046dc540236e5adb46108dc2442" id="r_addb2c046dc540236e5adb46108dc2442"><td class="memItemLeft">constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#addb2c046dc540236e5adb46108dc2442">stride</a> (int d) const noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;real T&gt;<br />
-class mbs::matrix_view&lt; T &gt;</div><p>View of a <span class="tt"><a class="el" href="#af47138fdc44a3cf1ab8216843858b620" title="Number of rows.">rows</a></span> by <span class="tt"><a class="el" href="#a0b40207f3f3c9cfa4d1bc555f548347c" title="Number of columns.">cols</a></span> matrix of elements of type <span class="tt">T</span>, with a stride per dimension. </p>
-<p>The element <span class="tt">(i, j)</span> is at <span class="tt"><a class="el" href="#a68c8a2b7977a83f89d5e293895484a63" title="Address of the element (0, 0).">data()</a> + i * stride(0) + j * stride(1)</span>. A column-major matrix with a leading dimension <span class="tt">ld</span> has the strides <span class="tt">(1, ld)</span>, and a row-major one <span class="tt">(ld, 1)</span>. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="addb2c046dc540236e5adb46108dc2442" name="addb2c046dc540236e5adb46108dc2442"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addb2c046dc540236e5adb46108dc2442">&#9670;&#160;</a></span>stride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;real T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ptrdiff_t <a class="el" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a>&lt; T &gt;::stride </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Distance between two consecutive elements along the dimension <span class="tt">d</span>, with <span class="tt">d</span> = 0 down a column and <span class="tt">d</span> = 1 along a row </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -1,7 +1,18 @@
 var searchData=
 [
-  ['unit_0',['unit',['../group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b.html#ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552',1,'mbs::cblas::unit'],['../group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71.html#gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552',1,'mbs::unit']]],
-  ['unit_5fdiagonal_1',['unit_diagonal',['../group__meatballs__views.html#gae394ea9fae4a351684431e471ff10f85',1,'mbs']]],
-  ['uplo_2',['uplo',['../group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#gae32d416c2f8041009aac7b7e04745c0d',1,'mbs::cblas::uplo'],['../group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789.html#ga4729b8948413ada1ddba228fc07e4789',1,'mbs::uplo']]],
-  ['upper_3',['upper',['../group__meatballs__views.html#gaaeef370c56c6bbe4566e3d7a9e9568ad',1,'mbs::upper()'],['../group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a',1,'mbs::cblas::upper'],['../group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789.html#gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a',1,'mbs::upper']]]
+  ['tbmv_0',['tbmv',['../group__meatballs__tbmv.html#ga22df8f120058c5bc4eaeb5b7fde57472',1,'mbs']]],
+  ['tbsv_1',['tbsv',['../group__meatballs__tbsv.html#gabc5444639ee31cdcc2715ff732a9a8e1',1,'mbs']]],
+  ['testing_2',['Building and Testing',['../index.html#autotoc_md7',1,'']]],
+  ['tests_3',['Tests',['../setup.html#autotoc_md19',1,'']]],
+  ['the_20blas_4',['Definition of the BLAS',['../biblio.html#autotoc_md0',1,'']]],
+  ['threads_5',['Threads',['../setup.html#autotoc_md18',1,'']]],
+  ['tpmv_6',['tpmv',['../group__meatballs__tpmv.html#ga31ade75bce4a6da4c7a4667f0c23d5c9',1,'mbs']]],
+  ['tpsv_7',['tpsv',['../group__meatballs__tpsv.html#ga54557887860933953db8a5220dfe7971',1,'mbs']]],
+  ['trans_8',['trans',['../group__meatballs__cblas.html#ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5',1,'mbs::cblas']]],
+  ['transpose_9',['transpose',['../group__meatballs__cblas.html#gaafe3ba9e4f97566493f10ab7318e9807',1,'mbs::cblas::transpose'],['../group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003',1,'mbs::transpose(M const &amp;m) noexcept']]],
+  ['triangle_10',['triangle',['../structmbs_1_1triangle.html',1,'mbs']]],
+  ['trmm_11',['trmm',['../group__meatballs__trmm.html#ga9bc0dd7228681cbb5e9f2cd6052e45a7',1,'mbs']]],
+  ['trmv_12',['trmv',['../group__meatballs__trmv.html#ga91b1c00d3ba7ca7c457a6bf2024d392d',1,'mbs']]],
+  ['trsm_13',['trsm',['../group__meatballs__trsm.html#ga30100c0c379bffc911e4bb8d32f5fcdd',1,'mbs']]],
+  ['trsv_14',['trsv',['../group__meatballs__trsv.html#ga17bd13454c75e4e649b1e3ae16dd06a5',1,'mbs']]]
 ];

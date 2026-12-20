@@ -2,14 +2,92 @@
 \hypertarget{group__meatballs__views}{}\label{group__meatballs__views}\index{Views and concepts@{Views and concepts}}
 
 
-Views of vectors and matrices, and the concepts the routines check.  
+\doxysubsection{Detailed Description}
+Vector and matrix views, and the concepts that routine arguments model. 
+
+A view refers to elements stored elsewhere, without a copy. It has a size and a stride per dimension.
+
+A routine accepts any type that models \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} or \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}. A type models these concepts when \doxylink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits} is specialized for it, as it is for \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view}, {\ttfamily std::\+span}, and \doxylink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view}.
+
+Functions build the views that the routines take:\+
 
 
+\begin{DoxyItemize}
+\item the view of a matrix stored in a BLAS format.
+\item the triangle that a symmetric or triangular routine reads.
+\item the transpose of a view, without a copy of its elements.
+\end{DoxyItemize}
+
+A view\textquotesingle{}s extents are checked by \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME} when the view is built.
+
+A column of a row-\/major matrix is an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view} whose stride is the number of columns.
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ Column\ 1\ of\ the\ 2\ by\ 3\ row-\/major\ matrix\ a,\ as\ a\ view\ whose\ elements\ are\ 3\ apart}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1vector__view}{mbs::vector\_view}}\ \textcolor{keyword}{const}\ c(a.data()\ +\ 1,\ 2,\ 3);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}c\ =\ "{}}\ <<\ c[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ c[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+\doxysubsubsection*{Components}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{group__meatballs__as__matrix}{mbs::\+as\+\_\+matrix}}
+\begin{DoxyCompactList}\small\item\em Converts a strided matrix to an \doxylink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__as__vector}{mbs::\+as\+\_\+vector}}
+\begin{DoxyCompactList}\small\item\em Converts a strided vector to an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__band}{mbs::\+band}}
+\begin{DoxyCompactList}\small\item\em Builds the view of a band matrix from its BLAS band storage. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__data}{mbs::\+data}}
+\begin{DoxyCompactList}\small\item\em Returns the address of element 0 of a view. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__element__t}{mbs::\+element\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Element type of a view, given by its \doxylink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__lower}{mbs::\+lower}}
+\begin{DoxyCompactList}\small\item\em Selects the lower triangle of a matrix, band, or packed view. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__packed}{mbs::\+packed}}
+\begin{DoxyCompactList}\small\item\em Builds the view of a triangle stored in the BLAS packed format. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__size}{mbs::\+size}}
+\begin{DoxyCompactList}\small\item\em Returns the number of elements of a view along a dimension. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__stride}{mbs::\+stride}}
+\begin{DoxyCompactList}\small\item\em Returns the distance between consecutive elements of a view along a dimension. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__transpose}{mbs::\+transpose}}
+\begin{DoxyCompactList}\small\item\em Transposes a view without copying its elements. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__unit__diagonal}{mbs::\+unit\+\_\+diagonal}}
+\begin{DoxyCompactList}\small\item\em Marks the diagonal of a triangle as a diagonal of ones. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__upper}{mbs::\+upper}}
+\begin{DoxyCompactList}\small\item\em Selects the upper triangle of a matrix, band, or packed view. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{group__meatballs__value__t}{mbs::\+value\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Element type of a view, without its {\ttfamily const}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classmbs_1_1band__view}{mbs::\+band\+\_\+view$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em View of a band matrix addressed by an origin and two steps. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em View of a {\ttfamily \doxylink{classmbs_1_1matrix__view_af47138fdc44a3cf1ab8216843858b620}{rows}} by {\ttfamily \doxylink{classmbs_1_1matrix__view_a0b40207f3f3c9cfa4d1bc555f548347c}{cols}} matrix of elements of type {\ttfamily T}, with a stride per dimension. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{classmbs_1_1packed__view}{mbs::\+packed\+\_\+view$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em View of a triangle of an {\ttfamily n} by {\ttfamily n} matrix stored in the BLAS packed format. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{structmbs_1_1triangle}{mbs::\+triangle$<$ Storage, Part, Diag $>$}}
+\begin{DoxyCompactList}\small\item\em Triangle of a matrix, band, or packed view, read by a symmetric or triangular routine. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em View of {\ttfamily \doxylink{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}{size}} elements of type {\ttfamily T}, {\ttfamily \doxylink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride}} elements apart. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits$<$ V $>$}}
+\begin{DoxyCompactList}\small\item\em Access to the extents, the strides, and the data of a view type. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Concepts}
 \begin{DoxyCompactItemize}
 \item 
 concept \doxymbox{\hyperlink{conceptmbs_1_1real}{mbs::\+real}}
-\begin{DoxyCompactList}\small\item\em An element type of the routines, {\ttfamily float} or {\ttfamily double}, possibly {\ttfamily const}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em An element type accepted by the routines:\+ {\ttfamily float} or {\ttfamily double}, possibly {\ttfamily const}. \end{DoxyCompactList}\item 
 concept \doxymbox{\hyperlink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}}
 \begin{DoxyCompactList}\small\item\em A view of a matrix of {\ttfamily float} or {\ttfamily double} with a stride per dimension. \end{DoxyCompactList}\item 
 concept \doxymbox{\hyperlink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector}}
@@ -18,114 +96,31 @@ concept \doxymbox{\hyperlink{conceptmbs_1_1writable__matrix}{mbs::\+writable\+\_
 \begin{DoxyCompactList}\small\item\em An \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix} whose elements can be written. \end{DoxyCompactList}\item 
 concept \doxymbox{\hyperlink{conceptmbs_1_1writable__vector}{mbs::\+writable\+\_\+vector}}
 \begin{DoxyCompactList}\small\item\em An \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} whose elements can be written. \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsubsection*{Classes}
-\begin{DoxyCompactItemize}
-\item 
-class \doxymbox{\hyperlink{classmbs_1_1band__view}{mbs::\+band\+\_\+view$<$ T $>$}}
-\begin{DoxyCompactList}\small\item\em View of a band matrix stored in the band format of the BLAS. \end{DoxyCompactList}\item 
-class \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view$<$ T $>$}}
-\begin{DoxyCompactList}\small\item\em View of a {\ttfamily \doxylink{classmbs_1_1matrix__view_af47138fdc44a3cf1ab8216843858b620}{rows}} by {\ttfamily \doxylink{classmbs_1_1matrix__view_a0b40207f3f3c9cfa4d1bc555f548347c}{cols}} matrix of elements of type {\ttfamily T}, with a stride per dimension. \end{DoxyCompactList}\item 
-class \doxymbox{\hyperlink{classmbs_1_1packed__view}{mbs::\+packed\+\_\+view$<$ T $>$}}
-\begin{DoxyCompactList}\small\item\em View of a triangle of an {\ttfamily n} by {\ttfamily n} matrix stored in the packed format of the BLAS. \end{DoxyCompactList}\item 
-struct \doxymbox{\hyperlink{structmbs_1_1triangle}{mbs::\+triangle$<$ Storage, Part, Diag $>$}}
-\begin{DoxyCompactList}\small\item\em Triangle of a matrix, band, or packed view, read by a symmetric or triangular routine. \end{DoxyCompactList}\item 
-class \doxymbox{\hyperlink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view$<$ T $>$}}
-\begin{DoxyCompactList}\small\item\em View of {\ttfamily \doxylink{classmbs_1_1vector__view_a89698b171283cf6673d78bcb88aa071b}{size}} elements of type {\ttfamily T}, {\ttfamily \doxylink{classmbs_1_1vector__view_a18b5683d1cdcc8693cb01a39771dd49d}{stride}} elements apart. \end{DoxyCompactList}\item 
-struct \doxymbox{\hyperlink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits$<$ V $>$}}
-\begin{DoxyCompactList}\small\item\em Access to the extents, the strides, and the data of a view type. \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsubsection*{Typedefs}
-\begin{DoxyCompactItemize}
-\item 
-\Hypertarget{group__meatballs__views_ga10f03f413610d978d1f96aea9f3a7af1}\label{group__meatballs__views_ga10f03f413610d978d1f96aea9f3a7af1} 
-{\footnotesize template$<$typename V$>$ }\\using {\bfseries mbs::\+element\+\_\+t} = typename \doxymbox{\hyperlink{structmbs_1_1view__traits}{view\+\_\+traits}}$<$std::\+remove\+\_\+cvref\+\_\+t$<$V$>$$>$::\+value\+\_\+type
-\begin{DoxyCompactList}\small\item\em Element type of a view, read from its \doxylink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits}. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}\label{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434} 
-{\footnotesize template$<$typename V$>$ }\\using {\bfseries mbs::\+value\+\_\+t} = std::\+remove\+\_\+const\+\_\+t$<$\doxymbox{\hyperlink{group__meatballs__views_ga10f03f413610d978d1f96aea9f3a7af1}{element\+\_\+t}}$<$V$>$$>$
-\begin{DoxyCompactList}\small\item\em Element type of a view, without its {\ttfamily const}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
-enum class \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{mbs::\+diagonal}} \{ \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_gga81581df1f9c58fa9a0d92716f092bf71a5cc4a5505c43b91e6641b49f9e2ca76b}{mbs::\+diagonal::\+non\+\_\+unit}}
-, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552}{mbs::\+diagonal::\+unit}}
+enum class \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71}{mbs::\+diagonal}} \{ \doxymbox{\hyperlink{group__meatballs__views_gga81581df1f9c58fa9a0d92716f092bf71a5cc4a5505c43b91e6641b49f9e2ca76b}{mbs::\+diagonal::\+non\+\_\+unit}}
+, \doxymbox{\hyperlink{group__meatballs__views_gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552}{mbs::\+diagonal::\+unit}}
  \}
 \begin{DoxyCompactList}\small\item\em Diagonal of a triangular matrix. \end{DoxyCompactList}\item 
-enum class \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_ga8b0950f88f276caf8b22c223c4f7f822}{mbs::\+layout}} \{ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::\+layout::\+col\+\_\+major}}
-, \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::\+layout::\+row\+\_\+major}}
+enum class \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822}{mbs::\+layout}} \{ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::\+layout::\+col\+\_\+major}}
+, \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::\+layout::\+row\+\_\+major}}
  \}
 \begin{DoxyCompactList}\small\item\em Order of the elements of a matrix in memory. \end{DoxyCompactList}\item 
-enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{mbs::\+uplo}} \{ \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a}{mbs::\+uplo::\+lower}}
-, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+uplo::\+upper}}
+enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{mbs::\+uplo}} \{ \doxymbox{\hyperlink{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a}{mbs::\+uplo::\+lower}}
+, \doxymbox{\hyperlink{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+uplo::\+upper}}
  \}
 \begin{DoxyCompactList}\small\item\em Triangle of a matrix that a symmetric or triangular routine reads. \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsubsection*{Functions}
-\begin{DoxyCompactItemize}
-\item 
-\Hypertarget{group__meatballs__views_ga45761b7d1c91abdb20a4e14285e7d946}\label{group__meatballs__views_ga45761b7d1c91abdb20a4e14285e7d946} 
-{\footnotesize template$<$strided\+\_\+matrix M$>$ }\\constexpr auto {\bfseries mbs::\+as\+\_\+matrix} (M const \&m) noexcept
-\begin{DoxyCompactList}\small\item\em The \doxylink{classmbs_1_1matrix__view}{mbs::\+matrix\+\_\+view} of an \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_gabf2013d03dc76732509ba9597a271b77}\label{group__meatballs__views_gabf2013d03dc76732509ba9597a271b77} 
-{\footnotesize template$<$strided\+\_\+vector V$>$ }\\constexpr auto {\bfseries mbs::\+as\+\_\+vector} (V const \&v) noexcept
-\begin{DoxyCompactList}\small\item\em The \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view} of an \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector}. \end{DoxyCompactList}\item 
-{\footnotesize template$<$strided\+\_\+matrix M$>$ }\\constexpr auto \doxymbox{\hyperlink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}} (M const \&storage, std::\+ptrdiff\+\_\+t rows, std::\+ptrdiff\+\_\+t cols, std::\+ptrdiff\+\_\+t kl, std::\+ptrdiff\+\_\+t ku)
-\begin{DoxyCompactList}\small\item\em The band view of a {\ttfamily rows} by {\ttfamily cols} matrix with {\ttfamily kl} lower and {\ttfamily ku} upper diagonals. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_gac495ec5d77f9875f180115b904029139}\label{group__meatballs__views_gac495ec5d77f9875f180115b904029139} 
-{\footnotesize template$<$typename V$>$ }\\constexpr auto {\bfseries mbs::\+data} (V const \&v)
-\begin{DoxyCompactList}\small\item\em Address of the element of index 0 of a view. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}\label{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136} 
-{\footnotesize template$<$typename S$>$ }\\constexpr auto {\bfseries mbs::\+lower} (S const \&s) noexcept
-\begin{DoxyCompactList}\small\item\em The lower triangle of a matrix, band, or packed view. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}\label{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289} 
-{\footnotesize template$<$real T$>$ }\\constexpr auto {\bfseries mbs::\+packed} (T \texorpdfstring{$\ast$}{*}\doxymbox{\hyperlink{group__meatballs__views_gac495ec5d77f9875f180115b904029139}{data}}, std::\+ptrdiff\+\_\+t n, \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_ga8b0950f88f276caf8b22c223c4f7f822}{layout}} order=\doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{layout::\+col\+\_\+major}})
-\begin{DoxyCompactList}\small\item\em The packed view of the triangle of an {\ttfamily n} by {\ttfamily n} matrix stored at {\ttfamily \doxylink{group__meatballs__views_gac495ec5d77f9875f180115b904029139}{data}}. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_ga796a61a86a63b0e0790bd081f6e9bb29}\label{group__meatballs__views_ga796a61a86a63b0e0790bd081f6e9bb29} 
-{\footnotesize template$<$typename V$>$ }\\constexpr std::\+ptrdiff\+\_\+t {\bfseries mbs::\+size} (V const \&v, int d=0)
-\begin{DoxyCompactList}\small\item\em Number of elements of a view along the dimension {\ttfamily d}. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_ga5ba58265ac6128d16393c8f4447e873c}\label{group__meatballs__views_ga5ba58265ac6128d16393c8f4447e873c} 
-{\footnotesize template$<$typename V$>$ }\\constexpr std::\+ptrdiff\+\_\+t {\bfseries mbs::\+stride} (V const \&v, int d=0)
-\begin{DoxyCompactList}\small\item\em Distance in elements between two neighbors of a view along the dimension {\ttfamily d}. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_ga1f9bde9b1692a83c3bd4705db218b2a9}\label{group__meatballs__views_ga1f9bde9b1692a83c3bd4705db218b2a9} 
-{\footnotesize template$<$real T$>$ }\\constexpr auto {\bfseries mbs::\+transpose} (\doxymbox{\hyperlink{classmbs_1_1band__view}{band\+\_\+view}}$<$ T $>$ const \&b) noexcept
-\begin{DoxyCompactList}\small\item\em The transpose of a band view, which swaps its extents, its bandwidths, and its steps. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}\label{group__meatballs__views_gacb1522874be28952e8b099a8f185d003} 
-{\footnotesize template$<$strided\+\_\+matrix M$>$ }\\constexpr auto {\bfseries mbs::\+transpose} (M const \&m) noexcept
-\begin{DoxyCompactList}\small\item\em The transpose of an \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}, which swaps its extents and its strides. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_ga91216ece7ec5c56c9590ad2551cb230b}\label{group__meatballs__views_ga91216ece7ec5c56c9590ad2551cb230b} 
-{\footnotesize template$<$real T$>$ }\\constexpr auto {\bfseries mbs::\+transpose} (\doxymbox{\hyperlink{classmbs_1_1packed__view}{packed\+\_\+view}}$<$ T $>$ const \&p) noexcept
-\begin{DoxyCompactList}\small\item\em The transpose of a packed view, which reads the same memory in the other order. \end{DoxyCompactList}\item 
-{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D$>$ }\\constexpr auto \doxymbox{\hyperlink{group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1_ga9db2f64ab7e18e215b226ca840c518e1}{mbs::\+transpose}} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&t) noexcept
-\begin{DoxyCompactList}\small\item\em The transpose of a triangle, which is the other triangle of the transposed storage. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85}\label{group__meatballs__views_gae394ea9fae4a351684431e471ff10f85} 
-{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\constexpr auto {\bfseries mbs::\+unit\+\_\+diagonal} (\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&t) noexcept
-\begin{DoxyCompactList}\small\item\em A triangle whose diagonal is made of ones, and is never read. \end{DoxyCompactList}\item 
-\Hypertarget{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}\label{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad} 
-{\footnotesize template$<$typename S$>$ }\\constexpr auto {\bfseries mbs::\+upper} (S const \&s) noexcept
-\begin{DoxyCompactList}\small\item\em The upper triangle of a matrix, band, or packed view. \end{DoxyCompactList}\end{DoxyCompactItemize}
-
-
-\doxysubsection{Detailed Description}
-Views of vectors and matrices, and the concepts the routines check. 
-
-A view refers to elements stored elsewhere and copies none of them. It has a size and a stride per dimension. The routines accept any type that models \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} or \doxylink{conceptmbs_1_1strided__matrix}{mbs::\+strided\+\_\+matrix}, which a specialization of \doxylink{structmbs_1_1view__traits}{mbs::\+view\+\_\+traits} provides.
-
-The constructors of the views and the functions that build them check their extents with \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME}.
-
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{std::vector<double>\ a(6);}
-\DoxyCodeLine{\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::layout::row\_major}});}
-\DoxyCodeLine{\textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ At\ =\ \doxymbox{\hyperlink{group__meatballs__views_gacb1522874be28952e8b099a8f185d003}{mbs::transpose}}(A);}
-
-\end{DoxyCode}
 
 
 \label{doc-enum-members}
 \Hypertarget{group__meatballs__views_doc-enum-members}
 \doxysubsection{Enumeration Type Documentation}
-\Hypertarget{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}\index{Views and concepts@{Views and concepts}!diagonal@{diagonal}}
+\Hypertarget{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71}\index{Views and concepts@{Views and concepts}!diagonal@{diagonal}}
 \index{diagonal@{diagonal}!Views and concepts@{Views and concepts}}
 \doxysubsubsection{\texorpdfstring{diagonal}{diagonal}}
-{\footnotesize\ttfamily \label{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71} 
-enum class \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{mbs::\+diagonal}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71} 
+enum class \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71}{mbs::\+diagonal}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -138,22 +133,22 @@ Diagonal of a triangular matrix.
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{non\_unit@{non\_unit}!Views and concepts@{Views and concepts}}
 \index{Views and concepts@{Views and concepts}!non\_unit@{non\_unit}}
-}\Hypertarget{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_gga81581df1f9c58fa9a0d92716f092bf71a5cc4a5505c43b91e6641b49f9e2ca76b}\label{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_gga81581df1f9c58fa9a0d92716f092bf71a5cc4a5505c43b91e6641b49f9e2ca76b} 
+}\Hypertarget{group__meatballs__views_gga81581df1f9c58fa9a0d92716f092bf71a5cc4a5505c43b91e6641b49f9e2ca76b}\label{group__meatballs__views_gga81581df1f9c58fa9a0d92716f092bf71a5cc4a5505c43b91e6641b49f9e2ca76b} 
 non\+\_\+unit&The diagonal is read from memory. \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{unit@{unit}!Views and concepts@{Views and concepts}}
 \index{Views and concepts@{Views and concepts}!unit@{unit}}
-}\Hypertarget{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552}\label{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552} 
-unit&The diagonal is made of ones, and is never read. \\
+}\Hypertarget{group__meatballs__views_gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552}\label{group__meatballs__views_gga81581df1f9c58fa9a0d92716f092bf71a3e34bdebd9bd5edda27e8728904a2552} 
+unit&The diagonal is taken as ones and is never read. \\
 \hline
 
 \end{DoxyEnumFields}
-\Hypertarget{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_ga8b0950f88f276caf8b22c223c4f7f822}\index{Views and concepts@{Views and concepts}!layout@{layout}}
+\Hypertarget{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822}\index{Views and concepts@{Views and concepts}!layout@{layout}}
 \index{layout@{layout}!Views and concepts@{Views and concepts}}
 \doxysubsubsection{\texorpdfstring{layout}{layout}}
-{\footnotesize\ttfamily \label{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_ga8b0950f88f276caf8b22c223c4f7f822} 
-enum class \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_ga8b0950f88f276caf8b22c223c4f7f822}{mbs::\+layout}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822} 
+enum class \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822}{mbs::\+layout}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -166,22 +161,22 @@ Order of the elements of a matrix in memory.
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{col\_major@{col\_major}!Views and concepts@{Views and concepts}}
 \index{Views and concepts@{Views and concepts}!col\_major@{col\_major}}
-}\Hypertarget{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}\label{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704} 
+}\Hypertarget{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}\label{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704} 
 col\+\_\+major&The elements of a column are contiguous. \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{row\_major@{row\_major}!Views and concepts@{Views and concepts}}
 \index{Views and concepts@{Views and concepts}!row\_major@{row\_major}}
-}\Hypertarget{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}\label{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c} 
+}\Hypertarget{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c}\label{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c} 
 row\+\_\+major&The elements of a row are contiguous. \\
 \hline
 
 \end{DoxyEnumFields}
-\Hypertarget{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}\index{Views and concepts@{Views and concepts}!uplo@{uplo}}
+\Hypertarget{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}\index{Views and concepts@{Views and concepts}!uplo@{uplo}}
 \index{uplo@{uplo}!Views and concepts@{Views and concepts}}
 \doxysubsubsection{\texorpdfstring{uplo}{uplo}}
-{\footnotesize\ttfamily \label{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789} 
-enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{mbs::\+uplo}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789} 
+enum class \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{mbs::\+uplo}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -194,50 +189,27 @@ Triangle of a matrix that a symmetric or triangular routine reads.
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{lower@{lower}!Views and concepts@{Views and concepts}}
 \index{Views and concepts@{Views and concepts}!lower@{lower}}
-}\Hypertarget{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a}\label{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a} 
+}\Hypertarget{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a}\label{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a81e073b428b50247daba38531dcf412a} 
 lower&The diagonal and the elements below it. \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{upper@{upper}!Views and concepts@{Views and concepts}}
 \index{Views and concepts@{Views and concepts}!upper@{upper}}
-}\Hypertarget{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}\label{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a} 
+}\Hypertarget{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}\label{group__meatballs__views_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a} 
 upper&The diagonal and the elements above it. \\
 \hline
 
 \end{DoxyEnumFields}
-
-
-\label{doc-func-members}
-\Hypertarget{group__meatballs__views_doc-func-members}
-\doxysubsection{Function Documentation}
-\Hypertarget{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}\index{Views and concepts@{Views and concepts}!band@{band}}
-\index{band@{band}!Views and concepts@{Views and concepts}}
-\doxysubsubsection{\texorpdfstring{band()}{band()}}
-{\footnotesize\ttfamily \label{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930} 
-template$<$strided\+\_\+matrix M$>$ \\
-auto mbs::\+band (\begin{DoxyParamCaption}\item[{M const \&}]{storage}{, }\item[{std::\+ptrdiff\+\_\+t}]{rows}{, }\item[{std::\+ptrdiff\+\_\+t}]{cols}{, }\item[{std::\+ptrdiff\+\_\+t}]{kl}{, }\item[{std::\+ptrdiff\+\_\+t}]{ku}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
-
-
-
-{\ttfamily \+\#include $<$meatballs/\+views.\+hpp$>$}
-
-
-
-The band view of a {\ttfamily rows} by {\ttfamily cols} matrix with {\ttfamily kl} lower and {\ttfamily ku} upper diagonals. 
-
-{\ttfamily storage} has at least {\ttfamily kl + ku + 1} rows and {\ttfamily cols} columns, and its element {\ttfamily (ku + i -\/ j, j)} is the element {\ttfamily (i, j)} of the band, as in the band format of the BLAS. \Hypertarget{group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1_ga9db2f64ab7e18e215b226ca840c518e1}\index{Views and concepts@{Views and concepts}!transpose@{transpose}}
-\index{transpose@{transpose}!Views and concepts@{Views and concepts}}
-\doxysubsubsection{\texorpdfstring{transpose()}{transpose()}}
-{\footnotesize\ttfamily \label{group__meatballs__views_ga9db2f64ab7e18e215b226ca840c518e1_ga9db2f64ab7e18e215b226ca840c518e1} 
-template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, \doxymbox{\hyperlink{group__meatballs__views_ga81581df1f9c58fa9a0d92716f092bf71_ga81581df1f9c58fa9a0d92716f092bf71}{diagonal}} D$>$ \\
-auto mbs::\+transpose (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P, D $>$ const \&}]{t}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
-
-
-
-{\ttfamily \+\#include $<$meatballs/\+views.\+hpp$>$}
-
-
-
-The transpose of a triangle, which is the other triangle of the transposed storage. 
-
-{\ttfamily mbs::\+transpose(mbs::\+lower(a))} and {\ttfamily \doxylink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_gga4729b8948413ada1ddba228fc07e4789a0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+upper(mbs::\+transpose(a))}} designate the same matrix. 
+\input{group__meatballs__as__matrix}
+\input{group__meatballs__as__vector}
+\input{group__meatballs__band}
+\input{group__meatballs__data}
+\input{group__meatballs__element__t}
+\input{group__meatballs__lower}
+\input{group__meatballs__packed}
+\input{group__meatballs__size}
+\input{group__meatballs__stride}
+\input{group__meatballs__transpose}
+\input{group__meatballs__unit__diagonal}
+\input{group__meatballs__upper}
+\input{group__meatballs__value__t}

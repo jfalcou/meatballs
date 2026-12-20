@@ -1,0 +1,74 @@
+\doxysubsection{mbs::\+value\+\_\+t }
+\hypertarget{group__meatballs__value__t}{}\label{group__meatballs__value__t}\index{mbs::value\_t@{mbs::value\_t}}
+
+
+\doxysubsubsection{Detailed Description}
+Element type of a view, without its {\ttfamily const}. 
+
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename V$>$ }\\using \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{mbs::\+value\+\_\+t}} = std::\+remove\+\_\+const\+\_\+t$<$\doxymbox{\hyperlink{group__meatballs__element__t_ga10f03f413610d978d1f96aea9f3a7af1}{element\+\_\+t}}$<$V$>$$>$
+\end{DoxyCompactItemize}
+
+
+\label{doc-typedef-members}
+\Hypertarget{group__meatballs__value__t_doc-typedef-members}
+\doxysubsubsection{Typedef Documentation}
+\Hypertarget{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}\index{mbs::value\_t@{mbs::value\_t}!value\_t@{value\_t}}
+\index{value\_t@{value\_t}!mbs::value\_t@{mbs::value\_t}}
+\doxysubsubsubsection{\texorpdfstring{value\_t}{value\_t}}
+{\footnotesize\ttfamily \label{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434} 
+template$<$typename V$>$ \\
+using \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{mbs::\+value\+\_\+t}} = std::\+remove\+\_\+const\+\_\+t$<$\doxymbox{\hyperlink{group__meatballs__element__t_ga10f03f413610d978d1f96aea9f3a7af1}{element\+\_\+t}}$<$V$>$$>$}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+concepts.\+hpp$>$}
+
+The routines\textquotesingle{} scalar arguments {\ttfamily alpha} and {\ttfamily beta} have this type, and so do the results of \doxylink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6}{mbs::\+dot}, \doxylink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef}{mbs::\+nrm2}, and \doxylink{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea}{mbs::\+asum}.
+
+\doxysubsubsubsection*{Header file }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Declaration }
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ V>\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t}}\ =\ std::remove\_const\_t<element\_t<V>>;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsubsubsection*{Example }
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ \textcolor{keyword}{const}\ x\ =\ \{1,\ 2,\ 3\};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ std::span(x);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ sum\ has\ the\ element\ type\ without\ its\ const,\ so\ the\ loop\ can\ update\ it}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{mbs::value\_t}}<\textcolor{keyword}{decltype}(v)>\ sum\ =\ 0;}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{double}\ e\ :\ v)\ sum\ +=\ e;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}sum\ =\ "{}}\ <<\ sum\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ 

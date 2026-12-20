@@ -2,30 +2,25 @@
 \hypertarget{group__meatballs__spr}{}\label{group__meatballs__spr}\index{mbs::spr@{mbs::spr}}
 
 
-Adds a symmetric rank-\/one update to a symmetric packed matrix.  
-
+\doxysubsubsection{Detailed Description}
+Performs a rank-\/one update of a symmetric packed matrix. 
 
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6_gafb151af2ef6f395e4e8551beca73b5b6}{mbs::\+spr}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a)
+{\footnotesize template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ }\\void \doxymbox{\hyperlink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6}{mbs::\+spr}} (\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a)
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Adds a symmetric rank-\/one update to a symmetric packed matrix. 
-
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__spr_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6_gafb151af2ef6f395e4e8551beca73b5b6}\index{mbs::spr@{mbs::spr}!spr@{spr}}
+\Hypertarget{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6}\index{mbs::spr@{mbs::spr}!spr@{spr}}
 \index{spr@{spr}!mbs::spr@{mbs::spr}}
 \doxysubsubsubsection{\texorpdfstring{spr()}{spr()}}
-{\footnotesize\ttfamily \label{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6_gafb151af2ef6f395e4e8551beca73b5b6} 
-template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ \\
-void mbs::\+spr (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$}]{alpha}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6} 
+template$<$strided\+\_\+vector X, typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P$>$ \\
+void mbs::\+spr (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$}]{alpha}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{}\end{DoxyParamCaption})}
 
 
 
@@ -33,11 +28,13 @@ void mbs::\+spr (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meat
 
 Computes $A \leftarrow \alpha x x^T + A$ for the symmetric matrix $A$ given by its packed triangle {\ttfamily a}.
 
-The routine reads and writes the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a view built by \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}. The packed storage contains the columns of the triangle one after the other, or its rows in a row-\/major order, which makes n(n + 1)/\+2 elements for an n by n matrix.
+\[ a_{ij} \leftarrow a_{ij} + \alpha\, x_i\, x_j, \qquad 0 \leq j \leq i < n, \] for \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower}. With \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}, the indices run over $j \geq i$.
 
-When {\ttfamily alpha} is zero, the routine reads neither the vectors nor {\ttfamily a}.
+The routine reads and writes the triangle that \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a view built by \doxylink{group__meatballs__packed_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}. For an n-\/by-\/n matrix, the packed storage contains the n(n + 1)/\+2 elements of the triangle. They are stored column by column, or row by row in row-\/major order.
 
-The size of {\ttfamily x} is the number of rows of the matrix.
+When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily x} nor {\ttfamily a}.
+
+The routine performs $n(n + 1)$ operations, one fused multiply-\/add per element of the packed triangle.
 
 \doxysubsubsubsection*{Header file }
 
@@ -55,7 +52,7 @@ The size of {\ttfamily x} is the number of rows of the matrix.
 \DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X,\ \textcolor{keyword}{typename}\ S,\ uplo\ P>}
-\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6_gafb151af2ef6f395e4e8551beca73b5b6}{spr}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a);}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6}{spr}}(\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a);}
 \DoxyCodeLine{\}}
 
 \end{DoxyCode}
@@ -65,29 +62,35 @@ The size of {\ttfamily x} is the number of rows of the matrix.
 
 
 \begin{DoxyItemize}
-\item {\ttfamily alpha}:\+ scale of the update.
-\item {\ttfamily x}:\+ vector of the update.
-\item {\ttfamily a}:\+ triangle of the packed matrix built by \doxylink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed} to update.
+\item {\ttfamily alpha}:\+ scale factor of the update.
+\item {\ttfamily x}:\+ update vector, with $n$ elements.
+\item {\ttfamily a}:\+ packed triangle to update, built by \doxylink{group__meatballs__packed_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::\+packed}.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{External references }
+
+
+\begin{DoxyItemize}
+\item \href{https://www.netlib.org/lapack/explore-html/d5/df9/group__hpr.html}{\texttt{Netlib:\+ spr}}
 \end{DoxyItemize}
 
 \doxysubsubsubsection*{Example }
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Add\ a\ symmetric\ rank-\/one\ update\ to\ a\ packed\ triangle"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ std::vector<double>\ ap(3),\ x\ =\ \{1,\ 2\};}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6_gafb151af2ef6f395e4e8551beca73b5b6}{mbs::spr}}(1.,\ std::span(x),\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(\doxymbox{\hyperlink{group__meatballs__views_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::packed}}(ap.data(),\ 2)));}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6}{mbs::spr}}(1.,\ std::span(x),\ \doxymbox{\hyperlink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(\doxymbox{\hyperlink{group__meatballs__packed_ga0db10bf60d1d6369106ef40fd3adf289}{mbs::packed}}(ap.data(),\ 2)));}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ TTS\_EQUAL(ap,\ (std::vector<double>\ \{1,\ 2,\ 4\}));}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}ap\ =\ "{}}\ <<\ ap[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ ap[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ ap[\ 2\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

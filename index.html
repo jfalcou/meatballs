@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
 <meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
-<title>meatballs: MEATBALLS</title>
+<title>meatballs: Introduction</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -135,32 +135,98 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">MEATBALLS </div></div>
+  <div class="headertitle"><div class="title">Introduction </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><b>MEATBALLS</b> implements the BLAS routines of levels 1, 2, and 3 in C++20, with <a href="https://jfalcou.github.io/eve">EVE</a> for the SIMD instructions and OpenMP for the threads, and without assembly. Its name is a typo of metaBLAS.</p>
-<h1 class="doxsection"><a class="anchor" id="start"></a>
-Getting started</h1>
-<p>The header <span class="tt">meatballs/meatballs.hpp</span> includes the whole library:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
-</div><!-- fragment --><p>The reference has six parts:</p>
+<div class="textblock"><p><b>MEATBALLS</b> is a header-only C++20 implementation of the three BLAS levels, for vectors and matrices of <span class="tt">float</span> and <span class="tt">double</span>. The BLAS (Basic Linear Algebra Subprograms) are a standard set of routines for vector and matrix operations.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Features</h1>
 <ul>
-<li>the <a class="el" href="group__meatballs__level1.html" title="BLAS level 1">routines of level 1</a>.</li>
-<li>the <a class="el" href="group__meatballs__level2.html" title="BLAS level 2">routines of level 2</a>.</li>
-<li>the <a class="el" href="group__meatballs__level3.html" title="BLAS level 3">routines of level 3</a>.</li>
-<li>the <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS interface</a>.</li>
-<li>the <a class="el" href="group__meatballs__views.html" title="Views and concepts">views and concepts</a>.</li>
-<li>the <a class="el" href="group__meatballs__configuration.html" title="Configuration">configuration</a>, the checks of the preconditions.</li>
+<li><b>BLAS levels 1, 2, and 3</b>: each routine is named after its BLAS counterpart without the type prefix, so <a class="el" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a> is both <span class="tt">saxpy</span> and <span class="tt">daxpy</span>.</li>
+<li><b>Views</b>: the arguments are <a class="el" href="group__meatballs__views.html" title="Views and concepts">views</a> of storage owned by the caller, with any stride and storage order.</li>
+<li><b>SIMD and threads</b>: the kernels are vectorized with <a href="https://jfalcou.github.io/eve">EVE</a> and run on OpenMP threads, without assembly. EVE provides portable SIMD wrappers.</li>
+<li><b>CBLAS interface</b>: the <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS functions</a> for <span class="tt">float</span> and <span class="tt">double</span> are in namespace <span class="tt"><a class="el" href="namespacembs_1_1cblas.html" title="Functions with the reference CBLAS argument lists.">mbs::cblas</a></span>, with the same argument lists.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="install"></a>
-Installing</h1>
-<p>CPM fetches <b>MEATBALLS</b> and EVE at configure time:</p>
-<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME MEATBALLS GIT_REPOSITORY https://github.com/jfalcou/meatballs GIT_TAG main)</div>
-<div class="line">target_link_libraries(mine PRIVATE meatballs::meatballs)</div>
-</div><!-- fragment --><p><span class="tt">MEATBALLS_USE_OPENMP=OFF</span> runs every routine on one thread, and drops the dependency on OpenMP.</p>
-<h1 class="doxsection"><a class="anchor" id="contributors"></a>
-Contributors</h1>
-<p>Cyril Dubos (<a href="https://github.com/cyrildubos">@cyrildubos</a>) wrote the first levels 1 and 2, and Trévis Morvany (<a href="https://github.com/tretre91">@tretre91</a>) the first GEMM. </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Example</h1>
+<p>The header <span class="tt">meatballs/meatballs.hpp</span> includes the whole library.</p>
+<p>One routine of each level, on vectors and matrices stored in <span class="tt">std::vector</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    x = {1, 2, 3}, y = {4, 5, 6}, v(2);</div>
+<div class="line">  std::vector&lt;double&gt;    a = {1, 2, 3, 4, 5, 6}, b = {1, 0, 1, 0, 1, 1}, c(4);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 3, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c">mbs::layout::row_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> B(b.data(), 2, 3, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c">mbs::layout::row_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> C(c.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c">mbs::layout::row_major</a>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Level 1: the dot product of two vectors</span></div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x . y = &quot;</span> &lt;&lt; <a class="code hl_function" href="group__meatballs__dot.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a>(std::span(x), std::span(y)) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Level 2: a matrix-vector product</span></div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__gemv.html#ga5a228d28fd7fde79eb0e20536480093c">mbs::gemv</a>(1., A, std::span(x), 0., std::span(v));</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A x   = &quot;</span> &lt;&lt; v[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; v[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Level 3: the product of a matrix and the transpose of another</span></div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__gemm.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a>(1., A, <a class="code hl_function" href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a>(B), 0., C);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A B^T = &quot;</span> &lt;&lt; C(0, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; C(0, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;        &quot;</span> &lt;&lt; C(1, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; C(1, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:96</div></div>
+<div class="ttc" id="agroup__meatballs__dot_html_ga4663d58fa296f9985e3398627ca045f6"><div class="ttname"><a href="group__meatballs__dot.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a></div><div class="ttdeci">value_t&lt; X &gt; dot(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> dot.hpp:57</div></div>
+<div class="ttc" id="agroup__meatballs__gemm_html_ga859b016b3bc545336133b57bf9e52c80"><div class="ttname"><a href="group__meatballs__gemm.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a></div><div class="ttdeci">void gemm(value_t&lt; C &gt; alpha, A const &amp;a, B const &amp;b, value_t&lt; C &gt; beta, C const &amp;c)</div><div class="ttdef"><b>Definition</b> gemm.hpp:73</div></div>
+<div class="ttc" id="agroup__meatballs__gemv_html_ga5a228d28fd7fde79eb0e20536480093c"><div class="ttname"><a href="group__meatballs__gemv.html#ga5a228d28fd7fde79eb0e20536480093c">mbs::gemv</a></div><div class="ttdeci">void gemv(value_t&lt; Y &gt; alpha, M const &amp;a, X const &amp;x, value_t&lt; Y &gt; beta, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> gemv.hpp:155</div></div>
+<div class="ttc" id="agroup__meatballs__transpose_html_gacb1522874be28952e8b099a8f185d003"><div class="ttname"><a href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a></div><div class="ttdeci">constexpr auto transpose(M const &amp;m) noexcept</div><div class="ttdef"><b>Definition</b> views.hpp:529</div></div>
+<div class="ttc" id="agroup__meatballs__views_html_gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c"><div class="ttname"><a href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c">mbs::layout::row_major</a></div><div class="ttdeci">@ row_major</div><div class="ttdoc">The elements of a row are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:25</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Installation</h1>
+<p>The target to link is <span class="tt">meatballs::meatballs</span>, which also links EVE and OpenMP.</p>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> included in the project:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage ( NAME meatballs</div>
+<div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot;</div>
+<div class="line">                GIT_TAG main</div>
+<div class="line">              )</div>
+<div class="line"> </div>
+<div class="line">target_link_libraries(my_app PUBLIC meatballs::meatballs)</div>
+</div><!-- fragment --><p>A project can also fetch <b>MEATBALLS</b> with <a class="el" href="setup.html#setup-fetchcontent" title="FetchContent">FetchContent</a> or install it from a <a class="el" href="setup.html#setup-git-clone" title="Git clone">git clone</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Supported Compilers</h1>
+<ul>
+<li>C++20.</li>
+<li>g++ 15 and 16, clang++ 22, and Apple clang on macOS, as tested in CI.</li>
+<li><a href="https://jfalcou.github.io/eve">EVE</a>, and OpenMP as an option.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Documentation</h1>
+<p>The documentation consists of:</p>
+<ul>
+<li>the <a class="el" href="setup.html" title="Installation">installation</a> and the <a class="el" href="math_background.html" title="Mathematical Background">mathematical background</a>.</li>
+<li>the reference for the <a class="el" href="group__meatballs__level1.html" title="BLAS level 1">level 1</a>, <a class="el" href="group__meatballs__level2.html" title="BLAS level 2">level 2</a>, and <a class="el" href="group__meatballs__level3.html" title="BLAS level 3">level 3</a> routines.</li>
+<li>the reference for the <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS interface</a>, the <a class="el" href="group__meatballs__views.html" title="Views and concepts">views</a>, and the <a class="el" href="group__meatballs__configuration.html" title="Configuration">configuration</a>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Building and Testing</h1>
+<p>Each routine is tested against OpenBLAS, or Accelerate on macOS, through CBLAS:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja</div>
+<div class="line">cmake --build build --target meatballs-test</div>
+<div class="line">ctest --test-dir build</div>
+</div><!-- fragment --><p>Three options configure the development build:</p>
+<ul>
+<li><span class="tt">MEATBALLS_BUILD_DOCUMENTATION=ON</span> adds the <span class="tt">meatballs-doxygen</span> target.</li>
+<li><span class="tt">MEATBALLS_ENABLE_SANITIZERS=ON</span> builds the tests under ASan and UBSan.</li>
+<li><span class="tt">MEATBALLS_ENABLE_COVERAGE=ON</span> adds the <span class="tt">meatballs-coverage-report</span> target.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Contributing</h1>
+<p>Issues and pull requests go to <a href="https://github.com/jfalcou/meatballs/issues">jfalcou/meatballs</a>. The contributors are listed in <a href="https://github.com/jfalcou/meatballs/blob/main/CONTRIBUTORS">CONTRIBUTORS</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+License</h1>
+<p><b>MEATBALLS</b> is distributed under the <a class="el" href="licence.html" title="License">Boost Software License 1.0</a>. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

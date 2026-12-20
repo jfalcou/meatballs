@@ -140,18 +140,86 @@ $(function(){initNavTree('group__meatballs__nrm2.html','',''); });
   <div class="headertitle"><div class="title">mbs::nrm2 <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Computes the Euclidean norm of a vector.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Computes the Euclidean norm of a vector. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga862079d5a6e810514d212427af2212ef" id="r_ga862079d5a6e810514d212427af2212ef"><td class="memTemplParams" colspan="2">template&lt;strided_vector X&gt; </td></tr>
-<tr class="memitem:ga862079d5a6e810514d212427af2212ef template"><td class="memItemLeft"><a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef.html#ga862079d5a6e810514d212427af2212ef">mbs::nrm2</a> (X const &amp;x) noexcept</td></tr>
+<tr class="memitem:ga862079d5a6e810514d212427af2212ef template"><td class="memItemLeft"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga862079d5a6e810514d212427af2212ef">mbs::nrm2</a> (X const &amp;x) noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Computes the Euclidean norm of a vector. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga862079d5a6e810514d212427af2212ef" name="ga862079d5a6e810514d212427af2212ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga862079d5a6e810514d212427af2212ef">&#9670;&#160;</a></span>nrm2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; mbs::nrm2 </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/nrm2.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ \|x\|_2 = \sqrt{\sum_{i=0}^{n-1} x_i^2}. \]
+</p>
+<p>The sum of the squares does not overflow for a vector of finite elements. For <span class="tt">float</span>, it is computed in <span class="tt">double</span>.</p>
+<p>For <span class="tt">double</span>, the sum is split into three sums of squares, one per magnitude range, as in <a class="el" href="biblio.html" title="Bibliography">Anderson (2017)</a> and in the reference BLAS since LAPACK 3.10. Each element is multiplied by a power of 2 chosen according to its magnitude, so that its square neither overflows nor underflows. That square is then added to the sum for its magnitude, and the three sums are combined after the loop.</p>
+<p>The result is NaN when an element is NaN, and infinite when an element is infinite and none is NaN.</p>
+<p>The routine performs between \(2n\) and \(3n\) operations and one square root.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X&gt; <a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> <a class="code hl_function" href="#ga862079d5a6e810514d212427af2212ef">nrm2</a>(X <span class="keyword">const</span>&amp; x) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__nrm2_html_ga862079d5a6e810514d212427af2212ef"><div class="ttname"><a href="#ga862079d5a6e810514d212427af2212ef">mbs::nrm2</a></div><div class="ttdeci">value_t&lt; X &gt; nrm2(X const &amp;x) noexcept</div><div class="ttdef"><b>Definition</b> nrm2.hpp:129</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>: vector to measure.</li>
+</ul>
+<h3 class="groupheader">Return value </h3>
+<p>\(\sqrt{\sum_i x_i^2}\), or zero for an empty vector.</p>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d1/d2a/group__nrm2.html">Netlib: nrm2</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {3, 4};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span>        r = <a class="code hl_function" href="#ga862079d5a6e810514d212427af2212ef">mbs::nrm2</a>(std::span(x));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;r = &quot;</span> &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

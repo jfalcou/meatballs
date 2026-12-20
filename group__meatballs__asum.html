@@ -140,18 +140,84 @@ $(function(){initNavTree('group__meatballs__asum.html','',''); });
   <div class="headertitle"><div class="title">mbs::asum <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Computes the sum of the absolute values of a vector.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Computes the sum of the absolute values of a vector. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga2d614cad1e6415bdd871c74074ebcaea" id="r_ga2d614cad1e6415bdd871c74074ebcaea"><td class="memTemplParams" colspan="2">template&lt;strided_vector X&gt; </td></tr>
-<tr class="memitem:ga2d614cad1e6415bdd871c74074ebcaea template"><td class="memItemLeft"><a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea.html#ga2d614cad1e6415bdd871c74074ebcaea">mbs::asum</a> (X const &amp;x) noexcept</td></tr>
+<tr class="memitem:ga2d614cad1e6415bdd871c74074ebcaea template"><td class="memItemLeft"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga2d614cad1e6415bdd871c74074ebcaea">mbs::asum</a> (X const &amp;x) noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Computes the sum of the absolute values of a vector. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga2d614cad1e6415bdd871c74074ebcaea" name="ga2d614cad1e6415bdd871c74074ebcaea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d614cad1e6415bdd871c74074ebcaea">&#9670;&#160;</a></span>asum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; mbs::asum </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/asum.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ \sum_{i=0}^{n-1} \vert x_i \vert. \]
+</p>
+<p>The routine performs \(n\) additions of absolute values.</p>
+<p>Each sum is computed in a different order than in the reference BLAS and can be rounded differently.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X&gt; <a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> <a class="code hl_function" href="#ga2d614cad1e6415bdd871c74074ebcaea">asum</a>(X <span class="keyword">const</span>&amp; x) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__asum_html_ga2d614cad1e6415bdd871c74074ebcaea"><div class="ttname"><a href="#ga2d614cad1e6415bdd871c74074ebcaea">mbs::asum</a></div><div class="ttdeci">value_t&lt; X &gt; asum(X const &amp;x) noexcept</div><div class="ttdef"><b>Definition</b> asum.hpp:57</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>: vector to sum.</li>
+</ul>
+<h3 class="groupheader">Return value </h3>
+<p>\(\sum_i |x_i|\), or zero for an empty vector.</p>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d5/d72/group__asum.html">Netlib: asum</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, -2, 3};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span>        s = <a class="code hl_function" href="#ga2d614cad1e6415bdd871c74074ebcaea">mbs::asum</a>(std::span(x));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;s = &quot;</span> &lt;&lt; s &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -2,10 +2,33 @@
 \hypertarget{group__meatballs__level1}{}\label{group__meatballs__level1}\index{BLAS level 1@{BLAS level 1}}
 
 
-Routines on vectors.  
+\doxysubsection{Detailed Description}
+Routines on vectors. 
+
+A level 1 routine takes its vectors as an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view} or a {\ttfamily std::\+span}, or as any other type that models \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector}.
+
+The stride of an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view} may be negative, and a stride of zero repeats one element.
+
+The sizes given in each entry are preconditions, checked by \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME}.
 
 
-\doxysubsubsection*{Topics}
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2,\ 3\},\ y\ =\ \{4,\ 5,\ 6\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ \ d\ =\ \doxymbox{\hyperlink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6}{mbs::dot}}(std::span(x),\ std::span(y));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}d\ =\ "{}}\ <<\ d\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ \doxysubsubsection*{Components}
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{group__meatballs__asum}{mbs::\+asum}}
@@ -17,9 +40,9 @@ Routines on vectors.
 \doxymbox{\hyperlink{group__meatballs__dot}{mbs::\+dot}}
 \begin{DoxyCompactList}\small\item\em Computes the dot product of two vectors. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__dsdot}{mbs::\+dsdot}}
-\begin{DoxyCompactList}\small\item\em Computes the dot product of two vectors of {\ttfamily float} in {\ttfamily double}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Computes in {\ttfamily double} the dot product of two {\ttfamily float} vectors. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__iamax}{mbs::\+iamax}}
-\begin{DoxyCompactList}\small\item\em Finds the element of largest absolute value in a vector. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Finds the index of the element of largest absolute value in a vector. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__nrm2}{mbs::\+nrm2}}
 \begin{DoxyCompactList}\small\item\em Computes the Euclidean norm of a vector. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__rot}{mbs::\+rot}}
@@ -27,27 +50,14 @@ Routines on vectors.
 \doxymbox{\hyperlink{group__meatballs__rotg}{mbs::\+rotg}}
 \begin{DoxyCompactList}\small\item\em Builds a Givens rotation that zeroes the second component of a vector. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__rotm}{mbs::\+rotm}}
-\begin{DoxyCompactList}\small\item\em Applies a modified Givens rotation to two vectors. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Applies a modified Givens transformation to two vectors. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__rotmg}{mbs::\+rotmg}}
-\begin{DoxyCompactList}\small\item\em Builds a modified Givens rotation that zeroes the second component of a scaled vector. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Builds a modified Givens transformation that zeroes the second component of a scaled vector. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__scal}{mbs::\+scal}}
 \begin{DoxyCompactList}\small\item\em Multiplies a vector by a scalar. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__swap}{mbs::\+swap}}
 \begin{DoxyCompactList}\small\item\em Exchanges the elements of two vectors. \end{DoxyCompactList}\end{DoxyCompactItemize}
-
-
-\doxysubsection{Detailed Description}
-Routines on vectors. 
-
-A level 1 routine takes its vectors as views that model \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector}, such as a {\ttfamily std::\+span} or an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view}, whose stride may be negative, or zero to repeat one element. The sizes an entry states are preconditions, which \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME} checks.
-
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{std::vector<double>\ x\ =\ \{1,\ 2,\ 3\},\ y\ =\ \{4,\ 5,\ 6\};}
-\DoxyCodeLine{\textcolor{keywordtype}{double}\ \textcolor{keyword}{const}\ d\ =\ \doxymbox{\hyperlink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6}{mbs::dot}}(std::span(x),\ std::span(y));}
-
-\end{DoxyCode}
- \input{group__meatballs__asum}
+\input{group__meatballs__asum}
 \input{group__meatballs__axpy}
 \input{group__meatballs__copy}
 \input{group__meatballs__dot}

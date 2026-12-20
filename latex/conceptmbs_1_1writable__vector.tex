@@ -2,21 +2,15 @@
 \hypertarget{conceptmbs_1_1writable__vector}{}\label{conceptmbs_1_1writable__vector}\index{mbs::writable\_vector@{mbs::writable\_vector}}
 
 
-An \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} whose elements can be written.  
-
-
-
-
 {\ttfamily \+\#include $<$meatballs/\+concepts.\+hpp$>$}
 
-\doxysubsection{Concept definition}
+
+
+\doxysubsection{Detailed Description}
+An \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} whose elements can be written. \doxysubsection{Concept definition}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ V>}
 \DoxyCodeLine{\ \ \textcolor{keyword}{concept\ }\doxymbox{\hyperlink{conceptmbs_1_1writable__vector}{writable\_vector}}\ =\ \doxymbox{\hyperlink{conceptmbs_1_1strided__vector}{strided\_vector<V>}}\ \&\&\ !std::is\_const\_v<element\_t<V>>}
 
 \end{DoxyCode}
-
-
-\doxysubsection{Detailed Description}
-An \doxylink{conceptmbs_1_1strided__vector}{mbs::\+strided\+\_\+vector} whose elements can be written. 

@@ -138,19 +138,64 @@ $(function(){initNavTree('group__meatballs__cblas__copy.html','',''); });
   <div class="headertitle"><div class="title">mbs::cblas::scopy, mbs::cblas::dcopy <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>CBLAS form of <a class="el" href="group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a>.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
-<tr class="memitem:gadef200e58af55e606a3e38a946150771" id="r_gadef200e58af55e606a3e38a946150771"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__copy_gadef200e58af55e606a3e38a946150771.html#gadef200e58af55e606a3e38a946150771">mbs::cblas::scopy</a> (int n, float const *x, int incx, float *y, int incy) noexcept</td></tr>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__copy.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a>. </p>
+<p><span class="tt"><a class="el" href="#gadef200e58af55e606a3e38a946150771">scopy</a></span> and <span class="tt"><a class="el" href="#gae3051f49dc1ed77228620bbe88ae264a" title="Overload for double.">dcopy</a></span> take the arguments of <span class="tt">cblas_scopy</span> and <span class="tt">cblas_dcopy</span> and call <a class="el" href="group__meatballs__copy.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a> on the views these arguments describe. </p>
+</div><table class="memberdecls">
+<tr class="memitem:gadef200e58af55e606a3e38a946150771" id="r_gadef200e58af55e606a3e38a946150771"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gadef200e58af55e606a3e38a946150771">mbs::cblas::scopy</a> (int n, float const *x, int incx, float *y, int incy) noexcept</td></tr>
 <tr class="memitem:gae3051f49dc1ed77228620bbe88ae264a" id="r_gae3051f49dc1ed77228620bbe88ae264a"><td class="memItemLeft"><a id="gae3051f49dc1ed77228620bbe88ae264a" name="gae3051f49dc1ed77228620bbe88ae264a"></a>
 void&#160;</td><td class="memItemRight"><b>mbs::cblas::dcopy</b> (int n, double const *x, int incx, double *y, int incy) noexcept</td></tr>
-<tr class="memdesc:gae3051f49dc1ed77228620bbe88ae264a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Form on <span class="tt">double</span>. <br /></td></tr>
+<tr class="memdesc:gae3051f49dc1ed77228620bbe88ae264a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload for <span class="tt">double</span>. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a>. </p>
-<p><span class="tt"><a class="el" href="group__meatballs__cblas__copy_gadef200e58af55e606a3e38a946150771.html#gadef200e58af55e606a3e38a946150771">scopy</a></span> and <span class="tt"><a class="el" href="#gae3051f49dc1ed77228620bbe88ae264a" title="Form on double.">dcopy</a></span> take the arguments of <span class="tt">cblas_scopy</span> and <span class="tt">cblas_dcopy</span>, and call <a class="el" href="group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a> on the views they describe. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gadef200e58af55e606a3e38a946150771" name="gadef200e58af55e606a3e38a946150771"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadef200e58af55e606a3e38a946150771">&#9670;&#160;</a></span>scopy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::cblas::scopy </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+<p>Overload for <span class="tt">float</span>. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

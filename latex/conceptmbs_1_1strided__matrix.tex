@@ -2,27 +2,21 @@
 \hypertarget{conceptmbs_1_1strided__matrix}{}\label{conceptmbs_1_1strided__matrix}\index{mbs::strided\_matrix@{mbs::strided\_matrix}}
 
 
-A view of a matrix of {\ttfamily float} or {\ttfamily double} with a stride per dimension.  
-
-
-
-
 {\ttfamily \+\#include $<$meatballs/\+concepts.\+hpp$>$}
 
-\doxysubsection{Concept definition}
+
+
+\doxysubsection{Detailed Description}
+A view of a matrix of {\ttfamily float} or {\ttfamily double} with a stride per dimension. \doxysubsection{Concept definition}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ M>}
 \DoxyCodeLine{\ \ \textcolor{keyword}{concept\ }\doxymbox{\hyperlink{conceptmbs_1_1strided__matrix}{strided\_matrix}}\ =\ \textcolor{keyword}{requires}(M\ \textcolor{keyword}{const}\&\ m)\ \{}
 \DoxyCodeLine{\ \ \ \ \textcolor{keyword}{requires}\ \doxymbox{\hyperlink{structmbs_1_1view__traits}{view\_traits<std::remove\_cvref\_t<M>}}>::rank\ ==\ 2;}
 \DoxyCodeLine{\ \ \ \ \textcolor{keyword}{requires}\ \doxymbox{\hyperlink{conceptmbs_1_1real}{real<element\_t<M>}}>;}
-\DoxyCodeLine{\ \ \ \ \{\ \doxymbox{\hyperlink{group__meatballs__views_ga796a61a86a63b0e0790bd081f6e9bb29}{mbs::size}}(m,\ 0)\ \}\ -\/>\ std::convertible\_to<std::ptrdiff\_t>;}
-\DoxyCodeLine{\ \ \ \ \{\ \doxymbox{\hyperlink{group__meatballs__views_ga5ba58265ac6128d16393c8f4447e873c}{mbs::stride}}(m,\ 1)\ \}\ -\/>\ std::convertible\_to<std::ptrdiff\_t>;}
-\DoxyCodeLine{\ \ \ \ \{\ \doxymbox{\hyperlink{group__meatballs__views_gac495ec5d77f9875f180115b904029139}{mbs::data}}(m)\ \}\ -\/>\ std::same\_as<element\_t<M>*>;}
+\DoxyCodeLine{\ \ \ \ \{\ \doxymbox{\hyperlink{group__meatballs__size_ga796a61a86a63b0e0790bd081f6e9bb29}{mbs::size}}(m,\ 0)\ \}\ -\/>\ std::convertible\_to<std::ptrdiff\_t>;}
+\DoxyCodeLine{\ \ \ \ \{\ \doxymbox{\hyperlink{group__meatballs__stride_ga5ba58265ac6128d16393c8f4447e873c}{mbs::stride}}(m,\ 1)\ \}\ -\/>\ std::convertible\_to<std::ptrdiff\_t>;}
+\DoxyCodeLine{\ \ \ \ \{\ \doxymbox{\hyperlink{group__meatballs__data_gac495ec5d77f9875f180115b904029139}{mbs::data}}(m)\ \}\ -\/>\ std::same\_as<element\_t<M>*>;}
 \DoxyCodeLine{\ \ \}}
 
 \end{DoxyCode}
-
-
-\doxysubsection{Detailed Description}
-A view of a matrix of {\ttfamily float} or {\ttfamily double} with a stride per dimension. 

@@ -140,18 +140,79 @@ $(function(){initNavTree('group__meatballs__dsdot.html','',''); });
   <div class="headertitle"><div class="title">mbs::dsdot <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Computes the dot product of two vectors of <span class="tt">float</span> in <span class="tt">double</span>.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Computes in <span class="tt">double</span> the dot product of two <span class="tt">float</span> vectors. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gab27a6f7330339afe49ae22abf8348303" id="r_gab27a6f7330339afe49ae22abf8348303"><td class="memTemplParams" colspan="2">template&lt;strided_vector X, strided_vector Y&gt; </td></tr>
-<tr class="memitem:gab27a6f7330339afe49ae22abf8348303 template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303.html#gab27a6f7330339afe49ae22abf8348303">mbs::dsdot</a> (X const &amp;x, Y const &amp;y)</td></tr>
+<tr class="memitem:gab27a6f7330339afe49ae22abf8348303 template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#gab27a6f7330339afe49ae22abf8348303">mbs::dsdot</a> (X const &amp;x, Y const &amp;y)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Computes the dot product of two vectors of <span class="tt">float</span> in <span class="tt">double</span>. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gab27a6f7330339afe49ae22abf8348303" name="gab27a6f7330339afe49ae22abf8348303"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab27a6f7330339afe49ae22abf8348303">&#9670;&#160;</a></span>dsdot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X, strided_vector Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">double mbs::dsdot </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Y const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/dsdot.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ x^T y = \sum_{i=0}^{n-1} \hat{x}_i\, \hat{y}_i, \]
+</p>
+<p> where \(\hat{x}_i\) and \(\hat{y}_i\) are the elements converted exactly to <span class="tt">double</span>. The routine performs \(2n\) operations in <span class="tt">double</span> and does not round its result to <span class="tt">float</span>.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X, str<span class="keywordtype">id</span>ed_vector Y&gt; <span class="keywordtype">double</span> <a class="code hl_function" href="#gab27a6f7330339afe49ae22abf8348303">dsdot</a>(X <span class="keyword">const</span>&amp; x, Y <span class="keyword">const</span>&amp; y);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__dsdot_html_gab27a6f7330339afe49ae22abf8348303"><div class="ttname"><a href="#gab27a6f7330339afe49ae22abf8348303">mbs::dsdot</a></div><div class="ttdeci">double dsdot(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> dsdot.hpp:53</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>, <span class="tt">y</span>: <span class="tt">float</span> vectors to multiply, of the same size.</li>
+</ul>
+<h3 class="groupheader">Return value </h3>
+<p>\(\sum_i x_i\,y_i\), or zero for empty vectors.</p>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d1/dcc/group__dot.html">Netlib: dsdot</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;float&gt; x = {1, 2, 3}, y = {4, 5, 6};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The result is a double, accumulated in double</span></div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span>       d = <a class="code hl_function" href="#gab27a6f7330339afe49ae22abf8348303">mbs::dsdot</a>(std::span(x), std::span(y));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d = &quot;</span> &lt;&lt; d &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

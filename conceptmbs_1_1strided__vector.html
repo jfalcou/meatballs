@@ -139,28 +139,25 @@ $(function(){initNavTree('conceptmbs_1_1strided__vector.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>A view of a vector of <span class="tt">float</span> or <span class="tt">double</span> with a stride.  
-<a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/concepts.hpp&gt;</code></p>
-<h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A view of a vector of <span class="tt">float</span> or <span class="tt">double</span> with a stride. </p>
+</div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> V&gt;</div>
 <div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptmbs_1_1strided__vector.html">strided_vector</a> = <span class="keyword">requires</span>(V <span class="keyword">const</span>&amp; v) {</div>
 <div class="line">    <span class="keyword">requires</span> <a class="code hl_struct" href="structmbs_1_1view__traits.html">view_traits&lt;std::remove_cvref_t&lt;V&gt;</a>&gt;::rank == 1;</div>
 <div class="line">    <span class="keyword">requires</span> <a class="code hl_concept" href="conceptmbs_1_1real.html">real&lt;element_t&lt;V&gt;</a>&gt;;</div>
-<div class="line">    { <a class="code hl_function" href="group__meatballs__views.html#ga796a61a86a63b0e0790bd081f6e9bb29">mbs::size</a>(v) } -&gt; std::convertible_to&lt;std::ptrdiff_t&gt;;</div>
-<div class="line">    { <a class="code hl_function" href="group__meatballs__views.html#ga5ba58265ac6128d16393c8f4447e873c">mbs::stride</a>(v) } -&gt; std::convertible_to&lt;std::ptrdiff_t&gt;;</div>
-<div class="line">    { <a class="code hl_function" href="group__meatballs__views.html#gac495ec5d77f9875f180115b904029139">mbs::data</a>(v) } -&gt; std::same_as&lt;element_t&lt;V&gt;*&gt;;</div>
+<div class="line">    { <a class="code hl_function" href="group__meatballs__size.html#ga796a61a86a63b0e0790bd081f6e9bb29">mbs::size</a>(v) } -&gt; std::convertible_to&lt;std::ptrdiff_t&gt;;</div>
+<div class="line">    { <a class="code hl_function" href="group__meatballs__stride.html#ga5ba58265ac6128d16393c8f4447e873c">mbs::stride</a>(v) } -&gt; std::convertible_to&lt;std::ptrdiff_t&gt;;</div>
+<div class="line">    { <a class="code hl_function" href="group__meatballs__data.html#gac495ec5d77f9875f180115b904029139">mbs::data</a>(v) } -&gt; std::same_as&lt;element_t&lt;V&gt;*&gt;;</div>
 <div class="line">  }</div>
-<div class="ttc" id="aconceptmbs_1_1real_html"><div class="ttname"><a href="conceptmbs_1_1real.html">mbs::real</a></div><div class="ttdoc">An element type of the routines, float or double, possibly const.</div><div class="ttdef"><b>Definition</b> concepts.hpp:58</div></div>
-<div class="ttc" id="aconceptmbs_1_1strided__vector_html"><div class="ttname"><a href="conceptmbs_1_1strided__vector.html">mbs::strided_vector</a></div><div class="ttdoc">A view of a vector of float or double with a stride.</div><div class="ttdef"><b>Definition</b> concepts.hpp:63</div></div>
-<div class="ttc" id="agroup__meatballs__views_html_ga5ba58265ac6128d16393c8f4447e873c"><div class="ttname"><a href="group__meatballs__views.html#ga5ba58265ac6128d16393c8f4447e873c">mbs::stride</a></div><div class="ttdeci">constexpr std::ptrdiff_t stride(V const &amp;v, int d=0)</div><div class="ttdoc">Distance in elements between two neighbors of a view along the dimension d.</div><div class="ttdef"><b>Definition</b> concepts.hpp:48</div></div>
-<div class="ttc" id="agroup__meatballs__views_html_ga796a61a86a63b0e0790bd081f6e9bb29"><div class="ttname"><a href="group__meatballs__views.html#ga796a61a86a63b0e0790bd081f6e9bb29">mbs::size</a></div><div class="ttdeci">constexpr std::ptrdiff_t size(V const &amp;v, int d=0)</div><div class="ttdoc">Number of elements of a view along the dimension d.</div><div class="ttdef"><b>Definition</b> concepts.hpp:42</div></div>
-<div class="ttc" id="agroup__meatballs__views_html_gac495ec5d77f9875f180115b904029139"><div class="ttname"><a href="group__meatballs__views.html#gac495ec5d77f9875f180115b904029139">mbs::data</a></div><div class="ttdeci">constexpr auto data(V const &amp;v)</div><div class="ttdoc">Address of the element of index 0 of a view.</div><div class="ttdef"><b>Definition</b> concepts.hpp:54</div></div>
-<div class="ttc" id="astructmbs_1_1view__traits_html"><div class="ttname"><a href="structmbs_1_1view__traits.html">mbs::view_traits</a></div><div class="ttdoc">Access to the extents, the strides, and the data of a view type.</div><div class="ttdef"><b>Definition</b> concepts.hpp:33</div></div>
-</div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A view of a vector of <span class="tt">float</span> or <span class="tt">double</span> with a stride. </p>
-</div></div><!-- contents -->
+<div class="ttc" id="aconceptmbs_1_1real_html"><div class="ttname"><a href="conceptmbs_1_1real.html">mbs::real</a></div><div class="ttdoc">An element type accepted by the routines: float or double, possibly const.</div><div class="ttdef"><b>Definition</b> concepts.hpp:207</div></div>
+<div class="ttc" id="aconceptmbs_1_1strided__vector_html"><div class="ttname"><a href="conceptmbs_1_1strided__vector.html">mbs::strided_vector</a></div><div class="ttdoc">A view of a vector of float or double with a stride.</div><div class="ttdef"><b>Definition</b> concepts.hpp:212</div></div>
+<div class="ttc" id="agroup__meatballs__data_html_gac495ec5d77f9875f180115b904029139"><div class="ttname"><a href="group__meatballs__data.html#gac495ec5d77f9875f180115b904029139">mbs::data</a></div><div class="ttdeci">constexpr auto data(V const &amp;v)</div><div class="ttdef"><b>Definition</b> concepts.hpp:200</div></div>
+<div class="ttc" id="agroup__meatballs__size_html_ga796a61a86a63b0e0790bd081f6e9bb29"><div class="ttname"><a href="group__meatballs__size.html#ga796a61a86a63b0e0790bd081f6e9bb29">mbs::size</a></div><div class="ttdeci">constexpr std::ptrdiff_t size(V const &amp;v, int d=0)</div><div class="ttdef"><b>Definition</b> concepts.hpp:127</div></div>
+<div class="ttc" id="agroup__meatballs__stride_html_ga5ba58265ac6128d16393c8f4447e873c"><div class="ttname"><a href="group__meatballs__stride.html#ga5ba58265ac6128d16393c8f4447e873c">mbs::stride</a></div><div class="ttdeci">constexpr std::ptrdiff_t stride(V const &amp;v, int d=0)</div><div class="ttdef"><b>Definition</b> concepts.hpp:164</div></div>
+<div class="ttc" id="astructmbs_1_1view__traits_html"><div class="ttname"><a href="structmbs_1_1view__traits.html">mbs::view_traits</a></div><div class="ttdoc">Access to the extents, the strides, and the data of a view type.</div><div class="ttdef"><b>Definition</b> concepts.hpp:34</div></div>
+</div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -140,18 +140,81 @@ $(function(){initNavTree('group__meatballs__dot.html','',''); });
   <div class="headertitle"><div class="title">mbs::dot <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Computes the dot product of two vectors.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Computes the dot product of two vectors. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga4663d58fa296f9985e3398627ca045f6" id="r_ga4663d58fa296f9985e3398627ca045f6"><td class="memTemplParams" colspan="2">template&lt;strided_vector X, strided_vector Y&gt; </td></tr>
-<tr class="memitem:ga4663d58fa296f9985e3398627ca045f6 template"><td class="memItemLeft"><a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a> (X const &amp;x, Y const &amp;y)</td></tr>
+<tr class="memitem:ga4663d58fa296f9985e3398627ca045f6 template"><td class="memItemLeft"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a> (X const &amp;x, Y const &amp;y)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Computes the dot product of two vectors. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga4663d58fa296f9985e3398627ca045f6" name="ga4663d58fa296f9985e3398627ca045f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4663d58fa296f9985e3398627ca045f6">&#9670;&#160;</a></span>dot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X, strided_vector Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; mbs::dot </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Y const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/dot.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ x^T y = \sum_{i=0}^{n-1} x_i\, y_i. \]
+</p>
+<p>The routine performs \(2n\) operations.</p>
+<p>A contiguous vector of \(2^{15}\) elements or more is summed in 64 blocks whose partial sums are added in block order. The result does not depend on the number of threads. Each sum is computed in a different order than in the reference BLAS and can be rounded differently.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X, str<span class="keywordtype">id</span>ed_vector Y&gt;</div>
+<div class="line">  <a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> <a class="code hl_function" href="#ga4663d58fa296f9985e3398627ca045f6">dot</a>(X <span class="keyword">const</span>&amp; x, Y <span class="keyword">const</span>&amp; y);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__dot_html_ga4663d58fa296f9985e3398627ca045f6"><div class="ttname"><a href="#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a></div><div class="ttdeci">value_t&lt; X &gt; dot(X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> dot.hpp:57</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>, <span class="tt">y</span>: vectors to multiply, of the same size.</li>
+</ul>
+<h3 class="groupheader">Return value </h3>
+<p>\(\sum_i x_i\,y_i\), or zero for empty vectors.</p>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d1/dcc/group__dot.html">Netlib: dot</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3}, y = {4, 5, 6};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span>        d = <a class="code hl_function" href="#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a>(std::span(x), std::span(y));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d = &quot;</span> &lt;&lt; d &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

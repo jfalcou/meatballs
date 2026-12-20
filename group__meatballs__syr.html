@@ -140,18 +140,96 @@ $(function(){initNavTree('group__meatballs__syr.html','',''); });
   <div class="headertitle"><div class="title">mbs::syr <div class="ingroups"><a class="el" href="group__meatballs__level2.html">BLAS level 2</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Adds a symmetric rank-one update to a symmetric matrix.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Performs a rank-one update of a symmetric matrix. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga250b5da8da6ddbd01e82e2a4024a49ed" id="r_ga250b5da8da6ddbd01e82e2a4024a49ed"><td class="memTemplParams" colspan="2">template&lt;strided_vector X, typename S, <a class="el" href="group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> P&gt; </td></tr>
-<tr class="memitem:ga250b5da8da6ddbd01e82e2a4024a49ed template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed.html#ga250b5da8da6ddbd01e82e2a4024a49ed">mbs::syr</a> (<a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; alpha, X const &amp;x, <a class="el" href="structmbs_1_1triangle.html">triangle</a>&lt; S, P &gt; const &amp;a)</td></tr>
+<tr class="memitem:ga250b5da8da6ddbd01e82e2a4024a49ed" id="r_ga250b5da8da6ddbd01e82e2a4024a49ed"><td class="memTemplParams" colspan="2">template&lt;strided_vector X, typename S, <a class="el" href="group__meatballs__views.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> P&gt; </td></tr>
+<tr class="memitem:ga250b5da8da6ddbd01e82e2a4024a49ed template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga250b5da8da6ddbd01e82e2a4024a49ed">mbs::syr</a> (<a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; alpha, X const &amp;x, <a class="el" href="structmbs_1_1triangle.html">triangle</a>&lt; S, P &gt; const &amp;a)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Adds a symmetric rank-one update to a symmetric matrix. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga250b5da8da6ddbd01e82e2a4024a49ed" name="ga250b5da8da6ddbd01e82e2a4024a49ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga250b5da8da6ddbd01e82e2a4024a49ed">&#9670;&#160;</a></span>syr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;strided_vector X, typename S, <a class="el" href="group__meatballs__views.html#ga4729b8948413ada1ddba228fc07e4789">uplo</a> P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::syr </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmbs_1_1triangle.html">triangle</a>&lt; S, P &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level2/syr.hpp&gt;</code></p>
+<p>Computes \(A \leftarrow \alpha x x^T + A\) for the symmetric matrix \(A\) given by its triangle <span class="tt">a</span>.</p>
+<p class="formulaDsp">
+\[ a_{ij} \leftarrow a_{ij} + \alpha\, x_i\, x_j, \qquad 0 \leq j \leq i &lt; n, \]
+</p>
+<p> for <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a>. With <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a>, the indices run over \(j \geq i\).</p>
+<p>The routine updates only the n(n + 1)/2 elements of the triangle that <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a> or <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a> selects in an n-by-n matrix view, and leaves the elements outside it unchanged.</p>
+<p>When <span class="tt">alpha</span> is zero, the routine reads neither <span class="tt">x</span> nor <span class="tt">a</span>.</p>
+<p>The routine performs \(n(n + 1)\) operations, one fused multiply-add per element of the triangle.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;str<span class="keywordtype">id</span>ed_vector X, <span class="keyword">typename</span> S, uplo P&gt;</div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="#ga250b5da8da6ddbd01e82e2a4024a49ed">syr</a>(<a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> alpha, X <span class="keyword">const</span>&amp; x, <a class="code hl_struct" href="structmbs_1_1triangle.html">triangle&lt;S, P&gt;</a> <span class="keyword">const</span>&amp; a);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__syr_html_ga250b5da8da6ddbd01e82e2a4024a49ed"><div class="ttname"><a href="#ga250b5da8da6ddbd01e82e2a4024a49ed">mbs::syr</a></div><div class="ttdeci">void syr(value_t&lt; X &gt; alpha, X const &amp;x, triangle&lt; S, P &gt; const &amp;a)</div><div class="ttdef"><b>Definition</b> syr.hpp:62</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+<div class="ttc" id="astructmbs_1_1triangle_html"><div class="ttname"><a href="structmbs_1_1triangle.html">mbs::triangle</a></div><div class="ttdoc">Triangle of a matrix, band, or packed view, read by a symmetric or triangular routine.</div><div class="ttdef"><b>Definition</b> views.hpp:261</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">alpha</span>: scale factor of the update.</li>
+<li><span class="tt">x</span>: update vector, with \(n\) elements.</li>
+<li><span class="tt">a</span>: triangle of the matrix to update.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/dc/d82/group__her.html">Netlib: syr</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    a(4), x = {1, 2};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Only the lower triangle is written, and a[2] stays 0</span></div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_function" href="#ga250b5da8da6ddbd01e82e2a4024a49ed">mbs::syr</a>(1., std::span(x), <a class="code hl_function" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a>(A));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A = &quot;</span> &lt;&lt; A(0, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; A(0, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;    &quot;</span> &lt;&lt; A(1, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; A(1, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:96</div></div>
+<div class="ttc" id="agroup__meatballs__lower_html_ga7758467448cdb32ed5512dccd00b2136"><div class="ttname"><a href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a></div><div class="ttdeci">constexpr auto lower(S const &amp;s) noexcept</div><div class="ttdef"><b>Definition</b> views.hpp:602</div></div>
+<div class="ttc" id="agroup__meatballs__views_html_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"><div class="ttname"><a href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a></div><div class="ttdeci">@ col_major</div><div class="ttdoc">The elements of a column are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:24</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

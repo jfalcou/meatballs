@@ -136,61 +136,77 @@ $(function(){initNavTree('group__meatballs__level2.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a>  </div>
+<a href="#groups">Components</a>  </div>
   <div class="headertitle"><div class="title">BLAS level 2 </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Routines on a matrix and vectors.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Routines on a matrix and vectors. </p>
+<p>A level 2 routine takes a matrix and up to two vectors. The argument type depends on how the matrix is stored.</p>
+<ul>
+<li>A general matrix is passed as an <a class="el" href="classmbs_1_1matrix__view.html" title="View of a rows by cols matrix of elements of type T, with a stride per dimension.">mbs::matrix_view</a>, or as any type modeling <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a>.</li>
+<li>A band matrix is passed as a view built by <a class="el" href="group__meatballs__band.html#ga6365b9e7f043c13b3a63a06e39fa4930">mbs::band</a>.</li>
+<li>A packed matrix is passed as a view built by <a class="el" href="group__meatballs__packed.html#ga0db10bf60d1d6369106ef40fd3adf289">mbs::packed</a>.</li>
+<li>A symmetric or triangular matrix is passed as the triangle selected by <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a> or <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a>. A call with a plain matrix does not compile.</li>
+</ul>
+<p>The vectors are level 1 vectors with a nonzero stride.</p>
+<p>The nonzero stride and the sizes given in each entry are preconditions, checked by <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a>.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    a = {2, 1, 0, 4}, x = {2, 5};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The lower triangle of A = [[2, 0], [1, 4]], stored by columns</span></div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__trsv.html#ga17bd13454c75e4e649b1e3ae16dd06a5">mbs::trsv</a>(<a class="code hl_function" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a>(A), std::span(x));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:96</div></div>
+<div class="ttc" id="agroup__meatballs__lower_html_ga7758467448cdb32ed5512dccd00b2136"><div class="ttname"><a href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a></div><div class="ttdeci">constexpr auto lower(S const &amp;s) noexcept</div><div class="ttdef"><b>Definition</b> views.hpp:602</div></div>
+<div class="ttc" id="agroup__meatballs__trsv_html_ga17bd13454c75e4e649b1e3ae16dd06a5"><div class="ttname"><a href="group__meatballs__trsv.html#ga17bd13454c75e4e649b1e3ae16dd06a5">mbs::trsv</a></div><div class="ttdeci">void trsv(triangle&lt; S, P, D &gt; const &amp;a, X const &amp;x)</div><div class="ttdef"><b>Definition</b> trsv.hpp:67</div></div>
+<div class="ttc" id="agroup__meatballs__views_html_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"><div class="ttname"><a href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a></div><div class="ttdeci">@ col_major</div><div class="ttdoc">The elements of a column are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:24</div></div>
+</div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
-Topics</h2></td></tr>
+Components</h2></td></tr>
 <tr class="memitem:meatballs_5Fgbmv" id="r_meatballs_5Fgbmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__gbmv.html">mbs::gbmv</a></td></tr>
-<tr class="memdesc:group__meatballs__gbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a band matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__gbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a band matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fgemv" id="r_meatballs_5Fgemv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__gemv.html">mbs::gemv</a></td></tr>
-<tr class="memdesc:group__meatballs__gemv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a general matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__gemv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a general matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fger" id="r_meatballs_5Fger"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__ger.html">mbs::ger</a></td></tr>
 <tr class="memdesc:group__meatballs__ger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the outer product of two vectors to a general matrix. <br /></td></tr>
 <tr class="memitem:meatballs_5Fsbmv" id="r_meatballs_5Fsbmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__sbmv.html">mbs::sbmv</a></td></tr>
-<tr class="memdesc:group__meatballs__sbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a symmetric band matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__sbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a symmetric band matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fspmv" id="r_meatballs_5Fspmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__spmv.html">mbs::spmv</a></td></tr>
-<tr class="memdesc:group__meatballs__spmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a symmetric packed matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__spmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a symmetric packed matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fspr" id="r_meatballs_5Fspr"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__spr.html">mbs::spr</a></td></tr>
-<tr class="memdesc:group__meatballs__spr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a symmetric rank-one update to a symmetric packed matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__spr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a rank-one update of a symmetric packed matrix. <br /></td></tr>
 <tr class="memitem:meatballs_5Fspr2" id="r_meatballs_5Fspr2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__spr2.html">mbs::spr2</a></td></tr>
-<tr class="memdesc:group__meatballs__spr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a symmetric rank-two update to a symmetric packed matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__spr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a rank-two update of a symmetric packed matrix. <br /></td></tr>
 <tr class="memitem:meatballs_5Fsymv" id="r_meatballs_5Fsymv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__symv.html">mbs::symv</a></td></tr>
-<tr class="memdesc:group__meatballs__symv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a symmetric matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__symv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a symmetric matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Fsyr" id="r_meatballs_5Fsyr"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__syr.html">mbs::syr</a></td></tr>
-<tr class="memdesc:group__meatballs__syr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a symmetric rank-one update to a symmetric matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__syr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a rank-one update of a symmetric matrix. <br /></td></tr>
 <tr class="memitem:meatballs_5Fsyr2" id="r_meatballs_5Fsyr2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__syr2.html">mbs::syr2</a></td></tr>
-<tr class="memdesc:group__meatballs__syr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a symmetric rank-two update to a symmetric matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__syr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a rank-two update of a symmetric matrix. <br /></td></tr>
 <tr class="memitem:meatballs_5Ftbmv" id="r_meatballs_5Ftbmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__tbmv.html">mbs::tbmv</a></td></tr>
-<tr class="memdesc:group__meatballs__tbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a triangular band matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__tbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a triangular band matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Ftbsv" id="r_meatballs_5Ftbsv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__tbsv.html">mbs::tbsv</a></td></tr>
 <tr class="memdesc:group__meatballs__tbsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves a triangular band system of linear equations. <br /></td></tr>
 <tr class="memitem:meatballs_5Ftpmv" id="r_meatballs_5Ftpmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__tpmv.html">mbs::tpmv</a></td></tr>
-<tr class="memdesc:group__meatballs__tpmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a triangular packed matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__tpmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a triangular packed matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Ftpsv" id="r_meatballs_5Ftpsv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__tpsv.html">mbs::tpsv</a></td></tr>
 <tr class="memdesc:group__meatballs__tpsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves a triangular packed system of linear equations. <br /></td></tr>
 <tr class="memitem:meatballs_5Ftrmv" id="r_meatballs_5Ftrmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__trmv.html">mbs::trmv</a></td></tr>
-<tr class="memdesc:group__meatballs__trmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a vector by a triangular matrix. <br /></td></tr>
+<tr class="memdesc:group__meatballs__trmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a triangular matrix by a vector. <br /></td></tr>
 <tr class="memitem:meatballs_5Ftrsv" id="r_meatballs_5Ftrsv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__trsv.html">mbs::trsv</a></td></tr>
 <tr class="memdesc:group__meatballs__trsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves a triangular system of linear equations. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Routines on a matrix and vectors. </p>
-<p>A level 2 routine takes a general matrix as a view that models <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a>, and a band or packed matrix as the view <a class="el" href="group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930.html#ga6365b9e7f043c13b3a63a06e39fa4930" title="The band view of a rows by cols matrix with kl lower and ku upper diagonals.">mbs::band</a> or <a class="el" href="group__meatballs__views.html#ga0db10bf60d1d6369106ef40fd3adf289" title="The packed view of the triangle of an n by n matrix stored at data.">mbs::packed</a> builds. A symmetric or triangular routine takes the triangle that <a class="el" href="group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136" title="The lower triangle of a matrix, band, or packed view.">mbs::lower</a> or <a class="el" href="group__meatballs__views.html#gaaeef370c56c6bbe4566e3d7a9e9568ad" title="The upper triangle of a matrix, band, or packed view.">mbs::upper</a> designates, and refuses a plain matrix at compile time.</p>
-<p>The vectors of a level 2 routine have a nonzero stride. This condition and the sizes an entry states are preconditions, which <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a> checks.</p>
-<div class="fragment"><div class="line">std::vector&lt;double&gt; a = {2, 1, 0, 4}, x = {2, 5};</div>
-<div class="line"><a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
-<div class="line"><a class="code hl_function" href="group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5.html#ga17bd13454c75e4e649b1e3ae16dd06a5">mbs::trsv</a>(<a class="code hl_function" href="group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a>(A), std::span(x));</div>
-<div class="ttc" id="aclassmbs_1_1matrix__view_html"><div class="ttname"><a href="classmbs_1_1matrix__view.html">mbs::matrix_view</a></div><div class="ttdoc">View of a rows by cols matrix of elements of type T, with a stride per dimension.</div><div class="ttdef"><b>Definition</b> views.hpp:92</div></div>
-<div class="ttc" id="agroup__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_html_ga17bd13454c75e4e649b1e3ae16dd06a5"><div class="ttname"><a href="group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5.html#ga17bd13454c75e4e649b1e3ae16dd06a5">mbs::trsv</a></div><div class="ttdeci">void trsv(triangle&lt; S, P, D &gt; const &amp;a, X const &amp;x)</div><div class="ttdef"><b>Definition</b> trsv.hpp:55</div></div>
-<div class="ttc" id="agroup__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_html_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"><div class="ttname"><a href="group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a></div><div class="ttdeci">@ col_major</div><div class="ttdoc">The elements of a column are contiguous.</div><div class="ttdef"><b>Definition</b> views.hpp:24</div></div>
-<div class="ttc" id="agroup__meatballs__views_html_ga7758467448cdb32ed5512dccd00b2136"><div class="ttname"><a href="group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a></div><div class="ttdeci">constexpr auto lower(S const &amp;s) noexcept</div><div class="ttdoc">The lower triangle of a matrix, band, or packed view.</div><div class="ttdef"><b>Definition</b> views.hpp:371</div></div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

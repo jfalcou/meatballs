@@ -1,0 +1,5 @@
+var searchData=
+[
+  ['subprograms_0',['Basic Linear Algebra Subprograms',['../math_background.html#autotoc_md10',1,'']]],
+  ['supported_20compilers_1',['Supported Compilers',['../index.html#autotoc_md5',1,'']]]
+];

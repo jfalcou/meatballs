@@ -2,36 +2,33 @@
 \hypertarget{group__meatballs__scal}{}\label{group__meatballs__scal}\index{mbs::scal@{mbs::scal}}
 
 
-Multiplies a vector by a scalar.  
-
+\doxysubsubsection{Detailed Description}
+Multiplies a vector by a scalar. 
 
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x) noexcept
+{\footnotesize template$<$writable\+\_\+vector X$>$ }\\void \doxymbox{\hyperlink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal}} (\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ alpha, X const \&x) noexcept
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Multiplies a vector by a scalar. 
-
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__scal_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}\index{mbs::scal@{mbs::scal}!scal@{scal}}
+\Hypertarget{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab}\index{mbs::scal@{mbs::scal}!scal@{scal}}
 \index{scal@{scal}!mbs::scal@{mbs::scal}}
 \doxysubsubsubsection{\texorpdfstring{scal()}{scal()}}
-{\footnotesize\ttfamily \label{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab} 
+{\footnotesize\ttfamily \label{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab} 
 template$<$writable\+\_\+vector X$>$ \\
-void mbs::\+scal (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$}]{alpha}{, }\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+void mbs::\+scal (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$}]{alpha}{, }\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
 
 
 
 {\ttfamily \+\#include $<$meatballs/\+level1/\+scal.\+hpp$>$}
 
-Computes $x \leftarrow \alpha x$.
+\[ x_i \leftarrow \alpha\, x_i, \qquad i = 0, \ldots, n-1. \]
+
+The routine performs $n$ operations.
 
 \doxysubsubsubsection*{Header file }
 
@@ -48,7 +45,7 @@ Computes $x \leftarrow \alpha x$.
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
 \DoxyCodeLine{\{}
-\DoxyCodeLine{\ \ \textcolor{keyword}{template}<writable\_vector\ X>\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{scal}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<writable\_vector\ X>\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab}{scal}}(\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ alpha,\ X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
 \DoxyCodeLine{\}}
 
 \end{DoxyCode}
@@ -62,25 +59,31 @@ Computes $x \leftarrow \alpha x$.
 \item {\ttfamily x}:\+ vector to scale.
 \end{DoxyItemize}
 
+\doxysubsubsubsection*{External references }
+
+
+\begin{DoxyItemize}
+\item \href{https://www.netlib.org/lapack/explore-html/d2/de8/group__scal.html}{\texttt{Netlib:\+ scal}}
+\end{DoxyItemize}
+
 \doxysubsubsubsection*{Example }
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Scale\ every\ second\ element\ of\ a\ vector"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 2,\ 3,\ 4,\ 5\};}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ A\ stride\ of\ 2\ selects\ the\ elements\ 0,\ 2,\ and\ 4}}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{mbs::scal}}(10.,\ \doxymbox{\hyperlink{classmbs_1_1vector__view}{mbs::vector\_view}}(x.data(),\ 3,\ 2));}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab}{mbs::scal}}(10.,\ \doxymbox{\hyperlink{classmbs_1_1vector__view}{mbs::vector\_view}}(x.data(),\ 3,\ 2));}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ TTS\_EQUAL(x,\ (std::vector<double>\ \{10,\ 2,\ 30,\ 4,\ 50\}));}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}x\ =\ "{}}\ <<\ x[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ x[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ x[\ 2\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ x[\ 3\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ x[\ 4\ ]}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

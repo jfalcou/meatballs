@@ -140,18 +140,94 @@ $(function(){initNavTree('group__meatballs__rot.html','',''); });
   <div class="headertitle"><div class="title">mbs::rot <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Applies a plane rotation to two vectors.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Applies a plane rotation to two vectors. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga31848e819d19fb23ce731c32224f8457" id="r_ga31848e819d19fb23ce731c32224f8457"><td class="memTemplParams" colspan="2">template&lt;writable_vector X, writable_vector Y&gt; </td></tr>
-<tr class="memitem:ga31848e819d19fb23ce731c32224f8457 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rot_ga31848e819d19fb23ce731c32224f8457.html#ga31848e819d19fb23ce731c32224f8457">mbs::rot</a> (X const &amp;x, Y const &amp;y, <a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; c, <a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; s)</td></tr>
+<tr class="memitem:ga31848e819d19fb23ce731c32224f8457 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga31848e819d19fb23ce731c32224f8457">mbs::rot</a> (X const &amp;x, Y const &amp;y, <a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; c, <a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; s)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Applies a plane rotation to two vectors. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga31848e819d19fb23ce731c32224f8457" name="ga31848e819d19fb23ce731c32224f8457"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31848e819d19fb23ce731c32224f8457">&#9670;&#160;</a></span>rot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;writable_vector X, writable_vector Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::rot </td>
+          <td>(</td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Y const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/rot.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ \begin{pmatrix} x_i \\ y_i \end{pmatrix} \leftarrow \begin{pmatrix} c &amp; s \\ -s &amp; c
+    \end{pmatrix} \begin{pmatrix} x_i \\ y_i \end{pmatrix}, \qquad i = 0, \ldots, n-1. \]
+</p>
+<p>Both new values of a pair are computed from its old values.</p>
+<p>The routine performs \(6n\) operations.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;writable_vector X, writable_vector Y&gt;</div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="#ga31848e819d19fb23ce731c32224f8457">rot</a>(X <span class="keyword">const</span>&amp; x, Y <span class="keyword">const</span>&amp; y, <a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> c, <a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> s);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__rot_html_ga31848e819d19fb23ce731c32224f8457"><div class="ttname"><a href="#ga31848e819d19fb23ce731c32224f8457">mbs::rot</a></div><div class="ttdeci">void rot(X const &amp;x, Y const &amp;y, value_t&lt; X &gt; c, value_t&lt; X &gt; s)</div><div class="ttdef"><b>Definition</b> rot.hpp:55</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">x</span>, <span class="tt">y</span>: vectors to rotate, of the same size.</li>
+<li><span class="tt">c</span>: cosine of the rotation.</li>
+<li><span class="tt">s</span>: sine of the rotation.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d1/d45/group__rot.html">Netlib: rot</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 0}, y = {0, 1};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// With c = 0 and s = 1, x is replaced by y and y by -x</span></div>
+<div class="line">  <a class="code hl_function" href="#ga31848e819d19fb23ce731c32224f8457">mbs::rot</a>(std::span(x), std::span(y), 0., 1.);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

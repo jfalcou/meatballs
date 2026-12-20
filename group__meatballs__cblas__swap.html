@@ -138,19 +138,64 @@ $(function(){initNavTree('group__meatballs__cblas__swap.html','',''); });
   <div class="headertitle"><div class="title">mbs::cblas::sswap, mbs::cblas::dswap <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>CBLAS form of <a class="el" href="group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a>.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
-<tr class="memitem:gafc24685cb0877977d840fe657f214210" id="r_gafc24685cb0877977d840fe657f214210"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__swap_gafc24685cb0877977d840fe657f214210.html#gafc24685cb0877977d840fe657f214210">mbs::cblas::sswap</a> (int n, float *x, int incx, float *y, int incy) noexcept</td></tr>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__swap.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a>. </p>
+<p><span class="tt"><a class="el" href="#gafc24685cb0877977d840fe657f214210">sswap</a></span> and <span class="tt"><a class="el" href="#gad03fc8d6e413190c0eb9561e7764d84c" title="Overload for double.">dswap</a></span> take the arguments of <span class="tt">cblas_sswap</span> and <span class="tt">cblas_dswap</span> and call <a class="el" href="group__meatballs__swap.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a> on the views these arguments describe. </p>
+</div><table class="memberdecls">
+<tr class="memitem:gafc24685cb0877977d840fe657f214210" id="r_gafc24685cb0877977d840fe657f214210"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafc24685cb0877977d840fe657f214210">mbs::cblas::sswap</a> (int n, float *x, int incx, float *y, int incy) noexcept</td></tr>
 <tr class="memitem:gad03fc8d6e413190c0eb9561e7764d84c" id="r_gad03fc8d6e413190c0eb9561e7764d84c"><td class="memItemLeft"><a id="gad03fc8d6e413190c0eb9561e7764d84c" name="gad03fc8d6e413190c0eb9561e7764d84c"></a>
 void&#160;</td><td class="memItemRight"><b>mbs::cblas::dswap</b> (int n, double *x, int incx, double *y, int incy) noexcept</td></tr>
-<tr class="memdesc:gad03fc8d6e413190c0eb9561e7764d84c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Form on <span class="tt">double</span>. <br /></td></tr>
+<tr class="memdesc:gad03fc8d6e413190c0eb9561e7764d84c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload for <span class="tt">double</span>. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a>. </p>
-<p><span class="tt"><a class="el" href="group__meatballs__cblas__swap_gafc24685cb0877977d840fe657f214210.html#gafc24685cb0877977d840fe657f214210">sswap</a></span> and <span class="tt"><a class="el" href="#gad03fc8d6e413190c0eb9561e7764d84c" title="Form on double.">dswap</a></span> take the arguments of <span class="tt">cblas_sswap</span> and <span class="tt">cblas_dswap</span>, and call <a class="el" href="group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a> on the views they describe. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gafc24685cb0877977d840fe657f214210" name="gafc24685cb0877977d840fe657f214210"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafc24685cb0877977d840fe657f214210">&#9670;&#160;</a></span>sswap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::cblas::sswap </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+<p>Overload for <span class="tt">float</span>. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

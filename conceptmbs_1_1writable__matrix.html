@@ -139,18 +139,15 @@ $(function(){initNavTree('conceptmbs_1_1writable__matrix.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>An <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a> whose elements can be written.  
-<a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/concepts.hpp&gt;</code></p>
-<h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>An <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a> whose elements can be written. </p>
+</div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> M&gt;</div>
 <div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptmbs_1_1writable__matrix.html">writable_matrix</a> = <a class="code hl_concept" href="conceptmbs_1_1strided__matrix.html">strided_matrix&lt;M&gt;</a> &amp;&amp; !std::is_const_v&lt;element_t&lt;M&gt;&gt;</div>
-<div class="ttc" id="aconceptmbs_1_1strided__matrix_html"><div class="ttname"><a href="conceptmbs_1_1strided__matrix.html">mbs::strided_matrix</a></div><div class="ttdoc">A view of a matrix of float or double with a stride per dimension.</div><div class="ttdef"><b>Definition</b> concepts.hpp:73</div></div>
-<div class="ttc" id="aconceptmbs_1_1writable__matrix_html"><div class="ttname"><a href="conceptmbs_1_1writable__matrix.html">mbs::writable_matrix</a></div><div class="ttdoc">An mbs::strided_matrix whose elements can be written.</div><div class="ttdef"><b>Definition</b> concepts.hpp:87</div></div>
-</div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>An <a class="el" href="conceptmbs_1_1strided__matrix.html" title="A view of a matrix of float or double with a stride per dimension.">mbs::strided_matrix</a> whose elements can be written. </p>
-</div></div><!-- contents -->
+<div class="ttc" id="aconceptmbs_1_1strided__matrix_html"><div class="ttname"><a href="conceptmbs_1_1strided__matrix.html">mbs::strided_matrix</a></div><div class="ttdoc">A view of a matrix of float or double with a stride per dimension.</div><div class="ttdef"><b>Definition</b> concepts.hpp:222</div></div>
+<div class="ttc" id="aconceptmbs_1_1writable__matrix_html"><div class="ttname"><a href="conceptmbs_1_1writable__matrix.html">mbs::writable_matrix</a></div><div class="ttdoc">An mbs::strided_matrix whose elements can be written.</div><div class="ttdef"><b>Definition</b> concepts.hpp:236</div></div>
+</div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

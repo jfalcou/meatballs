@@ -2,132 +2,141 @@
 \hypertarget{group__meatballs__cblas}{}\label{group__meatballs__cblas}\index{CBLAS interface@{CBLAS interface}}
 
 
-Functions with the argument lists of the CBLAS reference.  
+\doxysubsection{Detailed Description}
+Functions with the argument lists of the reference CBLAS. 
+
+Each {\ttfamily \doxylink{namespacembs_1_1cblas}{mbs::\+cblas}} function has the name of a \href{https://www.netlib.org/blas/}{\texttt{CBLAS}} function without its {\ttfamily cblas\+\_\+} prefix. It takes the same arguments and calls the corresponding C++ routine. A negative increment {\ttfamily inc} is interpreted as in CBLAS:\+ element {\ttfamily i} of a vector of size {\ttfamily n} is then at {\ttfamily x\+[(n -\/ 1 -\/ i) \texorpdfstring{$\ast$}{*} \texorpdfstring{$\vert$}{|}inc\texorpdfstring{$\vert$}{|}]\+}, while an \doxylink{classmbs_1_1vector__view}{mbs::\+vector\+\_\+view} with a negative stride has its element 0 at {\ttfamily \doxylink{group__meatballs__data_gac495ec5d77f9875f180115b904029139}{data()}}. The enumerators have the same values as in CBLAS.
+
+\doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME} checks the arguments for which the reference calls {\ttfamily xerbla}. Apart from these checks, a function returns what the reference BLAS of LAPACK 3.\+10 and later returns, up to the rounding of the sums.
 
 
-\doxysubsubsection*{Topics}
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{keyword}{using\ }enum\ \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}{mbs::cblas::order}};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{using\ }enum\ \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}{mbs::cblas::transpose}};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{group__meatballs__cblas__gemv_gaec0440cbad9c54b92b04c6cf0a77b48c}{mbs::cblas::dgemv}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::vector<double>\ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\},\ x\ =\ \{1,\ 1,\ 1\},\ y(2);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ cblas\_dgemv\ arguments:\ y\ =\ A\ x,\ with\ A\ of\ 2\ rows\ and\ 3\ columns\ stored\ by\ rows}}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__cblas__gemv_gaec0440cbad9c54b92b04c6cf0a77b48c}{dgemv}}(row\_major,\ no\_trans,\ 2,\ 3,\ 1.,\ a.data(),\ 3,\ x.data(),\ 1,\ 0.,\ y.data(),\ 1);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}y\ =\ "{}}\ <<\ y[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+\doxysubsubsection*{Components}
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{group__meatballs__cblas__dsdot}{mbs::\+cblas::\+dsdot}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303_gab27a6f7330339afe49ae22abf8348303}{mbs::\+dsdot}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303}{mbs::\+dsdot}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__iamax}{mbs::\+cblas::\+isamax, mbs::\+cblas::\+idamax}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a_gaec6f420392bec52f9fba74ca055a779a}{mbs::\+iamax}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a}{mbs::\+iamax}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__asum}{mbs::\+cblas::\+sasum, mbs::\+cblas::\+dasum}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea_ga2d614cad1e6415bdd871c74074ebcaea}{mbs::\+asum}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea}{mbs::\+asum}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__axpy}{mbs::\+cblas::\+saxpy, mbs::\+cblas::\+daxpy}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2_ga2cb066cf575e752534d93b55167339b2}{mbs::\+axpy}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2}{mbs::\+axpy}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__copy}{mbs::\+cblas::\+scopy, mbs::\+cblas::\+dcopy}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42_ga3239f95306a900a457e9a8531cc54a42}{mbs::\+copy}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42}{mbs::\+copy}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__dot}{mbs::\+cblas::\+sdot, mbs::\+cblas::\+ddot}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6_ga4663d58fa296f9985e3398627ca045f6}{mbs::\+dot}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6}{mbs::\+dot}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__gbmv}{mbs::\+cblas::\+sgbmv, mbs::\+cblas::\+dgbmv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__gbmv_gae7b3dd2c1031fad8344c0308140a5195_gae7b3dd2c1031fad8344c0308140a5195}{mbs::\+gbmv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__gbmv_gae7b3dd2c1031fad8344c0308140a5195}{mbs::\+gbmv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__gemm}{mbs::\+cblas::\+sgemm, mbs::\+cblas::\+dgemm}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80_ga859b016b3bc545336133b57bf9e52c80}{mbs::\+gemm}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80}{mbs::\+gemm}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__gemv}{mbs::\+cblas::\+sgemv, mbs::\+cblas::\+dgemv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c_ga5a228d28fd7fde79eb0e20536480093c}{mbs::\+gemv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c}{mbs::\+gemv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__ger}{mbs::\+cblas::\+sger, mbs::\+cblas::\+dger}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030_ga8160c036a2e048e2bd9425e26ab8b030}{mbs::\+ger}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030}{mbs::\+ger}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__nrm2}{mbs::\+cblas::\+snrm2, mbs::\+cblas::\+dnrm2}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{mbs::\+nrm2}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef}{mbs::\+nrm2}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__rot}{mbs::\+cblas::\+srot, mbs::\+cblas::\+drot}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rot_ga31848e819d19fb23ce731c32224f8457_ga31848e819d19fb23ce731c32224f8457}{mbs::\+rot}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rot_ga31848e819d19fb23ce731c32224f8457}{mbs::\+rot}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__rotg}{mbs::\+cblas::\+srotg, mbs::\+cblas::\+drotg}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rotg_ga244c43ecf86cbb7463c21306f5429c61_ga244c43ecf86cbb7463c21306f5429c61}{mbs::\+rotg}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rotg_ga244c43ecf86cbb7463c21306f5429c61}{mbs::\+rotg}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__rotm}{mbs::\+cblas::\+srotm, mbs::\+cblas::\+drotm}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325_ga8c5282695c5fe712583ad618ab441325}{mbs::\+rotm}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325}{mbs::\+rotm}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__rotmg}{mbs::\+cblas::\+srotmg, mbs::\+cblas::\+drotmg}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b_ga2961d09ea414a8f3301da82acc4b9c1b}{mbs::\+rotmg}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b}{mbs::\+rotmg}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__sbmv}{mbs::\+cblas::\+ssbmv, mbs::\+cblas::\+dsbmv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2_ga5195ecba90b3e1a8ce085d0a268aeaf2}{mbs::\+sbmv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2}{mbs::\+sbmv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__scal}{mbs::\+cblas::\+sscal, mbs::\+cblas::\+dscal}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab}{mbs::\+scal}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__spmv}{mbs::\+cblas::\+sspmv, mbs::\+cblas::\+dspmv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e_gaa29bee650cbd798373b1e2bc2011b99e}{mbs::\+spmv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e}{mbs::\+spmv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__spr}{mbs::\+cblas::\+sspr, mbs::\+cblas::\+dspr}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6_gafb151af2ef6f395e4e8551beca73b5b6}{mbs::\+spr}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6}{mbs::\+spr}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__spr2}{mbs::\+cblas::\+sspr2, mbs::\+cblas::\+dspr2}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__spr2_gad9c2b9fe4da525fb31beece7592e343a_gad9c2b9fe4da525fb31beece7592e343a}{mbs::\+spr2}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__spr2_gad9c2b9fe4da525fb31beece7592e343a}{mbs::\+spr2}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__swap}{mbs::\+cblas::\+sswap, mbs::\+cblas::\+dswap}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96_ga1da5d314bb2bf5772b5111fc51879b96}{mbs::\+swap}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96}{mbs::\+swap}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__symm}{mbs::\+cblas::\+ssymm, mbs::\+cblas::\+dsymm}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98_ga09d715ad8c7b178e84939173c8819d98}{mbs::\+symm}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98}{mbs::\+symm}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__symv}{mbs::\+cblas::\+ssymv, mbs::\+cblas::\+dsymv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}{mbs::\+symv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d}{mbs::\+symv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__syr}{mbs::\+cblas::\+ssyr, mbs::\+cblas::\+dsyr}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed_ga250b5da8da6ddbd01e82e2a4024a49ed}{mbs::\+syr}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed}{mbs::\+syr}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__syr2}{mbs::\+cblas::\+ssyr2, mbs::\+cblas::\+dsyr2}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syr2_ga8aabfefed83a33143ebce3665e897207_ga8aabfefed83a33143ebce3665e897207}{mbs::\+syr2}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syr2_ga8aabfefed83a33143ebce3665e897207}{mbs::\+syr2}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__syr2k}{mbs::\+cblas::\+ssyr2k, mbs::\+cblas::\+dsyr2k}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd_ga51c126818e626418bdf532da041ba4dd}{mbs::\+syr2k}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd}{mbs::\+syr2k}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__syrk}{mbs::\+cblas::\+ssyrk, mbs::\+cblas::\+dsyrk}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::\+syrk}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::\+syrk}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__tbmv}{mbs::\+cblas::\+stbmv, mbs::\+cblas::\+dtbmv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472_ga22df8f120058c5bc4eaeb5b7fde57472}{mbs::\+tbmv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472}{mbs::\+tbmv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__tbsv}{mbs::\+cblas::\+stbsv, mbs::\+cblas::\+dtbsv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tbsv_gabc5444639ee31cdcc2715ff732a9a8e1_gabc5444639ee31cdcc2715ff732a9a8e1}{mbs::\+tbsv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tbsv_gabc5444639ee31cdcc2715ff732a9a8e1}{mbs::\+tbsv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__tpmv}{mbs::\+cblas::\+stpmv, mbs::\+cblas::\+dtpmv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tpmv_ga31ade75bce4a6da4c7a4667f0c23d5c9_ga31ade75bce4a6da4c7a4667f0c23d5c9}{mbs::\+tpmv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tpmv_ga31ade75bce4a6da4c7a4667f0c23d5c9}{mbs::\+tpmv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__tpsv}{mbs::\+cblas::\+stpsv, mbs::\+cblas::\+dtpsv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971_ga54557887860933953db8a5220dfe7971}{mbs::\+tpsv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971}{mbs::\+tpsv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__trmm}{mbs::\+cblas::\+strmm, mbs::\+cblas::\+dtrmm}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{mbs::\+trmm}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7}{mbs::\+trmm}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__trmv}{mbs::\+cblas::\+strmv, mbs::\+cblas::\+dtrmv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d_ga91b1c00d3ba7ca7c457a6bf2024d392d}{mbs::\+trmv}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d}{mbs::\+trmv}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__trsm}{mbs::\+cblas::\+strsm, mbs::\+cblas::\+dtrsm}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd_ga30100c0c379bffc911e4bb8d32f5fcdd}{mbs::\+trsm}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd}{mbs::\+trsm}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{group__meatballs__cblas__trsv}{mbs::\+cblas::\+strsv, mbs::\+cblas::\+dtrsv}}
-\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::\+trsv}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em CBLAS form of \doxylink{group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5}{mbs::\+trsv}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b}{mbs::\+cblas::\+diag}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b}{mbs::\+cblas::\+diag::\+non\+\_\+unit}} = 131
-, \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552}{mbs::\+cblas::\+diag::\+unit}} = 132
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b}{mbs::\+cblas::\+diag}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b}{mbs::\+cblas::\+diag::\+non\+\_\+unit}} = 131
+, \doxymbox{\hyperlink{group__meatballs__cblas_ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552}{mbs::\+cblas::\+diag::\+unit}} = 132
  \}
 \begin{DoxyCompactList}\small\item\em Diagonal of a triangular matrix, with the values of {\ttfamily CBLAS\+\_\+\+DIAG}. \end{DoxyCompactList}\item 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{mbs::\+cblas::\+order}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::\+cblas::\+order::\+row\+\_\+major}} = 101
-, \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704}{mbs::\+cblas::\+order::\+col\+\_\+major}} = 102
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}{mbs::\+cblas::\+order}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::\+cblas::\+order::\+row\+\_\+major}} = 101
+, \doxymbox{\hyperlink{group__meatballs__cblas_ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704}{mbs::\+cblas::\+order::\+col\+\_\+major}} = 102
  \}
-\begin{DoxyCompactList}\small\item\em Order of a matrix, with the values of {\ttfamily CBLAS\+\_\+\+ORDER}. \end{DoxyCompactList}\item 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4}{mbs::\+cblas::\+side}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254}{mbs::\+cblas::\+side::\+left}} = 141
-, \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d}{mbs::\+cblas::\+side::\+right}} = 142
+\begin{DoxyCompactList}\small\item\em Matrix storage order, with the values of {\ttfamily CBLAS\+\_\+\+ORDER}. \end{DoxyCompactList}\item 
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4}{mbs::\+cblas::\+side}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254}{mbs::\+cblas::\+side::\+left}} = 141
+, \doxymbox{\hyperlink{group__meatballs__cblas_ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d}{mbs::\+cblas::\+side::\+right}} = 142
  \}
 \begin{DoxyCompactList}\small\item\em Side of a symmetric or triangular matrix in a product, with the values of {\ttfamily CBLAS\+\_\+\+SIDE}. \end{DoxyCompactList}\item 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{mbs::\+cblas::\+transpose}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13}{mbs::\+cblas::\+transpose::\+no\+\_\+trans}} = 111
-, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5}{mbs::\+cblas::\+transpose::\+trans}} = 112
-, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a}{mbs::\+cblas::\+transpose::\+conj\+\_\+trans}} = 113
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}{mbs::\+cblas::\+transpose}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13}{mbs::\+cblas::\+transpose::\+no\+\_\+trans}} = 111
+, \doxymbox{\hyperlink{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5}{mbs::\+cblas::\+transpose::\+trans}} = 112
+, \doxymbox{\hyperlink{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a}{mbs::\+cblas::\+transpose::\+conj\+\_\+trans}} = 113
  \}
 \begin{DoxyCompactList}\small\item\em Operation on a matrix, with the values of {\ttfamily CBLAS\+\_\+\+TRANSPOSE}. \end{DoxyCompactList}\item 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{mbs::\+cblas::\+uplo}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+cblas::\+uplo::\+upper}} = 121
-, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a}{mbs::\+cblas::\+uplo::\+lower}} = 122
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d}{mbs::\+cblas::\+uplo}} \{ \doxymbox{\hyperlink{group__meatballs__cblas_ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a}{mbs::\+cblas::\+uplo::\+upper}} = 121
+, \doxymbox{\hyperlink{group__meatballs__cblas_ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a}{mbs::\+cblas::\+uplo::\+lower}} = 122
  \}
 \begin{DoxyCompactList}\small\item\em Triangle of a matrix, with the values of {\ttfamily CBLAS\+\_\+\+UPLO}. \end{DoxyCompactList}\end{DoxyCompactItemize}
-
-
-\doxysubsection{Detailed Description}
-Functions with the argument lists of the CBLAS reference. 
-
-The functions of {\ttfamily \doxylink{namespacembs_1_1cblas}{mbs::\+cblas}} take the arguments of the \href{https://www.netlib.org/blas/}{\texttt{CBLAS}} functions of the same name, without the {\ttfamily cblas\+\_\+} prefix, and call the routines of the C++ layer. With a negative increment {\ttfamily inc}, the element of index {\ttfamily i} of a vector of size {\ttfamily n} is at {\ttfamily x\+[(n -\/ 1 -\/ i) \texorpdfstring{$\ast$}{*} \texorpdfstring{$\vert$}{|}inc\texorpdfstring{$\vert$}{|}]\+}, as in CBLAS. The enumerations have the values of their CBLAS counterparts.
-
-A function checks with \doxylink{group__meatballs__assume}{MEATBALLS\+\_\+\+ASSUME} the arguments that the reference passes to {\ttfamily xerbla}. Outside these checks, the functions behave as the reference BLAS of LAPACK 3.\+10 and later.
-
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{std::vector<double>\ a\ =\ \{1,\ 2,\ 3,\ 4,\ 5,\ 6\},\ x\ =\ \{1,\ 1,\ 1\},\ y(2);}
-\DoxyCodeLine{\doxymbox{\hyperlink{group__meatballs__cblas__gemv_gaec0440cbad9c54b92b04c6cf0a77b48c}{mbs::cblas::dgemv}}(\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c}{mbs::cblas::order::row\_major}},\ \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13}{mbs::cblas::transpose::no\_trans}},\ 2,\ 3,\ 1.,}
-\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a.data(),\ 3,\ x.data(),\ 1,\ 0.,\ y.data(),\ 1);}
-
-\end{DoxyCode}
 
 
 \label{doc-enum-members}
 \Hypertarget{group__meatballs__cblas_doc-enum-members}
 \doxysubsection{Enumeration Type Documentation}
-\Hypertarget{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b}\index{CBLAS interface@{CBLAS interface}!diag@{diag}}
+\Hypertarget{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b}\index{CBLAS interface@{CBLAS interface}!diag@{diag}}
 \index{diag@{diag}!CBLAS interface@{CBLAS interface}}
 \doxysubsubsection{\texorpdfstring{diag}{diag}}
-{\footnotesize\ttfamily \label{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b} 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_gae0bd9239c3b383aa77f6e0a167ba568b}{mbs::\+cblas::\+diag}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b} 
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b}{mbs::\+cblas::\+diag}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -140,22 +149,22 @@ Diagonal of a triangular matrix, with the values of {\ttfamily CBLAS\+\_\+\+DIAG
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{non\_unit@{non\_unit}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!non\_unit@{non\_unit}}
-}\Hypertarget{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b}\label{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b} 
+}\Hypertarget{group__meatballs__cblas_ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b}\label{group__meatballs__cblas_ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b} 
 non\+\_\+unit&{\ttfamily Cblas\+Non\+Unit}, the diagonal is read from memory \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{unit@{unit}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!unit@{unit}}
-}\Hypertarget{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552}\label{group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b_ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552} 
-unit&{\ttfamily Cblas\+Unit}, the diagonal is made of ones and is not read \\
+}\Hypertarget{group__meatballs__cblas_ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552}\label{group__meatballs__cblas_ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552} 
+unit&{\ttfamily Cblas\+Unit}, the diagonal is taken as ones and not read \\
 \hline
 
 \end{DoxyEnumFields}
-\Hypertarget{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}\index{CBLAS interface@{CBLAS interface}!order@{order}}
+\Hypertarget{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}\index{CBLAS interface@{CBLAS interface}!order@{order}}
 \index{order@{order}!CBLAS interface@{CBLAS interface}}
 \doxysubsubsection{\texorpdfstring{order}{order}}
-{\footnotesize\ttfamily \label{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5} 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_gac58c3b0b3865dbbb97f8509852d323b5}{mbs::\+cblas::\+order}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5} 
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}{mbs::\+cblas::\+order}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -163,27 +172,27 @@ enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f850
 
 
 
-Order of a matrix, with the values of {\ttfamily CBLAS\+\_\+\+ORDER}. 
+Matrix storage order, with the values of {\ttfamily CBLAS\+\_\+\+ORDER}. 
 
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{row\_major@{row\_major}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!row\_major@{row\_major}}
-}\Hypertarget{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c}\label{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c} 
+}\Hypertarget{group__meatballs__cblas_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c}\label{group__meatballs__cblas_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c} 
 row\+\_\+major&{\ttfamily Cblas\+Row\+Major}, the elements of a row are contiguous \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{col\_major@{col\_major}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!col\_major@{col\_major}}
-}\Hypertarget{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704}\label{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704} 
+}\Hypertarget{group__meatballs__cblas_ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704}\label{group__meatballs__cblas_ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704} 
 col\+\_\+major&{\ttfamily Cblas\+Col\+Major}, the elements of a column are contiguous \\
 \hline
 
 \end{DoxyEnumFields}
-\Hypertarget{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4}\index{CBLAS interface@{CBLAS interface}!side@{side}}
+\Hypertarget{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4}\index{CBLAS interface@{CBLAS interface}!side@{side}}
 \index{side@{side}!CBLAS interface@{CBLAS interface}}
 \doxysubsubsection{\texorpdfstring{side}{side}}
-{\footnotesize\ttfamily \label{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4} 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_gac0b93dd602dc67ad14b00eeb03279fe4}{mbs::\+cblas::\+side}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4} 
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4}{mbs::\+cblas::\+side}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -196,22 +205,22 @@ Side of a symmetric or triangular matrix in a product, with the values of {\ttfa
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{left@{left}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!left@{left}}
-}\Hypertarget{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254}\label{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254} 
+}\Hypertarget{group__meatballs__cblas_ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254}\label{group__meatballs__cblas_ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254} 
 left&{\ttfamily Cblas\+Left}, the matrix multiplies from the left \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{right@{right}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!right@{right}}
-}\Hypertarget{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d}\label{group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4_ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d} 
+}\Hypertarget{group__meatballs__cblas_ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d}\label{group__meatballs__cblas_ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d} 
 right&{\ttfamily Cblas\+Right}, the matrix multiplies from the right \\
 \hline
 
 \end{DoxyEnumFields}
-\Hypertarget{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}\index{CBLAS interface@{CBLAS interface}!transpose@{transpose}}
+\Hypertarget{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}\index{CBLAS interface@{CBLAS interface}!transpose@{transpose}}
 \index{transpose@{transpose}!CBLAS interface@{CBLAS interface}}
 \doxysubsubsection{\texorpdfstring{transpose}{transpose}}
-{\footnotesize\ttfamily \label{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807} 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_gaafe3ba9e4f97566493f10ab7318e9807}{mbs::\+cblas::\+transpose}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807} 
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}{mbs::\+cblas::\+transpose}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -224,28 +233,28 @@ Operation on a matrix, with the values of {\ttfamily CBLAS\+\_\+\+TRANSPOSE}.
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{no\_trans@{no\_trans}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!no\_trans@{no\_trans}}
-}\Hypertarget{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13}\label{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13} 
+}\Hypertarget{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13}\label{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13} 
 no\+\_\+trans&{\ttfamily Cblas\+No\+Trans}, the matrix itself \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{trans@{trans}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!trans@{trans}}
-}\Hypertarget{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5}\label{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5} 
+}\Hypertarget{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5}\label{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5} 
 trans&{\ttfamily Cblas\+Trans}, the transposed matrix \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{conj\_trans@{conj\_trans}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!conj\_trans@{conj\_trans}}
-}\Hypertarget{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a}\label{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a} 
+}\Hypertarget{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a}\label{group__meatballs__cblas_ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a} 
 conj\+\_\+trans&{\ttfamily Cblas\+Conj\+Trans}, the transposed matrix for a real element type \\
 \hline
 
 \end{DoxyEnumFields}
-\Hypertarget{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}\index{CBLAS interface@{CBLAS interface}!uplo@{uplo}}
+\Hypertarget{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d}\index{CBLAS interface@{CBLAS interface}!uplo@{uplo}}
 \index{uplo@{uplo}!CBLAS interface@{CBLAS interface}}
 \doxysubsubsection{\texorpdfstring{uplo}{uplo}}
-{\footnotesize\ttfamily \label{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d} 
-enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_gae32d416c2f8041009aac7b7e04745c0d}{mbs::\+cblas::\+uplo}}\hspace{0.3cm}{\ttfamily [strong]}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d} 
+enum class \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d}{mbs::\+cblas::\+uplo}}\hspace{0.3cm}{\ttfamily [strong]}}
 
 
 
@@ -258,13 +267,13 @@ Triangle of a matrix, with the values of {\ttfamily CBLAS\+\_\+\+UPLO}.
 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{upper@{upper}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!upper@{upper}}
-}\Hypertarget{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a}\label{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a} 
+}\Hypertarget{group__meatballs__cblas_ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a}\label{group__meatballs__cblas_ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a} 
 upper&{\ttfamily Cblas\+Upper}, the diagonal and the elements above it \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{lower@{lower}!CBLAS interface@{CBLAS interface}}
 \index{CBLAS interface@{CBLAS interface}!lower@{lower}}
-}\Hypertarget{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a}\label{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d_ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a} 
+}\Hypertarget{group__meatballs__cblas_ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a}\label{group__meatballs__cblas_ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a} 
 lower&{\ttfamily Cblas\+Lower}, the diagonal and the elements below it \\
 \hline
 

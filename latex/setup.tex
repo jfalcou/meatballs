@@ -1,0 +1,104 @@
+\chapter{Installation }
+\hypertarget{setup}{}\label{setup}\index{Installation@{Installation}}
+\label{setup_md__2____w_2meatballs_2meatballs_2doc_2setup}%
+\Hypertarget{setup_md__2____w_2meatballs_2meatballs_2doc_2setup}%
+\hypertarget{setup_autotoc_md16}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{setup_autotoc_md16}
+{\bfseries{MEATBALLS}} is a header-\/only C++20 library, tested in CI with the following compilers:\+
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Compiler  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Tested in CI  \\
+g++  &15 and 16  \\
+clang++  &22, and Apple clang on mac\+OS  \\
+\end{DoxyTable}
+
+
+It depends on:\+
+
+
+\begin{DoxyItemize}
+\item \href{https://jfalcou.github.io/eve}{\texttt{EVE}}, which provides portable SIMD wrappers.
+\item Open\+MP, optionally, for multithreading.
+\item CMake 3.\+24 or above, for the CMake package and the tests.
+\end{DoxyItemize}
+
+As the library and EVE are header-\/only, their include directories are all a project needs.
+
+The compiler flags select the SIMD instruction set:\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily -\/mavx2 -\/mfma} for AVX2.
+\item {\ttfamily -\/march=skylake-\/avx512} for AVX-\/512.
+\item {\ttfamily -\/march=native} for the build machine\textquotesingle{}s instruction set.
+\item no flag for the base instruction set, which is SSE2 on x86-\/64 and NEON on AArch64.
+\end{DoxyItemize}\hypertarget{setup_autotoc_md17}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{setup_autotoc_md17}
+The target to link is {\ttfamily meatballs::\+meatballs}, which also links EVE and Open\+MP.\hypertarget{setup_setup-cpm}{}\doxysubsection{\texorpdfstring{CPM}{CPM}}\label{setup_setup-cpm}
+With \href{https://github.com/cpm-cmake/CPM.cmake}{\texttt{CPM.\+cmake}} included in the project:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CPMAddPackage\ (\ NAME\ meatballs}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ GIT\_REPOSITORY\ "{}https://github.com/jfalcou/meatballs.git"{}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ GIT\_TAG\ main}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{}
+\DoxyCodeLine{target\_link\_libraries(my\_app\ PUBLIC\ meatballs::meatballs)}
+
+\end{DoxyCode}
+\hypertarget{setup_setup-fetchcontent}{}\doxysubsection{\texorpdfstring{Fetch\+Content}{Fetch\+Content}}\label{setup_setup-fetchcontent}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{include(FetchContent)}
+\DoxyCodeLine{}
+\DoxyCodeLine{FetchContent\_Declare(meatballs\ GIT\_REPOSITORY\ "{}https://github.com/jfalcou/meatballs.git"{}\ GIT\_TAG\ main)}
+\DoxyCodeLine{FetchContent\_MakeAvailable(meatballs)}
+\DoxyCodeLine{}
+\DoxyCodeLine{target\_link\_libraries(my\_app\ PUBLIC\ meatballs::meatballs)}
+
+\end{DoxyCode}
+\hypertarget{setup_setup-git-clone}{}\doxysubsection{\texorpdfstring{Git clone}{Git clone}}\label{setup_setup-git-clone}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{git\ clone\ https://github.com/jfalcou/meatballs.git}
+\DoxyCodeLine{cmake\ -\/S\ meatballs\ -\/B\ build\ -\/DCMAKE\_INSTALL\_PREFIX=<prefix>\ -\/DMEATBALLS\_BUILD\_TEST=OFF}
+\DoxyCodeLine{cmake\ -\/-\/install\ build}
+
+\end{DoxyCode}
+
+
+The installation copies EVE under the same prefix as {\bfseries{MEATBALLS}}. With that prefix in {\ttfamily CMAKE\+\_\+\+PREFIX\+\_\+\+PATH}, a project finds the library with:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{find\_package(meatballs\ CONFIG\ REQUIRED)}
+\DoxyCodeLine{target\_link\_libraries(my\_app\ PUBLIC\ meatballs::meatballs)}
+
+\end{DoxyCode}
+\hypertarget{setup_autotoc_md18}{}\doxysection{\texorpdfstring{Threads}{Threads}}\label{setup_autotoc_md18}
+The routines run on Open\+MP threads when Open\+MP is enabled ({\ttfamily -\/fopenmp} with g++ and clang), and on one thread otherwise:\+
+
+
+\begin{DoxyItemize}
+\item the environment variable {\ttfamily OMP\+\_\+\+NUM\+\_\+\+THREADS} sets the number of threads.
+\item the CMake option {\ttfamily MEATBALLS\+\_\+\+USE\+\_\+\+OPENMP=OFF} disables Open\+MP, which Apple clang does not provide.
+\end{DoxyItemize}\hypertarget{setup_autotoc_md19}{}\doxysection{\texorpdfstring{Tests}{Tests}}\label{setup_autotoc_md19}
+Each routine is tested against Open\+BLAS, or Accelerate on mac\+OS, through CBLAS. The test build finds it with {\ttfamily find\+\_\+package(\+BLAS)}, while a project that uses the library needs no BLAS.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cmake\ -\/S\ .\ -\/B\ build\ -\/G\ Ninja}
+\DoxyCodeLine{cmake\ -\/-\/build\ build\ -\/-\/target\ meatballs-\/test}
+\DoxyCodeLine{ctest\ -\/-\/test-\/dir\ build}
+
+\end{DoxyCode}
+
+
+Three options configure the development build:\+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily MEATBALLS\+\_\+\+BUILD\+\_\+\+DOCUMENTATION=ON} adds the {\ttfamily meatballs-\/doxygen} target.
+\item {\ttfamily MEATBALLS\+\_\+\+ENABLE\+\_\+\+SANITIZERS=ON} builds the tests under ASan and UBSan.
+\item {\ttfamily MEATBALLS\+\_\+\+ENABLE\+\_\+\+COVERAGE=ON} adds the {\ttfamily meatballs-\/coverage-\/report} target. 
+\end{DoxyItemize}

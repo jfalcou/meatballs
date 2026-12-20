@@ -25,36 +25,29 @@
 var NAVTREE =
 [
   [ "meatballs", "index.html", [
-    [ "Getting started", "index.html#start", null ],
-    [ "Installing", "index.html#install", null ],
-    [ "Contributors", "index.html#contributors", null ],
-    [ "Topics", "topics.html", "topics" ],
-    [ "Namespaces", "namespaces.html", [
-      [ "Namespace List", "namespaces.html", "namespaces_dup" ],
-      [ "Namespace Members", "namespacemembers.html", [
-        [ "All", "namespacemembers.html", null ],
-        [ "Functions", "namespacemembers_func.html", null ],
-        [ "Variables", "namespacemembers_vars.html", null ],
-        [ "Typedefs", "namespacemembers_type.html", null ],
-        [ "Enumerations", "namespacemembers_enum.html", null ]
-      ] ]
+    [ "Introduction", "index.html", "index" ],
+    [ "Getting Started", "setup.html", [
+      [ "Installation", "setup.html", null ]
     ] ],
-    [ "Concepts", "concepts.html", "concepts" ],
-    [ "Classes", "annotated.html", [
-      [ "Class List", "annotated.html", "annotated_dup" ],
-      [ "Class Index", "classes.html", null ],
-      [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
-        [ "Functions", "functions_func.html", null ]
-      ] ]
+    [ "Reference Documentation", "group__meatballs__level1.html", [
+      [ "BLAS level 1", "group__meatballs__level1.html", null ],
+      [ "BLAS level 2", "group__meatballs__level2.html", null ],
+      [ "BLAS level 3", "group__meatballs__level3.html", null ],
+      [ "CBLAS interface", "group__meatballs__cblas.html", null ],
+      [ "Views and concepts", "group__meatballs__views.html", null ],
+      [ "Configuration", "group__meatballs__configuration.html", null ],
+      [ "Concept List", "concepts.html", "concepts" ]
+    ] ],
+    [ "Informations", "math_background.html", [
+      [ "Mathematical Background", "math_background.html", null ],
+      [ "Bibliography", "biblio.html", null ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"annotated.html",
-"group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704"
+"biblio.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

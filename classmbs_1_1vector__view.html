@@ -142,19 +142,21 @@ $(function(){initNavTree('classmbs_1_1vector__view.html','','classmbs_1_1vector_
 </div><!--header-->
 <div class="contents">
 
-<p>View of <span class="tt"><a class="el" href="#a89698b171283cf6673d78bcb88aa071b" title="Number of elements.">size</a></span> elements of type <span class="tt">T</span>, <span class="tt"><a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride</a></span> elements apart.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/views.hpp&gt;</code></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;real T&gt;<br />
+class mbs::vector_view&lt; T &gt;</div><p>View of <span class="tt"><a class="el" href="#a89698b171283cf6673d78bcb88aa071b" title="Number of elements.">size</a></span> elements of type <span class="tt">T</span>, <span class="tt"><a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride</a></span> elements apart. </p>
+<p>Element <span class="tt">i</span> is at <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element at index 0.">data()</a> + i * <a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride()</a></span>, so with a negative stride the elements are at decreasing addresses from <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element at index 0.">data()</a></span>. A BLAS vector of <span class="tt">n</span> elements with a negative increment <span class="tt">incx</span> is passed by its lowest address <span class="tt">x</span>, and its element 0 is at <span class="tt">x - (n - 1) * incx</span>, which its view takes as <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element at index 0.">data()</a></span>.</p>
+<p>The view does not own its elements. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a803f955a9430ae856d9b69fe221cfdf8" id="r_a803f955a9430ae856d9b69fe221cfdf8"><td class="memItemLeft"><a id="a803f955a9430ae856d9b69fe221cfdf8" name="a803f955a9430ae856d9b69fe221cfdf8"></a>
 constexpr T *&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
-<tr class="memdesc:a803f955a9430ae856d9b69fe221cfdf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address of the element of index 0. <br /></td></tr>
+<tr class="memdesc:a803f955a9430ae856d9b69fe221cfdf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address of the element at index 0. <br /></td></tr>
 <tr class="memitem:a9156ffbfeaaa305aed7e590070808bc6" id="r_a9156ffbfeaaa305aed7e590070808bc6"><td class="memItemLeft"><a id="a9156ffbfeaaa305aed7e590070808bc6" name="a9156ffbfeaaa305aed7e590070808bc6"></a>
 constexpr T &amp;&#160;</td><td class="memItemRight"><b>operator[]</b> (std::ptrdiff_t i) const noexcept</td></tr>
-<tr class="memdesc:a9156ffbfeaaa305aed7e590070808bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element of index <span class="tt">i</span>. <br /></td></tr>
+<tr class="memdesc:a9156ffbfeaaa305aed7e590070808bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element at index <span class="tt">i</span>. <br /></td></tr>
 <tr class="memitem:a89698b171283cf6673d78bcb88aa071b" id="r_a89698b171283cf6673d78bcb88aa071b"><td class="memItemLeft"><a id="a89698b171283cf6673d78bcb88aa071b" name="a89698b171283cf6673d78bcb88aa071b"></a>
 constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
 <tr class="memdesc:a89698b171283cf6673d78bcb88aa071b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of elements. <br /></td></tr>
@@ -163,17 +165,13 @@ constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>stride</b> () con
 <tr class="memdesc:a18b5683d1cdcc8693cb01a39771dd49d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance between two consecutive elements, in elements. <br /></td></tr>
 <tr class="memitem:a2aec9d70c3ade8463ee24d0354902b7f" id="r_a2aec9d70c3ade8463ee24d0354902b7f"><td class="memItemLeft"><a id="a2aec9d70c3ade8463ee24d0354902b7f" name="a2aec9d70c3ade8463ee24d0354902b7f"></a>
 constexpr&#160;</td><td class="memItemRight"><b>vector_view</b> (T *<a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8">data</a>, std::ptrdiff_t <a class="el" href="#a89698b171283cf6673d78bcb88aa071b">size</a>, std::ptrdiff_t <a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d">stride</a>=1)</td></tr>
-<tr class="memdesc:a2aec9d70c3ade8463ee24d0354902b7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of <span class="tt"><a class="el" href="#a89698b171283cf6673d78bcb88aa071b" title="Number of elements.">size</a></span> elements from <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element of index 0.">data</a></span>, <span class="tt"><a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride</a></span> elements apart. <br /></td></tr>
+<tr class="memdesc:a2aec9d70c3ade8463ee24d0354902b7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of <span class="tt"><a class="el" href="#a89698b171283cf6673d78bcb88aa071b" title="Number of elements.">size</a></span> elements from <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element at index 0.">data</a></span>, <span class="tt"><a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride</a></span> elements apart. <br /></td></tr>
 <tr class="memitem:af97f8621b95979c29bdd5951475b87a6" id="r_af97f8621b95979c29bdd5951475b87a6"><td class="memTemplParams" colspan="2"><a id="af97f8621b95979c29bdd5951475b87a6" name="af97f8621b95979c29bdd5951475b87a6"></a>
 template&lt;real U&gt; </td></tr>
 <tr class="memitem:af97f8621b95979c29bdd5951475b87a6 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>vector_view</b> (vector_view&lt; U &gt; v) noexcept</td></tr>
 <tr class="memdesc:af97f8621b95979c29bdd5951475b87a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">A read-only view of the elements of <span class="tt">v</span>. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;real T&gt;<br />
-class mbs::vector_view&lt; T &gt;</div><p>View of <span class="tt"><a class="el" href="#a89698b171283cf6673d78bcb88aa071b" title="Number of elements.">size</a></span> elements of type <span class="tt">T</span>, <span class="tt"><a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride</a></span> elements apart. </p>
-<p>The element of index <span class="tt">i</span> is at <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element of index 0.">data()</a> + i * <a class="el" href="#a18b5683d1cdcc8693cb01a39771dd49d" title="Distance between two consecutive elements, in elements.">stride()</a></span>, and a negative stride runs backward from <span class="tt"><a class="el" href="#a803f955a9430ae856d9b69fe221cfdf8" title="Address of the element of index 0.">data()</a></span>. The view does not own its elements. </p>
-</div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -140,18 +140,115 @@ $(function(){initNavTree('group__meatballs__rotmg.html','',''); });
   <div class="headertitle"><div class="title">mbs::rotmg <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Builds a modified Givens rotation that zeroes the second component of a scaled vector.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds a modified Givens transformation that zeroes the second component of a scaled vector. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga2961d09ea414a8f3301da82acc4b9c1b" id="r_ga2961d09ea414a8f3301da82acc4b9c1b"><td class="memTemplParams" colspan="2">template&lt;real T&gt; </td></tr>
-<tr class="memitem:ga2961d09ea414a8f3301da82acc4b9c1b template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b.html#ga2961d09ea414a8f3301da82acc4b9c1b">mbs::rotmg</a> (T &amp;d1, T &amp;d2, T &amp;x1, T y1, std::span&lt; T, 5 &gt; param) noexcept</td></tr>
+<tr class="memitem:ga2961d09ea414a8f3301da82acc4b9c1b template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2961d09ea414a8f3301da82acc4b9c1b">mbs::rotmg</a> (T &amp;d1, T &amp;d2, T &amp;x1, T y1, std::span&lt; T, 5 &gt; param) noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds a modified Givens rotation that zeroes the second component of a scaled vector. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga2961d09ea414a8f3301da82acc4b9c1b" name="ga2961d09ea414a8f3301da82acc4b9c1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2961d09ea414a8f3301da82acc4b9c1b">&#9670;&#160;</a></span>rotmg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;real T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::rotmg </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>d1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>d2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>x1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>y1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; T, 5 &gt;</td>          <td class="paramname"><span class="paramname"><em>param</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/rotmg.hpp&gt;</code></p>
+<p>Computes the modified Givens matrix \(H\) that maps the vector \((x_1, y_1)\) to \((x_1&#39;, 0)\), and the scale factors \(d_1&#39;\) and \(d_2&#39;\) that preserve the weighted norm.</p>
+<p class="formulaDsp">
+\[ H \begin{pmatrix} x_1 \\ y_1 \end{pmatrix} = \begin{pmatrix} x_1&#39; \\ 0 \end{pmatrix},
+    \qquad H^T D&#39; H = D, \]
+</p>
+<p> where \(D = \mathrm{diag}(d_1, d_2)\) and \(D&#39; = \mathrm{diag}(d_1&#39;, d_2&#39;)\). The matrix \(G = D&#39;^{1/2} H D^{-1/2}\) is then the plane rotation that maps \((\sqrt{d_1}\,x_1, \sqrt{d_2}\,y_1)\) to \((\sqrt{d_1&#39;}\,x_1&#39;, 0)\), and applying \(H\) performs this rotation on the scaled vectors without a square root.</p>
+<p>On return, <span class="tt">d1</span>, <span class="tt">d2</span>, and <span class="tt">x1</span> contain \(d_1&#39;\), \(d_2&#39;\), and \(x_1&#39;\), and the array <span class="tt">param</span> contains \(H\) in the form used by <a class="el" href="group__meatballs__rotm.html#ga8c5282695c5fe712583ad618ab441325">mbs::rotm</a>.</p>
+<p>The routine rescales \(H\) by powers of 4096 so that \(d_1&#39;\) and \(d_2&#39;\) stay between \(4096^{-2}\) and \(4096^2\). This rescaling is exact.</p>
+<p>If <span class="tt">d1</span> is negative, <span class="tt">d1</span>, <span class="tt">d2</span>, <span class="tt">x1</span>, and the elements of \(H\) are set to zero, and the flag to -1.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;real T&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="#ga2961d09ea414a8f3301da82acc4b9c1b">rotmg</a>(T&amp; d1, T&amp; d2, T&amp; x1, T y1, std::span&lt;T, 5&gt; param) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__rotmg_html_ga2961d09ea414a8f3301da82acc4b9c1b"><div class="ttname"><a href="#ga2961d09ea414a8f3301da82acc4b9c1b">mbs::rotmg</a></div><div class="ttdeci">void rotmg(T &amp;d1, T &amp;d2, T &amp;x1, T y1, std::span&lt; T, 5 &gt; param) noexcept</div><div class="ttdef"><b>Definition</b> rotmg.hpp:70</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">d1</span>, <span class="tt">d2</span>: scale factors of the two components, updated.</li>
+<li><span class="tt">x1</span>: first component, updated.</li>
+<li><span class="tt">y1</span>: second component.</li>
+<li><span class="tt">param</span>: flag and elements of \(H\), in the layout <a class="el" href="group__meatballs__rotm.html#ga8c5282695c5fe712583ad618ab441325">mbs::rotm</a> takes.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d3/dd5/group__rotmg.html">Netlib: rotmg</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordtype">double</span>                d1 = 1, d2 = 1, x1 = 1;</div>
+<div class="line">  std::array&lt;double, 5&gt; param {};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// param encodes H, which mbs::rotm applies to the original components</span></div>
+<div class="line">  <a class="code hl_function" href="#ga2961d09ea414a8f3301da82acc4b9c1b">mbs::rotmg</a>(d1, d2, x1, 1., std::span(param));</div>
+<div class="line"> </div>
+<div class="line">  std::vector&lt;double&gt; x = {1}, y = {1};</div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__rotm.html#ga8c5282695c5fe712583ad618ab441325">mbs::rotm</a>(std::span(x), std::span(y), param);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__rotm_html_ga8c5282695c5fe712583ad618ab441325"><div class="ttname"><a href="group__meatballs__rotm.html#ga8c5282695c5fe712583ad618ab441325">mbs::rotm</a></div><div class="ttdeci">void rotm(X const &amp;x, Y const &amp;y, std::span&lt; value_t&lt; X &gt; const, 5 &gt; param)</div><div class="ttdef"><b>Definition</b> rotm.hpp:70</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

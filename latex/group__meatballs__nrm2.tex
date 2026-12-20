@@ -2,38 +2,39 @@
 \hypertarget{group__meatballs__nrm2}{}\label{group__meatballs__nrm2}\index{mbs::nrm2@{mbs::nrm2}}
 
 
-Computes the Euclidean norm of a vector.  
-
+\doxysubsubsection{Detailed Description}
+Computes the Euclidean norm of a vector. 
 
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$strided\+\_\+vector X$>$ }\\\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{mbs::\+nrm2}} (X const \&x) noexcept
+{\footnotesize template$<$strided\+\_\+vector X$>$ }\\\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef}{mbs::\+nrm2}} (X const \&x) noexcept
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Computes the Euclidean norm of a vector. 
-
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__nrm2_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}\index{mbs::nrm2@{mbs::nrm2}!nrm2@{nrm2}}
+\Hypertarget{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef}\index{mbs::nrm2@{mbs::nrm2}!nrm2@{nrm2}}
 \index{nrm2@{nrm2}!mbs::nrm2@{mbs::nrm2}}
 \doxysubsubsubsection{\texorpdfstring{nrm2()}{nrm2()}}
-{\footnotesize\ttfamily \label{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef} 
+{\footnotesize\ttfamily \label{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef} 
 template$<$strided\+\_\+vector X$>$ \\
-\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ mbs::\+nrm2 (\begin{DoxyParamCaption}\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ X $>$ mbs::\+nrm2 (\begin{DoxyParamCaption}\item[{X const \&}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
 
 
 
 {\ttfamily \+\#include $<$meatballs/\+level1/\+nrm2.\+hpp$>$}
 
-The sum of the squares does not overflow for a vector of finite elements. For {\ttfamily float}, it is computed in {\ttfamily double}. For {\ttfamily double}, it is split into three sums, of the small, medium, and large magnitudes, each scaled by a power of 2, as in the reference BLAS since LAPACK 3.\+10.
+\[ \|x\|_2 = \sqrt{\sum_{i=0}^{n-1} x_i^2}. \]
+
+The sum of the squares does not overflow for a vector of finite elements. For {\ttfamily float}, it is computed in {\ttfamily double}.
+
+For {\ttfamily double}, the sum is split into three sums of squares, one per magnitude range, as in \doxysectlink{biblio}{Anderson (2017)}{0} and in the reference BLAS since LAPACK 3.\+10. Each element is multiplied by a power of 2 chosen according to its magnitude, so that its square neither overflows nor underflows. That square is then added to the sum for its magnitude, and the three sums are combined after the loop.
 
 The result is NaN when an element is NaN, and infinite when an element is infinite and none is NaN.
+
+The routine performs between $2n$ and $3n$ operations and one square root.
 
 \doxysubsubsubsection*{Header file }
 
@@ -50,7 +51,7 @@ The result is NaN when an element is NaN, and infinite when an element is infini
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
 \DoxyCodeLine{\{}
-\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X>\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{nrm2}}(X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}<str\textcolor{keywordtype}{id}ed\_vector\ X>\ \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<X>}}\ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef}{nrm2}}(X\ \textcolor{keyword}{const}\&\ x)\ \textcolor{keyword}{noexcept};}
 \DoxyCodeLine{\}}
 
 \end{DoxyCode}
@@ -65,24 +66,32 @@ The result is NaN when an element is NaN, and infinite when an element is infini
 
 \doxysubsubsubsubsection*{Return value }
 
-$\sqrt{\sum_i x_i^2}$, and zero for an empty vector.
+$\sqrt{\sum_i x_i^2}$, or zero for an empty vector.
+
+\doxysubsubsubsection*{External references }
+
+
+\begin{DoxyItemize}
+\item \href{https://www.netlib.org/lapack/explore-html/d1/d2a/group__nrm2.html}{\texttt{Netlib:\+ nrm2}}
+\end{DoxyItemize}
 
 \doxysubsubsubsection*{Example }
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Compute\ the\ length\ of\ the\ vector\ (3,\ 4)"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{3,\ 4\};}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ TTS\_EQUAL(\doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef_ga862079d5a6e810514d212427af2212ef}{mbs::nrm2}}(std::span(x)),\ 5.);}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ \ r\ =\ \doxymbox{\hyperlink{group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef}{mbs::nrm2}}(std::span(x));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}r\ =\ "{}}\ <<\ r\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

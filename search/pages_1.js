@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['getting_20started_0',['Getting started',['../index.html#start',1,'']]]
+  ['2_0',['Level 2',['../math_background.html#autotoc_md13',1,'']]]
 ];

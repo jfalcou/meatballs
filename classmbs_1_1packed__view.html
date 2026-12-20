@@ -136,20 +136,34 @@ $(function(){initNavTree('classmbs_1_1packed__view.html','','classmbs_1_1packed_
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="classmbs_1_1packed__view-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">mbs::packed_view&lt; T &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__meatballs__views.html">Views and concepts</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>View of a triangle of an <span class="tt">n</span> by <span class="tt">n</span> matrix stored in the packed format of the BLAS.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;meatballs/views.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;real T&gt;<br />
-class mbs::packed_view&lt; T &gt;</div><p>View of a triangle of an <span class="tt">n</span> by <span class="tt">n</span> matrix stored in the packed format of the BLAS. </p>
-<p>The triangle is the one of the <a class="el" href="group__meatballs__views.html#ga7758467448cdb32ed5512dccd00b2136" title="The lower triangle of a matrix, band, or packed view.">mbs::lower</a> or <a class="el" href="group__meatballs__views.html#gaaeef370c56c6bbe4566e3d7a9e9568ad" title="The upper triangle of a matrix, band, or packed view.">mbs::upper</a> wrapper around the view. In column-major order the columns of the triangle follow each other, and in row-major order its rows. </p>
-</div></div><!-- contents -->
+class mbs::packed_view&lt; T &gt;</div><p>View of a triangle of an <span class="tt">n</span> by <span class="tt">n</span> matrix stored in the BLAS packed format. </p>
+<p>The <a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a> or <a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a> wrapper around the view selects the triangle. In column-major order the columns of the triangle follow each other, and in row-major order its rows. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:acacb203e52b45e4b761610682665c6cb" id="r_acacb203e52b45e4b761610682665c6cb"><td class="memItemLeft"><a id="acacb203e52b45e4b761610682665c6cb" name="acacb203e52b45e4b761610682665c6cb"></a>
+constexpr T *&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
+<tr class="memdesc:acacb203e52b45e4b761610682665c6cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address of the first element of the packed storage. <br /></td></tr>
+<tr class="memitem:acb8f3215e49580d23c63ad0b85add619" id="r_acb8f3215e49580d23c63ad0b85add619"><td class="memItemLeft"><a id="acb8f3215e49580d23c63ad0b85add619" name="acb8f3215e49580d23c63ad0b85add619"></a>
+constexpr <a class="el" href="group__meatballs__views.html#ga8b0950f88f276caf8b22c223c4f7f822">layout</a>&#160;</td><td class="memItemRight"><b>order</b> () const noexcept</td></tr>
+<tr class="memdesc:acb8f3215e49580d23c63ad0b85add619"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layout of the packed storage. <br /></td></tr>
+<tr class="memitem:a63d478ce3654fa12bb316e01e7f19769" id="r_a63d478ce3654fa12bb316e01e7f19769"><td class="memItemLeft"><a id="a63d478ce3654fa12bb316e01e7f19769" name="a63d478ce3654fa12bb316e01e7f19769"></a>
+constexpr&#160;</td><td class="memItemRight"><b>packed_view</b> (T *<a class="el" href="#acacb203e52b45e4b761610682665c6cb">data</a>, std::ptrdiff_t n, <a class="el" href="group__meatballs__views.html#ga8b0950f88f276caf8b22c223c4f7f822">layout</a> <a class="el" href="#acb8f3215e49580d23c63ad0b85add619">order</a>=<a class="el" href="group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704">layout::col_major</a>) noexcept</td></tr>
+<tr class="memdesc:a63d478ce3654fa12bb316e01e7f19769"><td class="mdescLeft">&#160;</td><td class="mdescRight">A view of the packed triangle of an <span class="tt">n</span> by <span class="tt">n</span> matrix, stored in the layout <span class="tt"><a class="el" href="#acb8f3215e49580d23c63ad0b85add619" title="Layout of the packed storage.">order</a></span>. <br /></td></tr>
+<tr class="memitem:adb88c541432aaaf8bb3940d61450da58" id="r_adb88c541432aaaf8bb3940d61450da58"><td class="memItemLeft"><a id="adb88c541432aaaf8bb3940d61450da58" name="adb88c541432aaaf8bb3940d61450da58"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
+<tr class="memdesc:adb88c541432aaaf8bb3940d61450da58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Order <span class="tt">n</span> of the matrix. <br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

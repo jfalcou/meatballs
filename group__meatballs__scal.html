@@ -140,18 +140,88 @@ $(function(){initNavTree('group__meatballs__scal.html','',''); });
   <div class="headertitle"><div class="title">mbs::scal <div class="ingroups"><a class="el" href="group__meatballs__level1.html">BLAS level 1</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Multiplies a vector by a scalar.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Multiplies a vector by a scalar. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga3e690fe1c4d5982f0223591accbabeab" id="r_ga3e690fe1c4d5982f0223591accbabeab"><td class="memTemplParams" colspan="2">template&lt;writable_vector X&gt; </td></tr>
-<tr class="memitem:ga3e690fe1c4d5982f0223591accbabeab template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab.html#ga3e690fe1c4d5982f0223591accbabeab">mbs::scal</a> (<a class="el" href="group__meatballs__views.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; alpha, X const &amp;x) noexcept</td></tr>
+<tr class="memitem:ga3e690fe1c4d5982f0223591accbabeab template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga3e690fe1c4d5982f0223591accbabeab">mbs::scal</a> (<a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt; alpha, X const &amp;x) noexcept</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Multiplies a vector by a scalar. </p>
-</div></div><!-- contents -->
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga3e690fe1c4d5982f0223591accbabeab" name="ga3e690fe1c4d5982f0223591accbabeab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3e690fe1c4d5982f0223591accbabeab">&#9670;&#160;</a></span>scal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;writable_vector X&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mbs::scal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t</a>&lt; X &gt;</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">X const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/level1/scal.hpp&gt;</code></p>
+<p class="formulaDsp">
+\[ x_i \leftarrow \alpha\, x_i, \qquad i = 0, \ldots, n-1. \]
+</p>
+<p>The routine performs \(n\) operations.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs.html">mbs</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;writable_vector X&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="#ga3e690fe1c4d5982f0223591accbabeab">scal</a>(<a class="code hl_typedef" href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">value_t&lt;X&gt;</a> alpha, X <span class="keyword">const</span>&amp; x) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__scal_html_ga3e690fe1c4d5982f0223591accbabeab"><div class="ttname"><a href="#ga3e690fe1c4d5982f0223591accbabeab">mbs::scal</a></div><div class="ttdeci">void scal(value_t&lt; X &gt; alpha, X const &amp;x) noexcept</div><div class="ttdef"><b>Definition</b> scal.hpp:48</div></div>
+<div class="ttc" id="agroup__meatballs__value__t_html_gacdb7a262d090a44dbc78831423a9c434"><div class="ttname"><a href="group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a></div><div class="ttdeci">std::remove_const_t&lt; element_t&lt; V &gt; &gt; value_t</div><div class="ttdef"><b>Definition</b> concepts.hpp:93</div></div>
+<div class="ttc" id="anamespacembs_html"><div class="ttname"><a href="namespacembs.html">mbs</a></div><div class="ttdoc">Root namespace for MEATBALLS.</div><div class="ttdef"><b>Definition</b> cblas.hpp:21</div></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">alpha</span>: scalar factor.</li>
+<li><span class="tt">x</span>: vector to scale.</li>
+</ul>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://www.netlib.org/lapack/explore-html/d2/de8/group__scal.html">Netlib: scal</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3, 4, 5};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// A stride of 2 selects the elements 0, 2, and 4</span></div>
+<div class="line">  <a class="code hl_function" href="#ga3e690fe1c4d5982f0223591accbabeab">mbs::scal</a>(10., <a class="code hl_class" href="classmbs_1_1vector__view.html">mbs::vector_view</a>(x.data(), 3, 2));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 1 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 2 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 3 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 4 ]</div>
+<div class="line">            &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassmbs_1_1vector__view_html"><div class="ttname"><a href="classmbs_1_1vector__view.html">mbs::vector_view</a></div><div class="ttdoc">View of size elements of type T, stride elements apart.</div><div class="ttdef"><b>Definition</b> views.hpp:53</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

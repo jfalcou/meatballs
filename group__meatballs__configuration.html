@@ -136,17 +136,18 @@ $(function(){initNavTree('group__meatballs__configuration.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a> &#124;
+<a href="#groups">Components</a> &#124;
 <a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">Configuration </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Checks of the preconditions, and the user settings that replace their defaults.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Precondition checks, and the user settings that override the library defaults. </p>
+<p>The routines check their preconditions with <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a>, which <span class="tt">NDEBUG</span> disables. On a failed check, the macro reports the condition and calls <span class="tt">std::abort()</span>.</p>
+<p>A file <span class="tt">mbs_config.hpp</span> on the include path can define <a class="el" href="structmbs_1_1config_1_1overrides.html" title="User settings that override the library defaults.">mbs::config::overrides</a>, whose static member function <span class="tt">assertion_failed</span> replaces the report. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
-Topics</h2></td></tr>
+Components</h2></td></tr>
 <tr class="memitem:meatballs_5Fassert" id="r_meatballs_5Fassert"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__assert.html">MEATBALLS_ASSERT</a></td></tr>
 <tr class="memdesc:group__meatballs__assert"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks a run-time condition in every build. <br /></td></tr>
 <tr class="memitem:meatballs_5Fassume" id="r_meatballs_5Fassume"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__assume.html">MEATBALLS_ASSUME</a></td></tr>
@@ -155,13 +156,9 @@ Topics</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:mbs_3A_3Aconfig_3A_3Aoverrides" id="r_mbs_3A_3Aconfig_3A_3Aoverrides"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmbs_1_1config_1_1overrides.html">mbs::config::overrides</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">User settings that replace the defaults of the library.  <a href="structmbs_1_1config_1_1overrides.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">User settings that override the library defaults.  <a href="structmbs_1_1config_1_1overrides.html#details">More...</a><br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Checks of the preconditions, and the user settings that replace their defaults. </p>
-<p>The routines check their preconditions with <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a>, which a build with <span class="tt">NDEBUG</span> removes. A failed check reports the condition and calls <span class="tt">std::abort()</span>.</p>
-<p>A file <span class="tt">mbs_config.hpp</span> on the include path defines <a class="el" href="structmbs_1_1config_1_1overrides.html" title="User settings that replace the defaults of the library.">mbs::config::overrides</a>, whose function <span class="tt">assertion_failed</span> replaces the report. </p>
-</div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

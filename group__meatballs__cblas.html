@@ -136,123 +136,297 @@ $(function(){initNavTree('group__meatballs__cblas.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a> &#124;
+<a href="#groups">Components</a> &#124;
 <a href="#enum-members">Enumerations</a>  </div>
   <div class="headertitle"><div class="title">CBLAS interface </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Functions with the argument lists of the CBLAS reference.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Functions with the argument lists of the reference CBLAS. </p>
+<p>Each <span class="tt"><a class="el" href="namespacembs_1_1cblas.html" title="Functions with the reference CBLAS argument lists.">mbs::cblas</a></span> function has the name of a <a href="https://www.netlib.org/blas/">CBLAS</a> function without its <span class="tt">cblas_</span> prefix. It takes the same arguments and calls the corresponding C++ routine. A negative increment <span class="tt">inc</span> is interpreted as in CBLAS: element <span class="tt">i</span> of a vector of size <span class="tt">n</span> is then at <span class="tt">x[(n - 1 - i) * |inc|]</span>, while an <a class="el" href="classmbs_1_1vector__view.html" title="View of size elements of type T, stride elements apart.">mbs::vector_view</a> with a negative stride has its element 0 at <span class="tt"><a class="el" href="group__meatballs__data.html#gac495ec5d77f9875f180115b904029139">data()</a></span>. The enumerators have the same values as in CBLAS.</p>
+<p><a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a> checks the arguments for which the reference calls <span class="tt">xerbla</span>. Apart from these checks, a function returns what the reference BLAS of LAPACK 3.10 and later returns, up to the rounding of the sums.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using </span>enum <a class="code hl_enumeration" href="#gac58c3b0b3865dbbb97f8509852d323b5">mbs::cblas::order</a>;</div>
+<div class="line">  <span class="keyword">using </span>enum <a class="code hl_enumeration" href="#gaafe3ba9e4f97566493f10ab7318e9807">mbs::cblas::transpose</a>;</div>
+<div class="line">  <span class="keyword">using </span><a class="code hl_function" href="group__meatballs__cblas__gemv.html#gaec0440cbad9c54b92b04c6cf0a77b48c">mbs::cblas::dgemv</a>;</div>
+<div class="line"> </div>
+<div class="line">  std::vector&lt;double&gt; a = {1, 2, 3, 4, 5, 6}, x = {1, 1, 1}, y(2);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The cblas_dgemv arguments: y = A x, with A of 2 rows and 3 columns stored by rows</span></div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__cblas__gemv.html#gaec0440cbad9c54b92b04c6cf0a77b48c">dgemv</a>(row_major, no_trans, 2, 3, 1., a.data(), 3, x.data(), 1, 0., y.data(), 1);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__cblas__gemv_html_gaec0440cbad9c54b92b04c6cf0a77b48c"><div class="ttname"><a href="group__meatballs__cblas__gemv.html#gaec0440cbad9c54b92b04c6cf0a77b48c">mbs::cblas::dgemv</a></div><div class="ttdeci">void dgemv(order o, transpose t, int m, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</div><div class="ttdoc">Overload for double.</div><div class="ttdef"><b>Definition</b> cblas.hpp:723</div></div>
+<div class="ttc" id="agroup__meatballs__cblas_html_gaafe3ba9e4f97566493f10ab7318e9807"><div class="ttname"><a href="#gaafe3ba9e4f97566493f10ab7318e9807">mbs::cblas::transpose</a></div><div class="ttdeci">transpose</div><div class="ttdoc">Operation on a matrix, with the values of CBLAS_TRANSPOSE.</div><div class="ttdef"><b>Definition</b> cblas.hpp:34</div></div>
+<div class="ttc" id="agroup__meatballs__cblas_html_gac58c3b0b3865dbbb97f8509852d323b5"><div class="ttname"><a href="#gac58c3b0b3865dbbb97f8509852d323b5">mbs::cblas::order</a></div><div class="ttdeci">order</div><div class="ttdoc">Matrix storage order, with the values of CBLAS_ORDER.</div><div class="ttdef"><b>Definition</b> cblas.hpp:27</div></div>
+</div><!-- fragment --></div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
-Topics</h2></td></tr>
+Components</h2></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fdsdot" id="r_meatballs_5Fcblas_5Fdsdot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__dsdot.html">mbs::cblas::dsdot</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__dsdot"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__dsdot_gab27a6f7330339afe49ae22abf8348303.html#gab27a6f7330339afe49ae22abf8348303">mbs::dsdot</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__dsdot"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__dsdot.html#gab27a6f7330339afe49ae22abf8348303">mbs::dsdot</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fiamax" id="r_meatballs_5Fcblas_5Fiamax"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__iamax.html">mbs::cblas::isamax, mbs::cblas::idamax</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__iamax"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__iamax_gaec6f420392bec52f9fba74ca055a779a.html#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__iamax"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__iamax.html#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fasum" id="r_meatballs_5Fcblas_5Fasum"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__asum.html">mbs::cblas::sasum, mbs::cblas::dasum</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__asum"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__asum_ga2d614cad1e6415bdd871c74074ebcaea.html#ga2d614cad1e6415bdd871c74074ebcaea">mbs::asum</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__asum"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__asum.html#ga2d614cad1e6415bdd871c74074ebcaea">mbs::asum</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Faxpy" id="r_meatballs_5Fcblas_5Faxpy"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__axpy.html">mbs::cblas::saxpy, mbs::cblas::daxpy</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__axpy"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__axpy"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fcopy" id="r_meatballs_5Fcblas_5Fcopy"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__copy.html">mbs::cblas::scopy, mbs::cblas::dcopy</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__copy"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__copy_ga3239f95306a900a457e9a8531cc54a42.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__copy"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__copy.html#ga3239f95306a900a457e9a8531cc54a42">mbs::copy</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fdot" id="r_meatballs_5Fcblas_5Fdot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__dot.html">mbs::cblas::sdot, mbs::cblas::ddot</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__dot"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__dot_ga4663d58fa296f9985e3398627ca045f6.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__dot"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__dot.html#ga4663d58fa296f9985e3398627ca045f6">mbs::dot</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fgbmv" id="r_meatballs_5Fcblas_5Fgbmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__gbmv.html">mbs::cblas::sgbmv, mbs::cblas::dgbmv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__gbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__gbmv_gae7b3dd2c1031fad8344c0308140a5195.html#gae7b3dd2c1031fad8344c0308140a5195">mbs::gbmv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__gbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__gbmv.html#gae7b3dd2c1031fad8344c0308140a5195">mbs::gbmv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fgemm" id="r_meatballs_5Fcblas_5Fgemm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__gemm.html">mbs::cblas::sgemm, mbs::cblas::dgemm</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__gemm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__gemm_ga859b016b3bc545336133b57bf9e52c80.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__gemm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__gemm.html#ga859b016b3bc545336133b57bf9e52c80">mbs::gemm</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fgemv" id="r_meatballs_5Fcblas_5Fgemv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__gemv.html">mbs::cblas::sgemv, mbs::cblas::dgemv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__gemv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__gemv_ga5a228d28fd7fde79eb0e20536480093c.html#ga5a228d28fd7fde79eb0e20536480093c">mbs::gemv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__gemv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__gemv.html#ga5a228d28fd7fde79eb0e20536480093c">mbs::gemv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fger" id="r_meatballs_5Fcblas_5Fger"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__ger.html">mbs::cblas::sger, mbs::cblas::dger</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__ger"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__ger_ga8160c036a2e048e2bd9425e26ab8b030.html#ga8160c036a2e048e2bd9425e26ab8b030">mbs::ger</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__ger"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__ger.html#ga8160c036a2e048e2bd9425e26ab8b030">mbs::ger</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fnrm2" id="r_meatballs_5Fcblas_5Fnrm2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__nrm2.html">mbs::cblas::snrm2, mbs::cblas::dnrm2</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__nrm2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__nrm2_ga862079d5a6e810514d212427af2212ef.html#ga862079d5a6e810514d212427af2212ef">mbs::nrm2</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__nrm2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__nrm2.html#ga862079d5a6e810514d212427af2212ef">mbs::nrm2</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Frot" id="r_meatballs_5Fcblas_5Frot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__rot.html">mbs::cblas::srot, mbs::cblas::drot</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__rot"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rot_ga31848e819d19fb23ce731c32224f8457.html#ga31848e819d19fb23ce731c32224f8457">mbs::rot</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__rot"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rot.html#ga31848e819d19fb23ce731c32224f8457">mbs::rot</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Frotg" id="r_meatballs_5Fcblas_5Frotg"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__rotg.html">mbs::cblas::srotg, mbs::cblas::drotg</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__rotg"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rotg_ga244c43ecf86cbb7463c21306f5429c61.html#ga244c43ecf86cbb7463c21306f5429c61">mbs::rotg</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__rotg"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rotg.html#ga244c43ecf86cbb7463c21306f5429c61">mbs::rotg</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Frotm" id="r_meatballs_5Fcblas_5Frotm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__rotm.html">mbs::cblas::srotm, mbs::cblas::drotm</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__rotm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rotm_ga8c5282695c5fe712583ad618ab441325.html#ga8c5282695c5fe712583ad618ab441325">mbs::rotm</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__rotm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rotm.html#ga8c5282695c5fe712583ad618ab441325">mbs::rotm</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Frotmg" id="r_meatballs_5Fcblas_5Frotmg"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__rotmg.html">mbs::cblas::srotmg, mbs::cblas::drotmg</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__rotmg"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rotmg_ga2961d09ea414a8f3301da82acc4b9c1b.html#ga2961d09ea414a8f3301da82acc4b9c1b">mbs::rotmg</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__rotmg"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__rotmg.html#ga2961d09ea414a8f3301da82acc4b9c1b">mbs::rotmg</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsbmv" id="r_meatballs_5Fcblas_5Fsbmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__sbmv.html">mbs::cblas::ssbmv, mbs::cblas::dsbmv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__sbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2.html#ga5195ecba90b3e1a8ce085d0a268aeaf2">mbs::sbmv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__sbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__sbmv.html#ga5195ecba90b3e1a8ce085d0a268aeaf2">mbs::sbmv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fscal" id="r_meatballs_5Fcblas_5Fscal"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__scal.html">mbs::cblas::sscal, mbs::cblas::dscal</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__scal"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__scal_ga3e690fe1c4d5982f0223591accbabeab.html#ga3e690fe1c4d5982f0223591accbabeab">mbs::scal</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__scal"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__scal.html#ga3e690fe1c4d5982f0223591accbabeab">mbs::scal</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fspmv" id="r_meatballs_5Fcblas_5Fspmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__spmv.html">mbs::cblas::sspmv, mbs::cblas::dspmv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__spmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__spmv_gaa29bee650cbd798373b1e2bc2011b99e.html#gaa29bee650cbd798373b1e2bc2011b99e">mbs::spmv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__spmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__spmv.html#gaa29bee650cbd798373b1e2bc2011b99e">mbs::spmv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fspr" id="r_meatballs_5Fcblas_5Fspr"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__spr.html">mbs::cblas::sspr, mbs::cblas::dspr</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__spr"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__spr_gafb151af2ef6f395e4e8551beca73b5b6.html#gafb151af2ef6f395e4e8551beca73b5b6">mbs::spr</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__spr"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__spr.html#gafb151af2ef6f395e4e8551beca73b5b6">mbs::spr</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fspr2" id="r_meatballs_5Fcblas_5Fspr2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__spr2.html">mbs::cblas::sspr2, mbs::cblas::dspr2</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__spr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__spr2_gad9c2b9fe4da525fb31beece7592e343a.html#gad9c2b9fe4da525fb31beece7592e343a">mbs::spr2</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__spr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__spr2.html#gad9c2b9fe4da525fb31beece7592e343a">mbs::spr2</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fswap" id="r_meatballs_5Fcblas_5Fswap"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__swap.html">mbs::cblas::sswap, mbs::cblas::dswap</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__swap"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__swap_ga1da5d314bb2bf5772b5111fc51879b96.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__swap"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__swap.html#ga1da5d314bb2bf5772b5111fc51879b96">mbs::swap</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsymm" id="r_meatballs_5Fcblas_5Fsymm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__symm.html">mbs::cblas::ssymm, mbs::cblas::dsymm</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__symm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__symm_ga09d715ad8c7b178e84939173c8819d98.html#ga09d715ad8c7b178e84939173c8819d98">mbs::symm</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__symm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__symm.html#ga09d715ad8c7b178e84939173c8819d98">mbs::symm</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsymv" id="r_meatballs_5Fcblas_5Fsymv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__symv.html">mbs::cblas::ssymv, mbs::cblas::dsymv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__symv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d.html#ga923b91564fbe64186abb4d9b9eb4c49d">mbs::symv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__symv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__symv.html#ga923b91564fbe64186abb4d9b9eb4c49d">mbs::symv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsyr" id="r_meatballs_5Fcblas_5Fsyr"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__syr.html">mbs::cblas::ssyr, mbs::cblas::dsyr</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__syr"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syr_ga250b5da8da6ddbd01e82e2a4024a49ed.html#ga250b5da8da6ddbd01e82e2a4024a49ed">mbs::syr</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__syr"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syr.html#ga250b5da8da6ddbd01e82e2a4024a49ed">mbs::syr</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsyr2" id="r_meatballs_5Fcblas_5Fsyr2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__syr2.html">mbs::cblas::ssyr2, mbs::cblas::dsyr2</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__syr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syr2_ga8aabfefed83a33143ebce3665e897207.html#ga8aabfefed83a33143ebce3665e897207">mbs::syr2</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__syr2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syr2.html#ga8aabfefed83a33143ebce3665e897207">mbs::syr2</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsyr2k" id="r_meatballs_5Fcblas_5Fsyr2k"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__syr2k.html">mbs::cblas::ssyr2k, mbs::cblas::dsyr2k</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__syr2k"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syr2k_ga51c126818e626418bdf532da041ba4dd.html#ga51c126818e626418bdf532da041ba4dd">mbs::syr2k</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__syr2k"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syr2k.html#ga51c126818e626418bdf532da041ba4dd">mbs::syr2k</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Fsyrk" id="r_meatballs_5Fcblas_5Fsyrk"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__syrk.html">mbs::cblas::ssyrk, mbs::cblas::dsyrk</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__syrk"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529.html#gafe44a90e8b720218d9ff0e77dbb44529">mbs::syrk</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__syrk"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__syrk.html#gafe44a90e8b720218d9ff0e77dbb44529">mbs::syrk</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftbmv" id="r_meatballs_5Fcblas_5Ftbmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__tbmv.html">mbs::cblas::stbmv, mbs::cblas::dtbmv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__tbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tbmv_ga22df8f120058c5bc4eaeb5b7fde57472.html#ga22df8f120058c5bc4eaeb5b7fde57472">mbs::tbmv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__tbmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tbmv.html#ga22df8f120058c5bc4eaeb5b7fde57472">mbs::tbmv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftbsv" id="r_meatballs_5Fcblas_5Ftbsv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__tbsv.html">mbs::cblas::stbsv, mbs::cblas::dtbsv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__tbsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tbsv_gabc5444639ee31cdcc2715ff732a9a8e1.html#gabc5444639ee31cdcc2715ff732a9a8e1">mbs::tbsv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__tbsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tbsv.html#gabc5444639ee31cdcc2715ff732a9a8e1">mbs::tbsv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftpmv" id="r_meatballs_5Fcblas_5Ftpmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__tpmv.html">mbs::cblas::stpmv, mbs::cblas::dtpmv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__tpmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tpmv_ga31ade75bce4a6da4c7a4667f0c23d5c9.html#ga31ade75bce4a6da4c7a4667f0c23d5c9">mbs::tpmv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__tpmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tpmv.html#ga31ade75bce4a6da4c7a4667f0c23d5c9">mbs::tpmv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftpsv" id="r_meatballs_5Fcblas_5Ftpsv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__tpsv.html">mbs::cblas::stpsv, mbs::cblas::dtpsv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__tpsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tpsv_ga54557887860933953db8a5220dfe7971.html#ga54557887860933953db8a5220dfe7971">mbs::tpsv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__tpsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__tpsv.html#ga54557887860933953db8a5220dfe7971">mbs::tpsv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftrmm" id="r_meatballs_5Fcblas_5Ftrmm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__trmm.html">mbs::cblas::strmm, mbs::cblas::dtrmm</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__trmm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trmm_ga9bc0dd7228681cbb5e9f2cd6052e45a7.html#ga9bc0dd7228681cbb5e9f2cd6052e45a7">mbs::trmm</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__trmm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trmm.html#ga9bc0dd7228681cbb5e9f2cd6052e45a7">mbs::trmm</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftrmv" id="r_meatballs_5Fcblas_5Ftrmv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__trmv.html">mbs::cblas::strmv, mbs::cblas::dtrmv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__trmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trmv_ga91b1c00d3ba7ca7c457a6bf2024d392d.html#ga91b1c00d3ba7ca7c457a6bf2024d392d">mbs::trmv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__trmv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trmv.html#ga91b1c00d3ba7ca7c457a6bf2024d392d">mbs::trmv</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftrsm" id="r_meatballs_5Fcblas_5Ftrsm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__trsm.html">mbs::cblas::strsm, mbs::cblas::dtrsm</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__trsm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trsm_ga30100c0c379bffc911e4bb8d32f5fcdd.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__trsm"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trsm.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a>. <br /></td></tr>
 <tr class="memitem:meatballs_5Fcblas_5Ftrsv" id="r_meatballs_5Fcblas_5Ftrsv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas__trsv.html">mbs::cblas::strsv, mbs::cblas::dtrsv</a></td></tr>
-<tr class="memdesc:group__meatballs__cblas__trsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trsv_ga17bd13454c75e4e649b1e3ae16dd06a5.html#ga17bd13454c75e4e649b1e3ae16dd06a5">mbs::trsv</a>. <br /></td></tr>
+<tr class="memdesc:group__meatballs__cblas__trsv"><td class="mdescLeft">&#160;</td><td class="mdescRight">CBLAS form of <a class="el" href="group__meatballs__trsv.html#ga17bd13454c75e4e649b1e3ae16dd06a5">mbs::trsv</a>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:gae0bd9239c3b383aa77f6e0a167ba568b" id="r_gae0bd9239c3b383aa77f6e0a167ba568b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b.html#gae0bd9239c3b383aa77f6e0a167ba568b">mbs::cblas::diag</a> { <a class="el" href="group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b.html#ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b">mbs::cblas::diag::non_unit</a> = 131
-, <a class="el" href="group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b.html#ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552">mbs::cblas::diag::unit</a> = 132
+<tr class="memitem:gae0bd9239c3b383aa77f6e0a167ba568b" id="r_gae0bd9239c3b383aa77f6e0a167ba568b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gae0bd9239c3b383aa77f6e0a167ba568b">mbs::cblas::diag</a> { <a class="el" href="#ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b">mbs::cblas::diag::non_unit</a> = 131
+, <a class="el" href="#ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552">mbs::cblas::diag::unit</a> = 132
  }</td></tr>
-<tr class="memdesc:gae0bd9239c3b383aa77f6e0a167ba568b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diagonal of a triangular matrix, with the values of <span class="tt">CBLAS_DIAG</span>.  <a href="group__meatballs__cblas_gae0bd9239c3b383aa77f6e0a167ba568b.html#gae0bd9239c3b383aa77f6e0a167ba568b">More...</a><br /></td></tr>
-<tr class="memitem:gac58c3b0b3865dbbb97f8509852d323b5" id="r_gac58c3b0b3865dbbb97f8509852d323b5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5.html#gac58c3b0b3865dbbb97f8509852d323b5">mbs::cblas::order</a> { <a class="el" href="group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5.html#ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c">mbs::cblas::order::row_major</a> = 101
-, <a class="el" href="group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5.html#ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704">mbs::cblas::order::col_major</a> = 102
+<tr class="memdesc:gae0bd9239c3b383aa77f6e0a167ba568b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diagonal of a triangular matrix, with the values of <span class="tt">CBLAS_DIAG</span>.  <a href="#gae0bd9239c3b383aa77f6e0a167ba568b">More...</a><br /></td></tr>
+<tr class="memitem:gac58c3b0b3865dbbb97f8509852d323b5" id="r_gac58c3b0b3865dbbb97f8509852d323b5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gac58c3b0b3865dbbb97f8509852d323b5">mbs::cblas::order</a> { <a class="el" href="#ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c">mbs::cblas::order::row_major</a> = 101
+, <a class="el" href="#ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704">mbs::cblas::order::col_major</a> = 102
  }</td></tr>
-<tr class="memdesc:gac58c3b0b3865dbbb97f8509852d323b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Order of a matrix, with the values of <span class="tt">CBLAS_ORDER</span>.  <a href="group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5.html#gac58c3b0b3865dbbb97f8509852d323b5">More...</a><br /></td></tr>
-<tr class="memitem:gac0b93dd602dc67ad14b00eeb03279fe4" id="r_gac0b93dd602dc67ad14b00eeb03279fe4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4.html#gac0b93dd602dc67ad14b00eeb03279fe4">mbs::cblas::side</a> { <a class="el" href="group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4.html#ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254">mbs::cblas::side::left</a> = 141
-, <a class="el" href="group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4.html#ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d">mbs::cblas::side::right</a> = 142
+<tr class="memdesc:gac58c3b0b3865dbbb97f8509852d323b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matrix storage order, with the values of <span class="tt">CBLAS_ORDER</span>.  <a href="#gac58c3b0b3865dbbb97f8509852d323b5">More...</a><br /></td></tr>
+<tr class="memitem:gac0b93dd602dc67ad14b00eeb03279fe4" id="r_gac0b93dd602dc67ad14b00eeb03279fe4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gac0b93dd602dc67ad14b00eeb03279fe4">mbs::cblas::side</a> { <a class="el" href="#ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254">mbs::cblas::side::left</a> = 141
+, <a class="el" href="#ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d">mbs::cblas::side::right</a> = 142
  }</td></tr>
-<tr class="memdesc:gac0b93dd602dc67ad14b00eeb03279fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Side of a symmetric or triangular matrix in a product, with the values of <span class="tt">CBLAS_SIDE</span>.  <a href="group__meatballs__cblas_gac0b93dd602dc67ad14b00eeb03279fe4.html#gac0b93dd602dc67ad14b00eeb03279fe4">More...</a><br /></td></tr>
-<tr class="memitem:gaafe3ba9e4f97566493f10ab7318e9807" id="r_gaafe3ba9e4f97566493f10ab7318e9807"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#gaafe3ba9e4f97566493f10ab7318e9807">mbs::cblas::transpose</a> { <a class="el" href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13">mbs::cblas::transpose::no_trans</a> = 111
-, <a class="el" href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5">mbs::cblas::transpose::trans</a> = 112
-, <a class="el" href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a">mbs::cblas::transpose::conj_trans</a> = 113
+<tr class="memdesc:gac0b93dd602dc67ad14b00eeb03279fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Side of a symmetric or triangular matrix in a product, with the values of <span class="tt">CBLAS_SIDE</span>.  <a href="#gac0b93dd602dc67ad14b00eeb03279fe4">More...</a><br /></td></tr>
+<tr class="memitem:gaafe3ba9e4f97566493f10ab7318e9807" id="r_gaafe3ba9e4f97566493f10ab7318e9807"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaafe3ba9e4f97566493f10ab7318e9807">mbs::cblas::transpose</a> { <a class="el" href="#ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13">mbs::cblas::transpose::no_trans</a> = 111
+, <a class="el" href="#ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5">mbs::cblas::transpose::trans</a> = 112
+, <a class="el" href="#ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a">mbs::cblas::transpose::conj_trans</a> = 113
  }</td></tr>
-<tr class="memdesc:gaafe3ba9e4f97566493f10ab7318e9807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operation on a matrix, with the values of <span class="tt">CBLAS_TRANSPOSE</span>.  <a href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#gaafe3ba9e4f97566493f10ab7318e9807">More...</a><br /></td></tr>
-<tr class="memitem:gae32d416c2f8041009aac7b7e04745c0d" id="r_gae32d416c2f8041009aac7b7e04745c0d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#gae32d416c2f8041009aac7b7e04745c0d">mbs::cblas::uplo</a> { <a class="el" href="group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a">mbs::cblas::uplo::upper</a> = 121
-, <a class="el" href="group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a">mbs::cblas::uplo::lower</a> = 122
+<tr class="memdesc:gaafe3ba9e4f97566493f10ab7318e9807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operation on a matrix, with the values of <span class="tt">CBLAS_TRANSPOSE</span>.  <a href="#gaafe3ba9e4f97566493f10ab7318e9807">More...</a><br /></td></tr>
+<tr class="memitem:gae32d416c2f8041009aac7b7e04745c0d" id="r_gae32d416c2f8041009aac7b7e04745c0d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gae32d416c2f8041009aac7b7e04745c0d">mbs::cblas::uplo</a> { <a class="el" href="#ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a">mbs::cblas::uplo::upper</a> = 121
+, <a class="el" href="#ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a">mbs::cblas::uplo::lower</a> = 122
  }</td></tr>
-<tr class="memdesc:gae32d416c2f8041009aac7b7e04745c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triangle of a matrix, with the values of <span class="tt">CBLAS_UPLO</span>.  <a href="group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d.html#gae32d416c2f8041009aac7b7e04745c0d">More...</a><br /></td></tr>
+<tr class="memdesc:gae32d416c2f8041009aac7b7e04745c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triangle of a matrix, with the values of <span class="tt">CBLAS_UPLO</span>.  <a href="#gae32d416c2f8041009aac7b7e04745c0d">More...</a><br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Functions with the argument lists of the CBLAS reference. </p>
-<p>The functions of <span class="tt"><a class="el" href="namespacembs_1_1cblas.html" title="Functions with the argument lists of the CBLAS reference.">mbs::cblas</a></span> take the arguments of the <a href="https://www.netlib.org/blas/">CBLAS</a> functions of the same name, without the <span class="tt">cblas_</span> prefix, and call the routines of the C++ layer. With a negative increment <span class="tt">inc</span>, the element of index <span class="tt">i</span> of a vector of size <span class="tt">n</span> is at <span class="tt">x[(n - 1 - i) * |inc|]</span>, as in CBLAS. The enumerations have the values of their CBLAS counterparts.</p>
-<p>A function checks with <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a> the arguments that the reference passes to <span class="tt">xerbla</span>. Outside these checks, the functions behave as the reference BLAS of LAPACK 3.10 and later.</p>
-<div class="fragment"><div class="line">std::vector&lt;double&gt; a = {1, 2, 3, 4, 5, 6}, x = {1, 1, 1}, y(2);</div>
-<div class="line"><a class="code hl_function" href="group__meatballs__cblas__gemv.html#gaec0440cbad9c54b92b04c6cf0a77b48c">mbs::cblas::dgemv</a>(<a class="code hl_enumvalue" href="group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5.html#ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c">mbs::cblas::order::row_major</a>, <a class="code hl_enumvalue" href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13">mbs::cblas::transpose::no_trans</a>, 2, 3, 1.,</div>
-<div class="line">                  a.data(), 3, x.data(), 1, 0., y.data(), 1);</div>
-<div class="ttc" id="agroup__meatballs__cblas__gemv_html_gaec0440cbad9c54b92b04c6cf0a77b48c"><div class="ttname"><a href="group__meatballs__cblas__gemv.html#gaec0440cbad9c54b92b04c6cf0a77b48c">mbs::cblas::dgemv</a></div><div class="ttdeci">void dgemv(order o, transpose t, int m, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</div><div class="ttdoc">Form on double.</div><div class="ttdef"><b>Definition</b> cblas.hpp:723</div></div>
-<div class="ttc" id="agroup__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807_html_ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13"><div class="ttname"><a href="group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807.html#ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13">mbs::cblas::transpose::no_trans</a></div><div class="ttdeci">@ no_trans</div><div class="ttdoc">CblasNoTrans, the matrix itself</div><div class="ttdef"><b>Definition</b> cblas.hpp:35</div></div>
-<div class="ttc" id="agroup__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5_html_ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c"><div class="ttname"><a href="group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5.html#ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c">mbs::cblas::order::row_major</a></div><div class="ttdeci">@ row_major</div><div class="ttdoc">CblasRowMajor, the elements of a row are contiguous</div><div class="ttdef"><b>Definition</b> cblas.hpp:28</div></div>
-</div><!-- fragment --></div></div><!-- contents -->
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="gae0bd9239c3b383aa77f6e0a167ba568b" name="gae0bd9239c3b383aa77f6e0a167ba568b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0bd9239c3b383aa77f6e0a167ba568b">&#9670;&#160;</a></span>diag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gae0bd9239c3b383aa77f6e0a167ba568b">mbs::cblas::diag</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+
+<p>Diagonal of a triangular matrix, with the values of <span class="tt">CBLAS_DIAG</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b" name="ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b"></a>non_unit&#160;</td><td class="fielddoc"><p><span class="tt">CblasNonUnit</span>, the diagonal is read from memory </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552" name="ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552"></a>unit&#160;</td><td class="fielddoc"><p><span class="tt">CblasUnit</span>, the diagonal is taken as ones and not read </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac58c3b0b3865dbbb97f8509852d323b5" name="gac58c3b0b3865dbbb97f8509852d323b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac58c3b0b3865dbbb97f8509852d323b5">&#9670;&#160;</a></span>order</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gac58c3b0b3865dbbb97f8509852d323b5">mbs::cblas::order</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+
+<p>Matrix storage order, with the values of <span class="tt">CBLAS_ORDER</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c" name="ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c"></a>row_major&#160;</td><td class="fielddoc"><p><span class="tt">CblasRowMajor</span>, the elements of a row are contiguous </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704" name="ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704"></a>col_major&#160;</td><td class="fielddoc"><p><span class="tt">CblasColMajor</span>, the elements of a column are contiguous </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac0b93dd602dc67ad14b00eeb03279fe4" name="gac0b93dd602dc67ad14b00eeb03279fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac0b93dd602dc67ad14b00eeb03279fe4">&#9670;&#160;</a></span>side</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gac0b93dd602dc67ad14b00eeb03279fe4">mbs::cblas::side</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+
+<p>Side of a symmetric or triangular matrix in a product, with the values of <span class="tt">CBLAS_SIDE</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254" name="ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254"></a>left&#160;</td><td class="fielddoc"><p><span class="tt">CblasLeft</span>, the matrix multiplies from the left </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d" name="ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d"></a>right&#160;</td><td class="fielddoc"><p><span class="tt">CblasRight</span>, the matrix multiplies from the right </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaafe3ba9e4f97566493f10ab7318e9807" name="gaafe3ba9e4f97566493f10ab7318e9807"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaafe3ba9e4f97566493f10ab7318e9807">&#9670;&#160;</a></span>transpose</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gaafe3ba9e4f97566493f10ab7318e9807">mbs::cblas::transpose</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+
+<p>Operation on a matrix, with the values of <span class="tt">CBLAS_TRANSPOSE</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13" name="ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13"></a>no_trans&#160;</td><td class="fielddoc"><p><span class="tt">CblasNoTrans</span>, the matrix itself </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5" name="ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5"></a>trans&#160;</td><td class="fielddoc"><p><span class="tt">CblasTrans</span>, the transposed matrix </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a" name="ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a"></a>conj_trans&#160;</td><td class="fielddoc"><p><span class="tt">CblasConjTrans</span>, the transposed matrix for a real element type </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae32d416c2f8041009aac7b7e04745c0d" name="gae32d416c2f8041009aac7b7e04745c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae32d416c2f8041009aac7b7e04745c0d">&#9670;&#160;</a></span>uplo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gae32d416c2f8041009aac7b7e04745c0d">mbs::cblas::uplo</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
+
+<p>Triangle of a matrix, with the values of <span class="tt">CBLAS_UPLO</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a" name="ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a"></a>upper&#160;</td><td class="fielddoc"><p><span class="tt">CblasUpper</span>, the diagonal and the elements above it </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a" name="ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a"></a>lower&#160;</td><td class="fielddoc"><p><span class="tt">CblasLower</span>, the diagonal and the elements below it </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

@@ -2,30 +2,25 @@
 \hypertarget{group__meatballs__sbmv}{}\label{group__meatballs__sbmv}\index{mbs::sbmv@{mbs::sbmv}}
 
 
-Multiplies a vector by a symmetric band matrix.  
-
+\doxysubsubsection{Detailed Description}
+Multiplies a symmetric band matrix by a vector. 
 
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2_ga5195ecba90b3e1a8ce085d0a268aeaf2}{mbs::\+sbmv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2}{mbs::\+sbmv}} (\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Multiplies a vector by a symmetric band matrix. 
-
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__sbmv_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2_ga5195ecba90b3e1a8ce085d0a268aeaf2}\index{mbs::sbmv@{mbs::sbmv}!sbmv@{sbmv}}
+\Hypertarget{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2}\index{mbs::sbmv@{mbs::sbmv}!sbmv@{sbmv}}
 \index{sbmv@{sbmv}!mbs::sbmv@{mbs::sbmv}}
 \doxysubsubsubsection{\texorpdfstring{sbmv()}{sbmv()}}
-{\footnotesize\ttfamily \label{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2_ga5195ecba90b3e1a8ce085d0a268aeaf2} 
-template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
-void mbs::\+sbmv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{beta}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+sbmv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{beta}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
 
 
 
@@ -33,15 +28,14 @@ void mbs::\+sbmv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__mea
 
 Computes $y \leftarrow \alpha A x + \beta y$ for the symmetric band matrix $A$ given by its triangle {\ttfamily a}.
 
-The routine reads the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a view built by \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}, and no element outside it. The storage given to \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band} is in the band format of the BLAS, a matrix whose column j contains the elements of the band that lie in column j of the triangle.
+\[ y_i \leftarrow \alpha \sum_{j=\max(0,\, i-k)}^{\min(n-1,\, i+k)} a_{ij}\, x_j
+    + \beta\, y_i, \qquad i = 0, \ldots, n-1, \] where $k$ is the number of diagonals on either side of the main one, and $a_{ij} = a_{ji}$ is read from the triangle.
 
-With \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}, the triangle covers the {\ttfamily ku} diagonals above the main one, and with \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} the {\ttfamily kl} diagonals below it.
+The routine reads only the triangle that \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a view built by \doxylink{group__meatballs__band_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}. The storage given to \doxylink{group__meatballs__band_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band} is in the BLAS band format:\+ its column j contains the elements of the band in column j of the triangle. With \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}, the triangle has the {\ttfamily ku} diagonals above the main one, and with \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} the {\ttfamily kl} diagonals below it.
 
-When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily a} nor {\ttfamily x}.
+When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily a} nor {\ttfamily x}. When {\ttfamily beta} is zero, the routine does not read the initial values of {\ttfamily y}.
 
-When {\ttfamily beta} is zero, the routine does not read the initial content of {\ttfamily y}.
-
-The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matrix.
+The routine performs at most $2n(2k + 1)$ operations.
 
 \doxysubsubsubsection*{Header file }
 
@@ -59,7 +53,7 @@ The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matr
 \DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ str\textcolor{keywordtype}{id}ed\_vector\ X,\ writable\_vector\ Y>}
-\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2_ga5195ecba90b3e1a8ce085d0a268aeaf2}{sbmv}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ beta,}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2}{sbmv}}(\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ beta,}
 \DoxyCodeLine{\ \ \ \ Y\ \textcolor{keyword}{const}\&\ y);}
 \DoxyCodeLine{\}}
 
@@ -70,34 +64,40 @@ The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matr
 
 
 \begin{DoxyItemize}
-\item {\ttfamily alpha}:\+ scale of $A x$.
-\item {\ttfamily a}:\+ triangle of the band matrix built by \doxylink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}.
-\item {\ttfamily x}:\+ vector to multiply.
-\item {\ttfamily beta}:\+ scale of {\ttfamily y}.
-\item {\ttfamily y}:\+ vector to update.
+\item {\ttfamily alpha}:\+ scale factor of $A x$.
+\item {\ttfamily a}:\+ triangle of the band matrix built by \doxylink{group__meatballs__band_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::\+band}.
+\item {\ttfamily x}:\+ vector of $n$ elements to multiply.
+\item {\ttfamily beta}:\+ scale factor of {\ttfamily y}.
+\item {\ttfamily y}:\+ vector of $n$ elements to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{External references }
+
+
+\begin{DoxyItemize}
+\item \href{https://www.netlib.org/lapack/explore-html/da/dd4/group__hbmv.html}{\texttt{Netlib:\+ sbmv}}
 \end{DoxyItemize}
 
 \doxysubsubsubsection*{Example }
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ vector\ by\ a\ symmetric\ tridiagonal\ matrix"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ Each\ column\ contains\ the\ diagonal\ and\ the\ subdiagonal\ of\ the\ lower\ band}}
 \DoxyCodeLine{\ \ std::vector<double>\ s\ =\ \{2,\ -\/1,\ 2,\ -\/1,\ 2,\ 0\};}
 \DoxyCodeLine{\ \ std::vector<double>\ x\ =\ \{1,\ 1,\ 1\},\ y(3);}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ A\ =\ \doxymbox{\hyperlink{group__meatballs__views_ga6365b9e7f043c13b3a63a06e39fa4930_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::band}}(\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}(s.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}}),\ 3,\ 3,\ 1,\ 0);}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2_ga5195ecba90b3e1a8ce085d0a268aeaf2}{mbs::sbmv}}(1.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x),\ 0.,\ std::span(y));}
+\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ A\ =\ \doxymbox{\hyperlink{group__meatballs__band_ga6365b9e7f043c13b3a63a06e39fa4930}{mbs::band}}(\doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}(s.data(),\ 2,\ 3,\ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}}),\ 3,\ 3,\ 1,\ 0);}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__sbmv_ga5195ecba90b3e1a8ce085d0a268aeaf2}{mbs::sbmv}}(1.,\ \doxymbox{\hyperlink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x),\ 0.,\ std::span(y));}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{1,\ 0,\ 1\}));}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}y\ =\ "{}}\ <<\ y[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y[\ 2\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

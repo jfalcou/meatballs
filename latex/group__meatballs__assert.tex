@@ -2,28 +2,23 @@
 \hypertarget{group__meatballs__assert}{}\label{group__meatballs__assert}\index{MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}}
 
 
-Checks a run-\/time condition in every build.  
-
+\doxysubsubsection{Detailed Description}
+Checks a run-\/time condition in every build. 
 
 \doxysubsubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
-\+\#define \doxymbox{\hyperlink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\+\_\+\+ASSERT}}(COND, ...)
+\+\#define \doxymbox{\hyperlink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\+\_\+\+ASSERT}}(COND, ...)
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Checks a run-\/time condition in every build. 
-
 
 
 \label{doc-define-members}
 \Hypertarget{group__meatballs__assert_doc-define-members}
 \doxysubsubsection{Macro Definition Documentation}
-\Hypertarget{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6}\index{MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}!MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}}
+\Hypertarget{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6}\index{MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}!MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}}
 \index{MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}!MEATBALLS\_ASSERT@{MEATBALLS\_ASSERT}}
 \doxysubsubsubsection{\texorpdfstring{MEATBALLS\_ASSERT}{MEATBALLS\_ASSERT}}
-{\footnotesize\ttfamily \label{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6} 
+{\footnotesize\ttfamily \label{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6} 
 \+\#define MEATBALLS\+\_\+\+ASSERT(\begin{DoxyParamCaption}\item[{}]{COND}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
 
 
@@ -38,9 +33,9 @@ Checks a run-\/time condition in every build.
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \#COND,\ std::source\_location::current()\ \_\_VA\_OPT\_\_(,\ )\ \_\_VA\_ARGS\_\_))}
 
 \end{DoxyCode}
-If {\ttfamily COND} is false, writes a diagnostic on the standard error stream and calls {\ttfamily std::\+abort()}. The diagnostic gives the text of {\ttfamily COND} and its location in the source, then the extra arguments. {\ttfamily NDEBUG} has no effect on it.
+If {\ttfamily COND} is false, writes a diagnostic to the standard error stream and calls {\ttfamily std::\+abort()}. The diagnostic contains the text of {\ttfamily COND} and its source location, followed by the extra arguments. {\ttfamily NDEBUG} has no effect on it.
 
-A static function {\ttfamily assertion\+\_\+failed} of \doxylink{structmbs_1_1config_1_1overrides}{mbs::\+config::\+overrides} replaces the diagnostic, and {\ttfamily std::\+abort()} is still called after it returns. A {\ttfamily \doxylink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\+\_\+\+ASSERT}} defined before the first header of {\bfseries{MEATBALLS}} replaces this macro.
+A static member function {\ttfamily assertion\+\_\+failed} in \doxylink{structmbs_1_1config_1_1overrides}{mbs::\+config::\+overrides} replaces the diagnostic, and {\ttfamily std::\+abort()} is still called after it returns. A {\ttfamily \doxylink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\+\_\+\+ASSERT}} defined before any {\bfseries{MEATBALLS}} header is included replaces this macro.
 
 \doxysubsubsubsection*{Header file }
 
@@ -72,16 +67,22 @@ A static function {\ttfamily assertion\+\_\+failed} of \doxylink{structmbs_1_1co
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdexcept>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Report\ a\ failed\ check\ to\ the\ handler\ of\ mbs\_config.hpp"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
-\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ handler\ of\ mbs\_config.hpp\ throws\ in\ place\ of\ the\ report\ on\ std::cerr}}
-\DoxyCodeLine{\ \ TTS\_THROW(\doxymbox{\hyperlink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\_ASSERT}}(1\ +\ 1\ ==\ 3,\ \textcolor{stringliteral}{"{}arithmetic"{}}),\ std::logic\_error);}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ handler\ in\ mbs\_config.hpp\ throws\ instead\ of\ printing\ the\ report\ to\ std::cerr}}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{\ \ \{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{group__meatballs__assert_ga6cd327944543973d0d000e7772d2c6c6}{MEATBALLS\_ASSERT}}(1\ +\ 1\ ==\ 3,\ \textcolor{stringliteral}{"{}arithmetic"{}});}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{catch}(std::logic\_error\ \textcolor{keyword}{const}\&\ e)}
+\DoxyCodeLine{\ \ \{}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}failed\ check:\ "{}}\ <<\ e.what()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

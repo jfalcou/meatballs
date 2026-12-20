@@ -2,30 +2,25 @@
 \hypertarget{group__meatballs__symv}{}\label{group__meatballs__symv}\index{mbs::symv@{mbs::symv}}
 
 
-Multiplies a vector by a symmetric matrix.  
-
+\doxysubsubsection{Detailed Description}
+Multiplies a symmetric matrix by a vector. 
 
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}{mbs::\+symv}} (\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
+{\footnotesize template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ }\\void \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d}{mbs::\+symv}} (\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ alpha, \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&a, X const \&x, \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$ beta, Y const \&y)
 \end{DoxyCompactItemize}
-
-
-\doxysubsubsection{Detailed Description}
-Multiplies a vector by a symmetric matrix. 
-
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__symv_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}\index{mbs::symv@{mbs::symv}!symv@{symv}}
+\Hypertarget{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d}\index{mbs::symv@{mbs::symv}!symv@{symv}}
 \index{symv@{symv}!mbs::symv@{mbs::symv}}
 \doxysubsubsubsection{\texorpdfstring{symv()}{symv()}}
-{\footnotesize\ttfamily \label{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d} 
-template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
-void mbs::\+symv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{beta}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d} 
+template$<$typename S, \doxymbox{\hyperlink{group__meatballs__views_ga4729b8948413ada1ddba228fc07e4789}{uplo}} P, strided\+\_\+vector X, writable\+\_\+vector Y$>$ \\
+void mbs::\+symv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{alpha}{, }\item[{\doxymbox{\hyperlink{structmbs_1_1triangle}{triangle}}$<$ S, P $>$ const \&}]{a}{, }\item[{X const \&}]{x}{, }\item[{\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\+\_\+t}}$<$ Y $>$}]{beta}{, }\item[{Y const \&}]{y}{}\end{DoxyParamCaption})}
 
 
 
@@ -33,13 +28,14 @@ void mbs::\+symv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__mea
 
 Computes $y \leftarrow \alpha A x + \beta y$ for the symmetric matrix $A$ given by its triangle {\ttfamily a}.
 
-The routine reads the triangle that \doxylink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__views_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in a matrix view. Of the n by n elements of the view, the routine reads the n(n + 1)/\+2 that lie in the triangle, and the elements outside it may contain any value.
+\[ y_i \leftarrow \alpha \sum_{j=0}^{n-1} a_{ij}\, x_j + \beta\, y_i, \qquad i = 0, \ldots,
+    n-1, \] where $a_{ij} = a_{ji}$ is read from the triangle, below the diagonal for \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} and above it for \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}.
 
-When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily a} nor {\ttfamily x}.
+The routine reads only the n(n + 1)/\+2 elements of the triangle that \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower} or \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper} selects in an n-\/by-\/n matrix view, and the elements outside it may contain any value.
 
-When {\ttfamily beta} is zero, the routine does not read the initial content of {\ttfamily y}.
+When {\ttfamily alpha} is zero, the routine reads neither {\ttfamily a} nor {\ttfamily x}. When {\ttfamily beta} is zero, the routine does not read the initial values of {\ttfamily y}.
 
-The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matrix.
+The routine performs $2n^2$ operations. From order 363 on, each thread adds the products of its column range to a buffer of its own, so the rounding of the result depends on the number of threads.
 
 \doxysubsubsubsection*{Header file }
 
@@ -57,7 +53,7 @@ The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matr
 \DoxyCodeLine{\textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacembs}{mbs}}}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ S,\ uplo\ P,\ str\textcolor{keywordtype}{id}ed\_vector\ X,\ writable\_vector\ Y>}
-\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}{symv}}(\doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{group__meatballs__views_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ beta,}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d}{symv}}(\doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ alpha,\ \doxymbox{\hyperlink{structmbs_1_1triangle}{triangle<S,\ P>}}\ \textcolor{keyword}{const}\&\ a,\ X\ \textcolor{keyword}{const}\&\ x,\ \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{value\_t<Y>}}\ beta,}
 \DoxyCodeLine{\ \ \ \ Y\ \textcolor{keyword}{const}\&\ y);}
 \DoxyCodeLine{\}}
 
@@ -68,34 +64,40 @@ The size of {\ttfamily x} and of {\ttfamily y} is the number of rows of the matr
 
 
 \begin{DoxyItemize}
-\item {\ttfamily alpha}:\+ scale of $A x$.
+\item {\ttfamily alpha}:\+ scale factor of $A x$.
 \item {\ttfamily a}:\+ triangle of the matrix.
-\item {\ttfamily x}:\+ vector to multiply.
-\item {\ttfamily beta}:\+ scale of {\ttfamily y}.
-\item {\ttfamily y}:\+ vector to update.
+\item {\ttfamily x}:\+ vector of $n$ elements to multiply.
+\item {\ttfamily beta}:\+ scale factor of {\ttfamily y}.
+\item {\ttfamily y}:\+ vector of $n$ elements to update.
+\end{DoxyItemize}
+
+\doxysubsubsubsection*{External references }
+
+
+\begin{DoxyItemize}
+\item \href{https://www.netlib.org/lapack/explore-html/db/d17/group__hemv.html}{\texttt{Netlib:\+ symv}}
 \end{DoxyItemize}
 
 \doxysubsubsubsection*{Example }
 
 
 \begin{DoxyCodeInclude}{0}
-\DoxyCodeLine{\textcolor{preprocessor}{\#define\ TTS\_MAIN}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <meatballs/meatballs.hpp>}}
-\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <tts/tts.hpp>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <span>}}
 \DoxyCodeLine{\textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{}
-\DoxyCodeLine{TTS\_CASE(\textcolor{stringliteral}{"{}Multiply\ a\ vector\ by\ a\ symmetric\ matrix"{}})}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ upper\ element,\ 99,\ is\ outside\ the\ lower\ triangle\ and\ is\ not\ read}}
 \DoxyCodeLine{\ \ std::vector<double>\ \ \ \ a\ =\ \{2,\ 1,\ 99,\ 3\};}
 \DoxyCodeLine{\ \ std::vector<double>\ \ \ \ x\ =\ \{1,\ 1\},\ y(2);}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_ga8b0950f88f276caf8b22c223c4f7f822_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
-\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d_ga923b91564fbe64186abb4d9b9eb4c49d}{mbs::symv}}(1.,\ \doxymbox{\hyperlink{group__meatballs__views_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x),\ 0.,\ std::span(y));}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{classmbs_1_1matrix__view}{mbs::matrix\_view}}\ \textcolor{keyword}{const}\ A(a.data(),\ 2,\ 2,\ \doxymbox{\hyperlink{group__meatballs__views_gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704}{mbs::layout::col\_major}});}
+\DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__symv_ga923b91564fbe64186abb4d9b9eb4c49d}{mbs::symv}}(1.,\ \doxymbox{\hyperlink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::lower}}(A),\ std::span(x),\ 0.,\ std::span(y));}
 \DoxyCodeLine{}
-\DoxyCodeLine{\ \ TTS\_EQUAL(y,\ (std::vector<double>\ \{3,\ 4\}));}
-\DoxyCodeLine{\};}
+\DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}y\ =\ "{}}\ <<\ y[\ 0\ ]\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y[\ 1\ ]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\}}
 
 \end{DoxyCodeInclude}
  

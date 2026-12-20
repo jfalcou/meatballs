@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-19 13:16:28</td>
+      <td>2026-12-20 21:09:36</td>
     </tr>
   </table>
 </div>
@@ -210,7 +210,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @brief Settings of the library, and the user settings that replace them</span></td>
+      <td class="src "><span class="c1">//! @brief Library settings, and the user settings that override them</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l18" href="#l18">18</a></td>
@@ -245,7 +245,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief User settings that replace the defaults of the library</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief User settings that override the library defaults</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l23" href="#l23">23</a></td>
@@ -259,14 +259,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! The library defines it empty. A file `mbs_config.hpp` on the include path defines it instead,</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! The library defines it as an empty struct. A file `mbs_config.hpp` on the include path defines</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l25" href="#l25">25</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! and each member it declares replaces one default of the library.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! it instead, and each member declared there overrides one library default.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l26" href="#l26">26</a></td>
@@ -287,7 +287,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! replaces the report of a failed check of MEATBALLS_ASSERT. Its arguments are:</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! replaces the report that MEATBALLS_ASSERT prints when a check fails. It receives:</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l29" href="#l29">29</a></td>
@@ -623,14 +623,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! If `COND` is false, writes a diagnostic on the standard error stream and calls `std::abort()`.</span></td>
+      <td class="src "><span class="c1">//! If `COND` is false, writes a diagnostic to the standard error stream and calls `std::abort()`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l77" href="#l77">77</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! The diagnostic gives the text of `COND` and its location in the source, then the extra</span></td>
+      <td class="src "><span class="c1">//! The diagnostic contains the text of `COND` and its source location, followed by the extra</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l78" href="#l78">78</a></td>
@@ -651,21 +651,21 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! A static function `assertion_failed` of mbs::config::overrides replaces the diagnostic, and</span></td>
+      <td class="src "><span class="c1">//! A static member function `assertion_failed` in mbs::config::overrides replaces the diagnostic,</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l81" href="#l81">81</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `std::abort()` is still called after it returns. A `MEATBALLS_ASSERT` defined before the first</span></td>
+      <td class="src "><span class="c1">//! and `std::abort()` is still called after it returns. A `MEATBALLS_ASSERT` defined before any</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l82" href="#l82">82</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! header of **MEATBALLS** replaces this macro.</span></td>
+      <td class="src "><span class="c1">//! **MEATBALLS** header is included replaces this macro.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l83" href="#l83">83</a></td>
@@ -784,7 +784,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @snippet config/doc/assert.cpp snippet</span></td>
+      <td class="src "><span class="c1">//! @include config/doc/assert.cpp</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l100" href="#l100">100</a></td>
@@ -917,14 +917,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! If `NDEBUG` is defined where the first header of **MEATBALLS** is included, does nothing and</span></td>
+      <td class="src "><span class="c1">//! If `NDEBUG` is defined when the first **MEATBALLS** header is included, does nothing and does</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l119" href="#l119">119</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! does not evaluate `COND`. Otherwise expands to `MEATBALLS_ASSERT(COND, ...)`.</span></td>
+      <td class="src "><span class="c1">//! not evaluate `COND`. Otherwise expands to `MEATBALLS_ASSERT(COND, ...)`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l120" href="#l120">120</a></td>
@@ -938,21 +938,21 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! Every routine checks its preconditions with it, and the CBLAS functions check the arguments that</span></td>
+      <td class="src "><span class="c1">//! Every routine checks its preconditions with it, and the CBLAS functions check the arguments for</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l122" href="#l122">122</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! the reference BLAS passes to `xerbla`. A `MEATBALLS_ASSUME` defined before the first header of</span></td>
+      <td class="src "><span class="c1">//! which the reference BLAS calls `xerbla`. A `MEATBALLS_ASSUME` defined before any **MEATBALLS**</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l123" href="#l123">123</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! **MEATBALLS** replaces this macro.</span></td>
+      <td class="src "><span class="c1">//! header is included replaces this macro.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l124" href="#l124">124</a></td>
@@ -1071,7 +1071,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @snippet config/doc/assume.cpp snippet</span></td>
+      <td class="src "><span class="c1">//! @include config/doc/assume.cpp</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l141" href="#l141">141</a></td>

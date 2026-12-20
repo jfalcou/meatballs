@@ -140,17 +140,74 @@ $(function(){initNavTree('group__meatballs__assume.html','',''); });
   <div class="headertitle"><div class="title">MEATBALLS_ASSUME <div class="ingroups"><a class="el" href="group__meatballs__configuration.html">Configuration</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Checks a precondition unless <span class="tt">NDEBUG</span> is defined.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:gae91ede88ae2d4b22c7755fe1dd0d2a2f" id="r_gae91ede88ae2d4b22c7755fe1dd0d2a2f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__meatballs__assume_gae91ede88ae2d4b22c7755fe1dd0d2a2f.html#gae91ede88ae2d4b22c7755fe1dd0d2a2f">MEATBALLS_ASSUME</a>(COND, ...)</td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Checks a precondition unless <span class="tt">NDEBUG</span> is defined. </p>
-</div></div><!-- contents -->
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gae91ede88ae2d4b22c7755fe1dd0d2a2f" id="r_gae91ede88ae2d4b22c7755fe1dd0d2a2f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gae91ede88ae2d4b22c7755fe1dd0d2a2f">MEATBALLS_ASSUME</a>(COND, ...)</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="gae91ede88ae2d4b22c7755fe1dd0d2a2f" name="gae91ede88ae2d4b22c7755fe1dd0d2a2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae91ede88ae2d4b22c7755fe1dd0d2a2f">&#9670;&#160;</a></span>MEATBALLS_ASSUME</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MEATBALLS_ASSUME</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>COND</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/configuration.hpp&gt;</code></p>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="group__meatballs__assert.html#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a>(COND __VA_OPT__(, ) __VA_ARGS__)</div>
+<div class="ttc" id="agroup__meatballs__assert_html_ga6cd327944543973d0d000e7772d2c6c6"><div class="ttname"><a href="group__meatballs__assert.html#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT</a></div><div class="ttdeci">#define MEATBALLS_ASSERT(COND,...)</div><div class="ttdef"><b>Definition</b> configuration.hpp:102</div></div>
+</div><!-- fragment --><p>If <span class="tt">NDEBUG</span> is defined when the first <b>MEATBALLS</b> header is included, does nothing and does not evaluate <span class="tt">COND</span>. Otherwise expands to <span class="tt"><a class="el" href="group__meatballs__assert.html#ga6cd327944543973d0d000e7772d2c6c6">MEATBALLS_ASSERT(COND, ...)</a></span>.</p>
+<p>Every routine checks its preconditions with it, and the CBLAS functions check the arguments for which the reference BLAS calls <span class="tt">xerbla</span>. A <span class="tt"><a class="el" href="#gae91ede88ae2d4b22c7755fe1dd0d2a2f">MEATBALLS_ASSUME</a></span> defined before any <b>MEATBALLS</b> header is included replaces this macro.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Macro form </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define MEATBALLS_ASSUME(COND, ...)</span></div>
+</div><!-- fragment --><h3 class="groupheader">Parameters </h3>
+<ul>
+<li><span class="tt">COND</span>: expression converted to <span class="tt">bool</span>.</li>
+<li><span class="tt">...</span>: values appended to the diagnostic.</li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#undef NDEBUG</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3}, y = {4, 5};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// With NDEBUG undefined, the size check runs and the handler in mbs_config.hpp throws</span></div>
+<div class="line">  <span class="keywordflow">try</span></div>
+<div class="line">  {</div>
+<div class="line">    <a class="code hl_function" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a>(2., std::span(x), std::span(y));</div>
+<div class="line">  }</div>
+<div class="line">  <span class="keywordflow">catch</span>(std::logic_error <span class="keyword">const</span>&amp; e)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;failed check: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__meatballs__axpy_html_ga2cb066cf575e752534d93b55167339b2"><div class="ttname"><a href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a></div><div class="ttdeci">void axpy(value_t&lt; Y &gt; alpha, X const &amp;x, Y const &amp;y)</div><div class="ttdef"><b>Definition</b> axpy.hpp:54</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

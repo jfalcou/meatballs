@@ -2,21 +2,16 @@
 \hypertarget{structmbs_1_1config_1_1overrides}{}\label{structmbs_1_1config_1_1overrides}\index{mbs::config::overrides@{mbs::config::overrides}}
 
 
-User settings that replace the defaults of the library.  
-
-
-
-
 {\ttfamily \+\#include $<$meatballs/\+configuration.\+hpp$>$}
 
 
 
 \doxysubsection{Detailed Description}
-User settings that replace the defaults of the library. 
+User settings that override the library defaults. 
 
-The library defines it empty. A file {\ttfamily mbs\+\_\+config.\+hpp} on the include path defines it instead, and each member it declares replaces one default of the library.
+The library defines it as an empty struct. A file {\ttfamily mbs\+\_\+config.\+hpp} on the include path defines it instead, and each member declared there overrides one library default.
 
-A static function {\ttfamily assertion\+\_\+failed(char const\texorpdfstring{$\ast$}{*}, std::\+source\+\_\+location, auto const\&...)} replaces the report of a failed check of MEATBALLS\+\_\+\+ASSERT. Its arguments are:\+
+A static function {\ttfamily assertion\+\_\+failed(char const\texorpdfstring{$\ast$}{*}, std::\+source\+\_\+location, auto const\&...)} replaces the report that MEATBALLS\+\_\+\+ASSERT prints when a check fails. It receives:\+
 \begin{DoxyItemize}
 \item the text of the condition.
 \item the location of the check.
