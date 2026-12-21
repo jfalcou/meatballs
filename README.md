@@ -23,8 +23,8 @@ of routines for vector and matrix operations.
   order.
 - **SIMD and threads**: the kernels are vectorized with [EVE](https://jfalcou.github.io/eve) and run
   on OpenMP threads, without assembly. EVE provides portable SIMD wrappers.
-- **CBLAS interface**: the CBLAS functions for `float` and `double` are in namespace `mbs::cblas`,
-  with the same argument lists.
+- **CBLAS interface**: a source file defines the CBLAS functions and the Fortran BLAS symbols for
+  `float` and `double` under their reference names, and a project compiles it with its own flags.
 
 ## Example
 

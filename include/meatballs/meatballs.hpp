@@ -7,7 +7,6 @@
 //======================================================================================================================
 #pragma once
 
-#include <meatballs/cblas.hpp>
 #include <meatballs/concepts.hpp>
 #include <meatballs/configuration.hpp>
 #include <meatballs/level1.hpp>

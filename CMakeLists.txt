@@ -61,6 +61,7 @@ copa_setup_install(
   DOC ${PROJECT_SOURCE_DIR}/LICENSE.md
   INCLUDE ${PROJECT_SOURCE_DIR}/include/meatballs)
 
+install(FILES ${PROJECT_SOURCE_DIR}/src/cblas.cpp DESTINATION ${CMAKE_INSTALL_DATADIR}/meatballs)
 target_link_libraries(meatballs_lib INTERFACE eve::eve)
 
 if(MEATBALLS_USE_OPENMP)

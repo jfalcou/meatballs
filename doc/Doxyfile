@@ -12,7 +12,7 @@ LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test .
-FILE_PATTERNS          = *.hpp *.md
+FILE_PATTERNS          = *.h *.hpp *.md
 
 ## How much of a page to unfold
 SEPARATE_MEMBER_PAGES  = NO

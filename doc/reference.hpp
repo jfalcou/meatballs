@@ -68,19 +68,101 @@
 
 //======================================================================================================================
 //! @defgroup meatballs_cblas CBLAS interface
-//! @brief Functions with the argument lists of the reference CBLAS.
+//! @brief C functions with the names and the argument lists of the reference CBLAS.
 //!
-//! Each `mbs::cblas` function has the name of a [CBLAS](https://www.netlib.org/blas/) function
-//! without its `cblas_` prefix. It takes the same arguments and calls the corresponding C++ routine.
-//! A negative increment `inc` is interpreted as in CBLAS: element `i` of a vector of size `n` is then
-//! at `x[(n - 1 - i) * |inc|]`, while an mbs::vector_view with a negative stride has its element 0
-//! at `data()`. The enumerators have the same values as in CBLAS.
+//! The header `<meatballs/cblas.h>` declares the [CBLAS](https://www.netlib.org/blas/) functions
+//! for `float` and `double`, and the source file `src/cblas.cpp` implements them with the C++
+//! routines. A C program written for another CBLAS uses them by replacing `#include <cblas.h>` with
+//! `#include <meatballs/cblas.h>`.
 //!
-//! @ref meatballs_assume "MEATBALLS_ASSUME" checks the arguments for which the reference calls
-//! `xerbla`. Apart from these checks, a function returns what the reference BLAS of LAPACK 3.10 and
-//! later returns, up to the rounding of the sums.
+//! ## Building
 //!
-//! @godbolt{doc/reference/cblas.cpp}
+//! A project compiles `src/cblas.cpp` once, with its own compiler flags, and links the object file
+//! into its program or into one of its libraries. The flags select the instruction set, for example
+//! AVX2 with `-mavx2`.
+//!
+//! The installation copies the file to `share/meatballs/cblas.cpp`
+//! ([Installation](@ref setup-cblas)).
+//!
+//! The header compiles in C89 or a later C standard, and in C++. It includes the C99 header
+//! `<stdint.h>`, which GCC and Clang also provide under `-std=c89`.
+//!
+//! ## Arguments
+//!
+//! Each function takes the arguments of its CBLAS counterpart, and the enumerators have the CBLAS
+//! values.
+//!
+//! The sizes, the leading dimensions, and the increments have the type `CBLAS_INT`. It is
+//! `int32_t`, or `int64_t` when `WeirdNEC` is defined, unless the project defines `CBLAS_INT`
+//! before including the header. The reference CBLAS follows the same rule.
+//!
+//! A project that defines `CBLAS_INT` or `WeirdNEC`, for example with `-DCBLAS_INT=int64_t`,
+//! compiles `src/cblas.cpp` with the same definition. A program built from two different
+//! definitions links without an error, and the functions then read each integer argument as the
+//! wrong type.
+//!
+//! The storage order has the type `CBLAS_ORDER`, and `CBLAS_LAYOUT` names the same type, so code
+//! written for OpenBLAS or for the reference CBLAS compiles unchanged.
+//!
+//! A negative increment `inc` is interpreted as in CBLAS: element `i` of a vector of size `n` is at
+//! `x[(n - 1 - i) * |inc|]`, while an mbs::vector_view with a negative stride has its element 0 at
+//! `data()`.
+//!
+//! ## Fortran symbols
+//!
+//! `src/cblas.cpp` also defines the Fortran BLAS symbols for `float` and `double`, such as
+//! `dgemm_`. LAPACK, or any program written for a Fortran BLAS, links against them for the real
+//! routines. The complex symbols, such as `zgemm_`, still come from the BLAS that LAPACK is linked
+//! against. The header declares none of the Fortran symbols.
+//!
+//! The symbols follow the gfortran calling convention:
+//!
+//! - every argument is passed by address, an integer as a `CBLAS_INT`.
+//! - each character argument adds a hidden length of type `size_t` after the other arguments.
+//! - `sdot_`, `snrm2_`, and `sasum_` return `float`.
+//!
+//! Each symbol calls its `cblas_` function, with the order `CblasColMajor` for a level 2 or level 3
+//! function.
+//!
+//! Only the first letter of a character argument is read, in uppercase or lowercase. An invalid
+//! letter fails the check described in [Argument checks](@ref meatballs_cblas_checks).
+//!
+//! `isamax_` and `idamax_` return a 1-based index, and 0 when `n` is less than 1 or `incx` is not
+//! positive, as in the Fortran reference.
+//!
+//! `src/cblas.cpp` does not define `xerbla_` or `lsame_`, which LAPACK defines.
+//!
+//! ## Coverage
+//!
+//! The interface leaves out three parts of the reference CBLAS:
+//!
+//! - `cblas_sdsdot` and the Fortran symbol `sdsdot_`.
+//! - `cblas_xerbla`.
+//! - the complex functions.
+//!
+//! ## Argument checks {#meatballs_cblas_checks}
+//!
+//! The functions and the Fortran symbols call no error handler. A `cblas_xerbla` or an `xerbla_`
+//! that the program defines is never called.
+//!
+//! In the reference CBLAS, a function given an invalid argument calls `cblas_xerbla`, which prints
+//! the routine name and the argument position to standard error, then calls `exit(-1)`.
+//! In **MEATBALLS**, @ref meatballs_assume "MEATBALLS_ASSUME" checks the same arguments. It also
+//! checks that an enumeration value matches an enumerator, and that each character argument of a
+//! Fortran symbol is one of its valid letters. How a failed check is handled depends on how
+//! `src/cblas.cpp` is compiled:
+//!
+//! - by default, the check prints the condition and calls `std::abort`.
+//! - with an [mbs_config.hpp](@ref meatballs_configuration) on the include path, the
+//!   `assertion_failed` handler defined in that file replaces the printed report.
+//! - under `NDEBUG`, which a CMake Release build defines, the checks are removed, and the result of
+//!   a call with an argument that fails a check is undefined.
+//!
+//! ## Example
+//!
+//! A C program built with `src/cblas.cpp`, which prints `y = 6 15`:
+//!
+//! @include doc/reference/cblas.c
 //======================================================================================================================
 
 //======================================================================================================================

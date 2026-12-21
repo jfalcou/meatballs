@@ -69,6 +69,40 @@ find_package(meatballs CONFIG REQUIRED)
 target_link_libraries(my_app PUBLIC meatballs::meatballs)
 ```
 
+# CBLAS interface {#setup-cblas}
+
+The [CBLAS interface](@ref meatballs_cblas) is implemented in `src/cblas.cpp`, which a project
+compiles like one of its own sources, with its own flags.
+
+Linking `meatballs::meatballs` adds the compiler's C++ and OpenMP runtimes (`libstdc++` and
+`libgomp` with g++) to the program.
+
+With CPM, a C project adds the file to its sources and links `meatballs::meatballs`:
+
+```cmake
+project(my_c_app LANGUAGES C CXX)
+
+CPMAddPackage ( NAME meatballs
+                GIT_REPOSITORY "https://github.com/jfalcou/meatballs.git"
+                GIT_TAG main
+              )
+
+add_executable(my_c_app main.c ${meatballs_SOURCE_DIR}/src/cblas.cpp)
+target_link_libraries(my_c_app PRIVATE meatballs::meatballs)
+```
+
+The installation copies the file to `share/meatballs/cblas.cpp`, and the package sets
+`MEATBALLS_CBLAS_SOURCE` to its path:
+
+```cmake
+project(my_c_app LANGUAGES C CXX)
+
+find_package(meatballs CONFIG REQUIRED)
+
+add_executable(my_c_app main.c ${MEATBALLS_CBLAS_SOURCE})
+target_link_libraries(my_c_app PRIVATE meatballs::meatballs)
+```
+
 # Threads
 
 The routines run on OpenMP threads when OpenMP is enabled (`-fopenmp` with g++ and clang), and on

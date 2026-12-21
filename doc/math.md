@@ -42,7 +42,8 @@ columns, so that most of their arithmetic is done in level 3.
   + its kernels are vectorized with [EVE](https://jfalcou.github.io/eve), which provides portable
     SIMD wrappers.
   + the work of a large call is divided among OpenMP threads.
-  + no `cblas_` or Fortran symbol is exported, so LAPACK cannot link against it.
+  + its `cblas_` functions and its Fortran symbols, which LAPACK links against, come from a source
+    file that a project compiles.
 
 # Notation
 
@@ -221,5 +222,5 @@ element, its extents, and a stride per dimension.
   + `mbs::transpose` swaps the extents and the strides of a view, so \f$A^T\f$ needs no copy.
   + `mbs::lower` and `mbs::upper` select the triangle that a symmetric or triangular routine
     reads.
-  + the `mbs::cblas` functions take the CBLAS argument lists, build the views these lists
-    describe, and call the C++ routines.
+  + the `cblas_` functions of `src/cblas.cpp` take the CBLAS argument lists, build the views these
+    lists describe, and call the C++ routines.
