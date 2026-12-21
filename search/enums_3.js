@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['side_0',['side',['../group__meatballs__cblas.html#gac0b93dd602dc67ad14b00eeb03279fe4',1,'mbs::cblas']]]
+  ['uplo_0',['uplo',['../group__meatballs__views.html#ga4729b8948413ada1ddba228fc07e4789',1,'mbs']]]
 ];

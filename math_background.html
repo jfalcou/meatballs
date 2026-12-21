@@ -164,7 +164,7 @@ Basic Linear Algebra Subprograms</h1>
 <ul>
 <li>its kernels are vectorized with <a href="https://jfalcou.github.io/eve">EVE</a>, which provides portable SIMD wrappers.</li>
 <li>the work of a large call is divided among OpenMP threads.</li>
-<li>no <span class="tt">cblas_</span> or Fortran symbol is exported, so LAPACK cannot link against it.</li>
+<li>its <span class="tt">cblas_</span> functions and its Fortran symbols, which LAPACK links against, come from a source file that a project compiles.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Notation</h1>
@@ -314,7 +314,7 @@ Interfaces</h1>
 <ul>
 <li><span class="tt"><a class="el" href="group__meatballs__transpose.html#gacb1522874be28952e8b099a8f185d003">mbs::transpose</a></span> swaps the extents and the strides of a view, so \(A^T\) needs no copy.</li>
 <li><span class="tt"><a class="el" href="group__meatballs__lower.html#ga7758467448cdb32ed5512dccd00b2136">mbs::lower</a></span> and <span class="tt"><a class="el" href="group__meatballs__upper.html#gaaeef370c56c6bbe4566e3d7a9e9568ad">mbs::upper</a></span> select the triangle that a symmetric or triangular routine reads.</li>
-<li>the <span class="tt"><a class="el" href="namespacembs_1_1cblas.html" title="Functions with the reference CBLAS argument lists.">mbs::cblas</a></span> functions take the CBLAS argument lists, build the views these lists describe, and call the C++ routines. </li>
+<li>the <span class="tt">cblas_</span> functions of <span class="tt">src/cblas.cpp</span> take the CBLAS argument lists, build the views these lists describe, and call the C++ routines. </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
 <meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
-<title>meatballs: mbs::cblas::strsm, mbs::cblas::dtrsm</title>
+<title>meatballs: cblas_strsm, cblas_dtrsm</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -135,62 +135,131 @@ $(function(){initNavTree('group__meatballs__cblas__trsm.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">mbs::cblas::strsm, mbs::cblas::dtrsm <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
+  <div class="headertitle"><div class="title">cblas_strsm, cblas_dtrsm <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__trsm.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a>. </p>
-<p><span class="tt"><a class="el" href="#ga261ab9d57175a9be68fb21a91f143500">strsm</a></span> and <span class="tt"><a class="el" href="#ga916419c92aea33c44c079529b765d8a3" title="Overload for double.">dtrsm</a></span> take the arguments of <span class="tt">cblas_strsm</span> and <span class="tt">cblas_dtrsm</span> and call <a class="el" href="group__meatballs__trsm.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a> on the views these arguments describe. </p>
+<p><span class="tt"><a class="el" href="#ga8bbb3b06b7cd5d19c3f8552016ba8226">cblas_strsm</a></span> and <span class="tt"><a class="el" href="#gaf11cd237c79e8149596b65f6b051f80d">cblas_dtrsm</a></span> call <a class="el" href="group__meatballs__trsm.html#ga30100c0c379bffc911e4bb8d32f5fcdd">mbs::trsm</a> on the views their arguments describe. </p>
 </div><table class="memberdecls">
-<tr class="memitem:ga261ab9d57175a9be68fb21a91f143500" id="r_ga261ab9d57175a9be68fb21a91f143500"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga261ab9d57175a9be68fb21a91f143500">mbs::cblas::strsm</a> (<a class="el" href="group__meatballs__cblas.html#gac58c3b0b3865dbbb97f8509852d323b5">order</a> o, <a class="el" href="group__meatballs__cblas.html#gac0b93dd602dc67ad14b00eeb03279fe4">side</a> s, <a class="el" href="group__meatballs__cblas.html#gae32d416c2f8041009aac7b7e04745c0d">uplo</a> u, <a class="el" href="group__meatballs__cblas.html#gaafe3ba9e4f97566493f10ab7318e9807">transpose</a> t, <a class="el" href="group__meatballs__cblas.html#gae0bd9239c3b383aa77f6e0a167ba568b">diag</a> d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</td></tr>
-<tr class="memitem:ga916419c92aea33c44c079529b765d8a3" id="r_ga916419c92aea33c44c079529b765d8a3"><td class="memItemLeft"><a id="ga916419c92aea33c44c079529b765d8a3" name="ga916419c92aea33c44c079529b765d8a3"></a>
-void&#160;</td><td class="memItemRight"><b>mbs::cblas::dtrsm</b> (<a class="el" href="group__meatballs__cblas.html#gac58c3b0b3865dbbb97f8509852d323b5">order</a> o, <a class="el" href="group__meatballs__cblas.html#gac0b93dd602dc67ad14b00eeb03279fe4">side</a> s, <a class="el" href="group__meatballs__cblas.html#gae32d416c2f8041009aac7b7e04745c0d">uplo</a> u, <a class="el" href="group__meatballs__cblas.html#gaafe3ba9e4f97566493f10ab7318e9807">transpose</a> t, <a class="el" href="group__meatballs__cblas.html#gae0bd9239c3b383aa77f6e0a167ba568b">diag</a> d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</td></tr>
-<tr class="memdesc:ga916419c92aea33c44c079529b765d8a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload for <span class="tt">double</span>. <br /></td></tr>
+<tr class="memitem:ga8bbb3b06b7cd5d19c3f8552016ba8226" id="r_ga8bbb3b06b7cd5d19c3f8552016ba8226"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8bbb3b06b7cd5d19c3f8552016ba8226">cblas_strsm</a> (<a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a> layout, <a class="el" href="group__meatballs__cblas.html#ga4eba77400344ce7896faccf423c7fd5d">CBLAS_SIDE</a> side, <a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a> uplo, <a class="el" href="group__meatballs__cblas.html#ga44dfaddb823648755b110dbad849c5a9">CBLAS_TRANSPOSE</a> trans, <a class="el" href="group__meatballs__cblas.html#gaa03704b21f66a3d37d33a2cf65e2cbb3">CBLAS_DIAG</a> diag, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> m, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, float alpha, float const *a, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> lda, float *b, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> ldb)</td></tr>
+<tr class="memitem:gaf11cd237c79e8149596b65f6b051f80d" id="r_gaf11cd237c79e8149596b65f6b051f80d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaf11cd237c79e8149596b65f6b051f80d">cblas_dtrsm</a> (<a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a> layout, <a class="el" href="group__meatballs__cblas.html#ga4eba77400344ce7896faccf423c7fd5d">CBLAS_SIDE</a> side, <a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a> uplo, <a class="el" href="group__meatballs__cblas.html#ga44dfaddb823648755b110dbad849c5a9">CBLAS_TRANSPOSE</a> trans, <a class="el" href="group__meatballs__cblas.html#gaa03704b21f66a3d37d33a2cf65e2cbb3">CBLAS_DIAG</a> diag, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> m, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, double alpha, double const *a, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> lda, double *b, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> ldb)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga261ab9d57175a9be68fb21a91f143500" name="ga261ab9d57175a9be68fb21a91f143500"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga261ab9d57175a9be68fb21a91f143500">&#9670;&#160;</a></span>strsm()</h2>
+<a id="gaf11cd237c79e8149596b65f6b051f80d" name="gaf11cd237c79e8149596b65f6b051f80d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf11cd237c79e8149596b65f6b051f80d">&#9670;&#160;</a></span>cblas_dtrsm()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void mbs::cblas::strsm </td>
+          <td class="memname">void cblas_dtrsm </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac58c3b0b3865dbbb97f8509852d323b5">order</a></td>          <td class="paramname"><span class="paramname"><em>o</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a></td>          <td class="paramname"><span class="paramname"><em>layout</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac0b93dd602dc67ad14b00eeb03279fe4">side</a></td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga4eba77400344ce7896faccf423c7fd5d">CBLAS_SIDE</a></td>          <td class="paramname"><span class="paramname"><em>side</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gae32d416c2f8041009aac7b7e04745c0d">uplo</a></td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a></td>          <td class="paramname"><span class="paramname"><em>uplo</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gaafe3ba9e4f97566493f10ab7318e9807">transpose</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga44dfaddb823648755b110dbad849c5a9">CBLAS_TRANSPOSE</a></td>          <td class="paramname"><span class="paramname"><em>trans</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gae0bd9239c3b383aa77f6e0a167ba568b">diag</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gaa03704b21f66a3d37d33a2cf65e2cbb3">CBLAS_DIAG</a></td>          <td class="paramname"><span class="paramname"><em>diag</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double const *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>ldb</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">double</span>. </p>
+
+</div>
+</div>
+<a id="ga8bbb3b06b7cd5d19c3f8552016ba8226" name="ga8bbb3b06b7cd5d19c3f8552016ba8226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8bbb3b06b7cd5d19c3f8552016ba8226">&#9670;&#160;</a></span>cblas_strsm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cblas_strsm </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a></td>          <td class="paramname"><span class="paramname"><em>layout</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga4eba77400344ce7896faccf423c7fd5d">CBLAS_SIDE</a></td>          <td class="paramname"><span class="paramname"><em>side</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a></td>          <td class="paramname"><span class="paramname"><em>uplo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga44dfaddb823648755b110dbad849c5a9">CBLAS_TRANSPOSE</a></td>          <td class="paramname"><span class="paramname"><em>trans</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gaa03704b21f66a3d37d33a2cf65e2cbb3">CBLAS_DIAG</a></td>          <td class="paramname"><span class="paramname"><em>diag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -205,7 +274,7 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::dtrsm</b> (<a class="el" 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -215,18 +284,13 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::dtrsm</b> (<a class="el" 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ldb</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>ldb</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
-<p>Overload for <span class="tt">float</span>. </p>
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">float</span>. </p>
 
 </div>
 </div>

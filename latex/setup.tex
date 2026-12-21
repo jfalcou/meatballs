@@ -2,7 +2,7 @@
 \hypertarget{setup}{}\label{setup}\index{Installation@{Installation}}
 \label{setup_md__2____w_2meatballs_2meatballs_2doc_2setup}%
 \Hypertarget{setup_md__2____w_2meatballs_2meatballs_2doc_2setup}%
-\hypertarget{setup_autotoc_md16}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{setup_autotoc_md16}
+\hypertarget{setup_autotoc_md21}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{setup_autotoc_md21}
 {\bfseries{MEATBALLS}} is a header-\/only C++20 library, tested in CI with the following compilers:\+
 
 
@@ -32,7 +32,7 @@ The compiler flags select the SIMD instruction set:\+
 \item {\ttfamily -\/march=skylake-\/avx512} for AVX-\/512.
 \item {\ttfamily -\/march=native} for the build machine\textquotesingle{}s instruction set.
 \item no flag for the base instruction set, which is SSE2 on x86-\/64 and NEON on AArch64.
-\end{DoxyItemize}\hypertarget{setup_autotoc_md17}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{setup_autotoc_md17}
+\end{DoxyItemize}\hypertarget{setup_autotoc_md22}{}\doxysection{\texorpdfstring{Installation}{Installation}}\label{setup_autotoc_md22}
 The target to link is {\ttfamily meatballs::\+meatballs}, which also links EVE and Open\+MP.\hypertarget{setup_setup-cpm}{}\doxysubsection{\texorpdfstring{CPM}{CPM}}\label{setup_setup-cpm}
 With \href{https://github.com/cpm-cmake/CPM.cmake}{\texttt{CPM.\+cmake}} included in the project:\+
 
@@ -75,14 +75,48 @@ The installation copies EVE under the same prefix as {\bfseries{MEATBALLS}}. Wit
 \DoxyCodeLine{target\_link\_libraries(my\_app\ PUBLIC\ meatballs::meatballs)}
 
 \end{DoxyCode}
-\hypertarget{setup_autotoc_md18}{}\doxysection{\texorpdfstring{Threads}{Threads}}\label{setup_autotoc_md18}
+\hypertarget{setup_setup-cblas}{}\doxysection{\texorpdfstring{CBLAS interface}{CBLAS interface}}\label{setup_setup-cblas}
+The \doxylink{group__meatballs__cblas}{CBLAS interface} is implemented in {\ttfamily src/\+cblas.\+cpp}, which a project compiles like one of its own sources, with its own flags.
+
+Linking {\ttfamily meatballs::\+meatballs} adds the compiler\textquotesingle{}s C++ and Open\+MP runtimes ({\ttfamily libstdc++} and {\ttfamily libgomp} with g++) to the program.
+
+With CPM, a C project adds the file to its sources and links {\ttfamily meatballs::\+meatballs}:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{project(my\_c\_app\ LANGUAGES\ C\ CXX)}
+\DoxyCodeLine{}
+\DoxyCodeLine{CPMAddPackage\ (\ NAME\ meatballs}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ GIT\_REPOSITORY\ "{}https://github.com/jfalcou/meatballs.git"{}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ GIT\_TAG\ main}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{}
+\DoxyCodeLine{add\_executable(my\_c\_app\ main.c\ \$\{meatballs\_SOURCE\_DIR\}/src/cblas.cpp)}
+\DoxyCodeLine{target\_link\_libraries(my\_c\_app\ PRIVATE\ meatballs::meatballs)}
+
+\end{DoxyCode}
+
+
+The installation copies the file to {\ttfamily share/\+meatballs/\+cblas.\+cpp}, and the package sets {\ttfamily MEATBALLS\+\_\+\+CBLAS\+\_\+\+SOURCE} to its path:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{project(my\_c\_app\ LANGUAGES\ C\ CXX)}
+\DoxyCodeLine{}
+\DoxyCodeLine{find\_package(meatballs\ CONFIG\ REQUIRED)}
+\DoxyCodeLine{}
+\DoxyCodeLine{add\_executable(my\_c\_app\ main.c\ \$\{MEATBALLS\_CBLAS\_SOURCE\})}
+\DoxyCodeLine{target\_link\_libraries(my\_c\_app\ PRIVATE\ meatballs::meatballs)}
+
+\end{DoxyCode}
+\hypertarget{setup_autotoc_md23}{}\doxysection{\texorpdfstring{Threads}{Threads}}\label{setup_autotoc_md23}
 The routines run on Open\+MP threads when Open\+MP is enabled ({\ttfamily -\/fopenmp} with g++ and clang), and on one thread otherwise:\+
 
 
 \begin{DoxyItemize}
 \item the environment variable {\ttfamily OMP\+\_\+\+NUM\+\_\+\+THREADS} sets the number of threads.
 \item the CMake option {\ttfamily MEATBALLS\+\_\+\+USE\+\_\+\+OPENMP=OFF} disables Open\+MP, which Apple clang does not provide.
-\end{DoxyItemize}\hypertarget{setup_autotoc_md19}{}\doxysection{\texorpdfstring{Tests}{Tests}}\label{setup_autotoc_md19}
+\end{DoxyItemize}\hypertarget{setup_autotoc_md24}{}\doxysection{\texorpdfstring{Tests}{Tests}}\label{setup_autotoc_md24}
 Each routine is tested against Open\+BLAS, or Accelerate on mac\+OS, through CBLAS. The test build finds it with {\ttfamily find\+\_\+package(\+BLAS)}, while a project that uses the library needs no BLAS.
 
 

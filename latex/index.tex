@@ -6,7 +6,7 @@
 \item {\bfseries{BLAS levels 1, 2, and 3}}:\+ each routine is named after its BLAS counterpart without the type prefix, so \doxylink{group__meatballs__axpy_ga2cb066cf575e752534d93b55167339b2}{mbs::\+axpy} is both {\ttfamily saxpy} and {\ttfamily daxpy}.
 \item {\bfseries{Views}}:\+ the arguments are \doxylink{group__meatballs__views}{views} of storage owned by the caller, with any stride and storage order.
 \item {\bfseries{SIMD and threads}}:\+ the kernels are vectorized with \href{https://jfalcou.github.io/eve}{\texttt{EVE}} and run on Open\+MP threads, without assembly. EVE provides portable SIMD wrappers.
-\item {\bfseries{CBLAS interface}}:\+ the \doxylink{group__meatballs__cblas}{CBLAS functions} for {\ttfamily float} and {\ttfamily double} are in namespace {\ttfamily \doxylink{namespacembs_1_1cblas}{mbs::\+cblas}}, with the same argument lists.
+\item {\bfseries{CBLAS interface}}:\+ a source file defines the \doxylink{group__meatballs__cblas}{CBLAS functions} and the Fortran BLAS symbols for {\ttfamily float} and {\ttfamily double} under their reference names, and a project compiles it with its own flags.
 \end{DoxyItemize}\hypertarget{index_autotoc_md3}{}\doxysection{\texorpdfstring{Example}{Example}}\label{index_autotoc_md3}
 The header {\ttfamily meatballs/\+meatballs.\+hpp} includes the whole library.
 

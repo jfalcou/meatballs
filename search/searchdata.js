@@ -5,9 +5,9 @@ var indexSectionsWithContent =
   2: "m",
   3: "abcdgilmnoprstuv",
   4: "v",
-  5: "ev",
-  6: "dlostu",
-  7: "clnrtu",
+  5: "cev",
+  6: "cdlu",
+  7: "clnru",
   8: "123abcilmv",
   9: "123abcdefgilmnoprstu",
   10: "rsw"

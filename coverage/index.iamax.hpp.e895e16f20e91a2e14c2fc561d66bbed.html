@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-20 21:09:36</td>
+      <td>2026-12-21 12:00:06</td>
     </tr>
   </table>
 </div>
@@ -47,9 +47,9 @@
     </tr>
     <tr>
       <th scope="row">Functions:</th>
-      <td>5</td>
       <td>7</td>
-      <td class="coverage-low">71.4%</td>
+      <td>7</td>
+      <td class="coverage-high">100.0%</td>
     </tr>
     <tr>
       <th scope="row">Branches:</th>
@@ -75,9 +75,9 @@
     </tr>
     <tr><td><a href="#l65">auto mbs::iamax&lt;std::span&lt;double, 18446744073709551615ul&gt; &gt;(std::span&lt;double, 18446744073709551615ul&gt; const&amp;)::{lambda(auto:1, auto:2)#1}::operator()&lt;double, eve::abi_D::wide&lt;double, 2l&gt; &gt;(double, eve::abi_D::wide&lt;double, 2l&gt;) const (line 65)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l65">auto mbs::iamax&lt;std::span&lt;double, 18446744073709551615ul&gt; &gt;(std::span&lt;double, 18446744073709551615ul&gt; const&amp;)::{lambda(auto:1, auto:2)#1}::operator()&lt;eve::abi_D::wide&lt;double, 2l&gt;, eve::abi_D::wide&lt;double, 2l&gt; &gt;(eve::abi_D::wide&lt;double, 2l&gt;, eve::abi_D::wide&lt;double, 2l&gt;) const (line 65)</a></td><td>called 7 times, returned 7 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l57">long mbs::iamax&lt;mbs::vector_view&lt;double const&gt; &gt;(mbs::vector_view&lt;double const&gt; const&amp;) (line 57)</a></td><td>not called</td><td>0.0%</td></tr>
+    <tr><td><a href="#l57">long mbs::iamax&lt;mbs::vector_view&lt;double const&gt; &gt;(mbs::vector_view&lt;double const&gt; const&amp;) (line 57)</a></td><td>called 18 times, returned 18 times</td><td>94.0%</td></tr>
     <tr><td><a href="#l57">long mbs::iamax&lt;mbs::vector_view&lt;double&gt; &gt;(mbs::vector_view&lt;double&gt; const&amp;) (line 57)</a></td><td>called 43 times, returned 43 times</td><td>95.0%</td></tr>
-    <tr><td><a href="#l57">long mbs::iamax&lt;mbs::vector_view&lt;float const&gt; &gt;(mbs::vector_view&lt;float const&gt; const&amp;) (line 57)</a></td><td>not called</td><td>0.0%</td></tr>
+    <tr><td><a href="#l57">long mbs::iamax&lt;mbs::vector_view&lt;float const&gt; &gt;(mbs::vector_view&lt;float const&gt; const&amp;) (line 57)</a></td><td>called 18 times, returned 18 times</td><td>94.0%</td></tr>
     <tr><td><a href="#l57">long mbs::iamax&lt;mbs::vector_view&lt;float&gt; &gt;(mbs::vector_view&lt;float&gt; const&amp;) (line 57)</a></td><td>called 42 times, returned 42 times</td><td>95.0%</td></tr>
     <tr><td><a href="#l57">long mbs::iamax&lt;std::span&lt;double, 18446744073709551615ul&gt; &gt;(std::span&lt;double, 18446744073709551615ul&gt; const&amp;) (line 57)</a></td><td>called 1 time, returned 1 time</td><td>52.0%</td></tr>
   </table>
@@ -490,7 +490,7 @@
       <td class="lineno"><a id="l57" href="#l57">57</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">171</td>
+      <td class="linecount coveredLine">243</td>
       <td class="src coveredLine"><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">strided_vector</span><span class="w"> </span><span class="n">X</span><span class="o">&gt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">iamax</span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -511,7 +511,7 @@
       <td class="lineno"><a id="l60" href="#l60">60</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">171</td>
+      <td class="linecount coveredLine">243</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as_vector</span><span class="p">(</span><span class="n">x</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -520,12 +520,12 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 1 taken 12 times.</div>
-          <div class="takenBranch">&check; Branch 2 taken 74 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 16 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 106 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">171</td>
+      <td class="linecount coveredLine">243</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -534,12 +534,12 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 1 taken 38 times.</div>
-          <div class="takenBranch">&check; Branch 2 taken 36 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 54 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 52 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">147</td>
+      <td class="linecount coveredLine">211</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="n">stride</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -553,14 +553,14 @@
       <td class="lineno"><a id="l64" href="#l64">64</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">75</td>
+      <td class="linecount coveredLine">107</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&gt;</span><span class="w"> </span><span class="n">r</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">size</span><span class="p">());</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l65" href="#l65">65</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4055</td>
+      <td class="linecount coveredLine">47001</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w">         </span><span class="n">larger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -574,14 +574,14 @@
       <td class="lineno"><a id="l67" href="#l67">67</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">16188</td>
+      <td class="linecount coveredLine">187972</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">logical_andnot</span><span class="p">(</span><span class="n">eve</span><span class="o">::</span><span class="n">is_not_less_equal</span><span class="p">(</span><span class="n">eve</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)),</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4047</td>
+      <td class="linecount coveredLine">46993</td>
       <td class="src coveredLine"><span class="w">                                   </span><span class="n">eve</span><span class="o">::</span><span class="n">is_nan</span><span class="p">(</span><span class="n">b</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -595,7 +595,7 @@
       <td class="lineno"><a id="l70" href="#l70">70</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">225</td>
+      <td class="linecount coveredLine">321</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">algo</span><span class="o">::</span><span class="n">min_element</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">larger</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
@@ -609,14 +609,14 @@
       <td class="lineno"><a id="l72" href="#l72">72</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">72</td>
+      <td class="linecount coveredLine">104</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">k</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l73" href="#l73">73</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">72</td>
+      <td class="linecount coveredLine">104</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">T</span><span class="w">              </span><span class="n">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">]);</span></td>
     </tr>
     <tr class="source-line">
@@ -625,16 +625,16 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">6/6</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 2 taken 7932 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 88132 times.</div>
           <div class="takenBranch">&check; Branch 3 taken 4 times.</div>
-          <div class="takenBranch">&check; Branch 4 taken 7904 times.</div>
-          <div class="takenBranch">&check; Branch 5 taken 32 times.</div>
-          <div class="takenBranch">&check; Branch 6 taken 7900 times.</div>
-          <div class="takenBranch">&check; Branch 7 taken 36 times.</div>
+          <div class="takenBranch">&check; Branch 4 taken 88088 times.</div>
+          <div class="takenBranch">&check; Branch 5 taken 48 times.</div>
+          <div class="takenBranch">&check; Branch 6 taken 88084 times.</div>
+          <div class="takenBranch">&check; Branch 7 taken 52 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">79360</td>
+      <td class="linecount coveredLine">881360</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">eve</span><span class="o">::</span><span class="n">is_nan</span><span class="p">(</span><span class="n">best</span><span class="p">);</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -650,12 +650,12 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 3 taken 143 times.</div>
-          <div class="takenBranch">&check; Branch 4 taken 7757 times.</div>
+          <div class="takenBranch">&check; Branch 3 taken 172 times.</div>
+          <div class="takenBranch">&check; Branch 4 taken 87912 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">63486</td>
+      <td class="linecount coveredLine">705016</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">eve</span><span class="o">::</span><span class="n">is_not_less_equal</span><span class="p">(</span><span class="n">eve</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">]),</span><span class="w"> </span><span class="n">best</span><span class="p">))</span><span class="w"> </span><span class="n">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">]);</span></td>
     </tr>
     <tr class="source-line">
@@ -669,7 +669,7 @@
       <td class="lineno"><a id="l78" href="#l78">78</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">72</td>
+      <td class="linecount coveredLine">104</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">k</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">

@@ -1,30 +1,39 @@
-\doxysubsection{mbs::\+cblas::\+ssyrk, mbs::\+cblas::\+dsyrk }
-\hypertarget{group__meatballs__cblas__syrk}{}\label{group__meatballs__cblas__syrk}\index{mbs::cblas::ssyrk, mbs::cblas::dsyrk@{mbs::cblas::ssyrk, mbs::cblas::dsyrk}}
+\doxysubsection{cblas\+\_\+ssyrk, cblas\+\_\+dsyrk }
+\hypertarget{group__meatballs__cblas__syrk}{}\label{group__meatballs__cblas__syrk}\index{cblas\_ssyrk, cblas\_dsyrk@{cblas\_ssyrk, cblas\_dsyrk}}
 
 
 \doxysubsubsection{Detailed Description}
 CBLAS form of \doxylink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::\+syrk}. 
 
-{\ttfamily \doxylink{group__meatballs__cblas__syrk_ga03a202ba82fd0d83b277f496d264784a}{ssyrk}} and {\ttfamily \doxylink{group__meatballs__cblas__syrk_ga6d9d7df1ace64b67bb5b49896d0bebf8}{dsyrk}} take the arguments of {\ttfamily cblas\+\_\+ssyrk} and {\ttfamily cblas\+\_\+dsyrk} and call \doxylink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::\+syrk} on the views these arguments describe. \begin{DoxyCompactItemize}
+{\ttfamily \doxylink{group__meatballs__cblas__syrk_gacd19dad5fd11f8c50e0f3a9223efbd36}{cblas\+\_\+ssyrk}} and {\ttfamily \doxylink{group__meatballs__cblas__syrk_gaab7f7e9a596d93681d2f13172495e0b1}{cblas\+\_\+dsyrk}} call \doxylink{group__meatballs__syrk_gafe44a90e8b720218d9ff0e77dbb44529}{mbs::\+syrk} on the views their arguments describe. \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{group__meatballs__cblas__syrk_ga03a202ba82fd0d83b277f496d264784a}{mbs::\+cblas::\+ssyrk}} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d}{uplo}} u, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}} t, int n, int k, float alpha, float const \texorpdfstring{$\ast$}{*}a, int lda, float beta, float \texorpdfstring{$\ast$}{*}c, int ldc)
+void \doxymbox{\hyperlink{group__meatballs__cblas__syrk_gacd19dad5fd11f8c50e0f3a9223efbd36}{cblas\+\_\+ssyrk}} (\doxymbox{\hyperlink{group__meatballs__cblas_ga1716cd55ff3d4e9dfa8491a3c177c6fe}{CBLAS\+\_\+\+ORDER}} layout, \doxymbox{\hyperlink{group__meatballs__cblas_ga1e6fa56583dce4a18e619688ff08892f}{CBLAS\+\_\+\+UPLO}} uplo, \doxymbox{\hyperlink{group__meatballs__cblas_ga44dfaddb823648755b110dbad849c5a9}{CBLAS\+\_\+\+TRANSPOSE}} trans, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} n, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} k, float alpha, float const \texorpdfstring{$\ast$}{*}a, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} lda, float beta, float \texorpdfstring{$\ast$}{*}c, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} ldc)
 \item 
-\Hypertarget{group__meatballs__cblas__syrk_ga6d9d7df1ace64b67bb5b49896d0bebf8}\label{group__meatballs__cblas__syrk_ga6d9d7df1ace64b67bb5b49896d0bebf8} 
-void {\bfseries mbs::\+cblas::\+dsyrk} (\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}{order}} o, \doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d}{uplo}} u, \doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}} t, int n, int k, double alpha, double const \texorpdfstring{$\ast$}{*}a, int lda, double beta, double \texorpdfstring{$\ast$}{*}c, int ldc)
-\begin{DoxyCompactList}\small\item\em Overload for {\ttfamily double}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+void \doxymbox{\hyperlink{group__meatballs__cblas__syrk_gaab7f7e9a596d93681d2f13172495e0b1}{cblas\+\_\+dsyrk}} (\doxymbox{\hyperlink{group__meatballs__cblas_ga1716cd55ff3d4e9dfa8491a3c177c6fe}{CBLAS\+\_\+\+ORDER}} layout, \doxymbox{\hyperlink{group__meatballs__cblas_ga1e6fa56583dce4a18e619688ff08892f}{CBLAS\+\_\+\+UPLO}} uplo, \doxymbox{\hyperlink{group__meatballs__cblas_ga44dfaddb823648755b110dbad849c5a9}{CBLAS\+\_\+\+TRANSPOSE}} trans, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} n, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} k, double alpha, double const \texorpdfstring{$\ast$}{*}a, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} lda, double beta, double \texorpdfstring{$\ast$}{*}c, \doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}} ldc)
+\end{DoxyCompactItemize}
 
 
 \label{doc-func-members}
 \Hypertarget{group__meatballs__cblas__syrk_doc-func-members}
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__meatballs__cblas__syrk_ga03a202ba82fd0d83b277f496d264784a}\index{mbs::cblas::ssyrk, mbs::cblas::dsyrk@{mbs::cblas::ssyrk, mbs::cblas::dsyrk}!ssyrk@{ssyrk}}
-\index{ssyrk@{ssyrk}!mbs::cblas::ssyrk, mbs::cblas::dsyrk@{mbs::cblas::ssyrk, mbs::cblas::dsyrk}}
-\doxysubsubsubsection{\texorpdfstring{ssyrk()}{ssyrk()}}
-{\footnotesize\ttfamily \label{group__meatballs__cblas__syrk_ga03a202ba82fd0d83b277f496d264784a} 
-void mbs::\+cblas::\+ssyrk (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac58c3b0b3865dbbb97f8509852d323b5}{order}}}]{o}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gae32d416c2f8041009aac7b7e04745c0d}{uplo}}}]{u}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gaafe3ba9e4f97566493f10ab7318e9807}{transpose}}}]{t}{, }\item[{int}]{n}{, }\item[{int}]{k}{, }\item[{float}]{alpha}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{int}]{lda}{, }\item[{float}]{beta}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{c}{, }\item[{int}]{ldc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\Hypertarget{group__meatballs__cblas__syrk_gaab7f7e9a596d93681d2f13172495e0b1}\index{cblas\_ssyrk, cblas\_dsyrk@{cblas\_ssyrk, cblas\_dsyrk}!cblas\_dsyrk@{cblas\_dsyrk}}
+\index{cblas\_dsyrk@{cblas\_dsyrk}!cblas\_ssyrk, cblas\_dsyrk@{cblas\_ssyrk, cblas\_dsyrk}}
+\doxysubsubsubsection{\texorpdfstring{cblas\_dsyrk()}{cblas\_dsyrk()}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas__syrk_gaab7f7e9a596d93681d2f13172495e0b1} 
+void cblas\+\_\+dsyrk (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__cblas_ga1716cd55ff3d4e9dfa8491a3c177c6fe}{CBLAS\+\_\+\+ORDER}}}]{layout}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_ga1e6fa56583dce4a18e619688ff08892f}{CBLAS\+\_\+\+UPLO}}}]{uplo}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_ga44dfaddb823648755b110dbad849c5a9}{CBLAS\+\_\+\+TRANSPOSE}}}]{trans}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{n}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{k}{, }\item[{double}]{alpha}{, }\item[{double const \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{lda}{, }\item[{double}]{beta}{, }\item[{double \texorpdfstring{$\ast$}{*}}]{c}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{ldc}{}\end{DoxyParamCaption})}
 
 
 
-{\ttfamily \+\#include $<$meatballs/\+cblas.\+hpp$>$}
+{\ttfamily \+\#include $<$meatballs/\+cblas.\+h$>$}
 
-Overload for {\ttfamily float}. 
+Version for {\ttfamily double}. \Hypertarget{group__meatballs__cblas__syrk_gacd19dad5fd11f8c50e0f3a9223efbd36}\index{cblas\_ssyrk, cblas\_dsyrk@{cblas\_ssyrk, cblas\_dsyrk}!cblas\_ssyrk@{cblas\_ssyrk}}
+\index{cblas\_ssyrk@{cblas\_ssyrk}!cblas\_ssyrk, cblas\_dsyrk@{cblas\_ssyrk, cblas\_dsyrk}}
+\doxysubsubsubsection{\texorpdfstring{cblas\_ssyrk()}{cblas\_ssyrk()}}
+{\footnotesize\ttfamily \label{group__meatballs__cblas__syrk_gacd19dad5fd11f8c50e0f3a9223efbd36} 
+void cblas\+\_\+ssyrk (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{group__meatballs__cblas_ga1716cd55ff3d4e9dfa8491a3c177c6fe}{CBLAS\+\_\+\+ORDER}}}]{layout}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_ga1e6fa56583dce4a18e619688ff08892f}{CBLAS\+\_\+\+UPLO}}}]{uplo}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_ga44dfaddb823648755b110dbad849c5a9}{CBLAS\+\_\+\+TRANSPOSE}}}]{trans}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{n}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{k}{, }\item[{float}]{alpha}{, }\item[{float const \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{lda}{, }\item[{float}]{beta}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{c}{, }\item[{\doxymbox{\hyperlink{group__meatballs__cblas_gac28e6243e4c6cd0b876f1c60a7c228c1}{CBLAS\+\_\+\+INT}}}]{ldc}{}\end{DoxyParamCaption})}
+
+
+
+{\ttfamily \+\#include $<$meatballs/\+cblas.\+h$>$}
+
+Version for {\ttfamily float}. 

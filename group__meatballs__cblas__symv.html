@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
 <meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
-<title>meatballs: mbs::cblas::ssymv, mbs::cblas::dsymv</title>
+<title>meatballs: cblas_ssymv, cblas_dsymv</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -135,42 +135,106 @@ $(function(){initNavTree('group__meatballs__cblas__symv.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">mbs::cblas::ssymv, mbs::cblas::dsymv <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
+  <div class="headertitle"><div class="title">cblas_ssymv, cblas_dsymv <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__symv.html#ga923b91564fbe64186abb4d9b9eb4c49d">mbs::symv</a>. </p>
-<p><span class="tt"><a class="el" href="#gaaaf93de8cee2953a9a8796c6b9801362">ssymv</a></span> and <span class="tt"><a class="el" href="#ga1c0d0c44fe57f462a656ed2aa48451b6" title="Overload for double.">dsymv</a></span> take the arguments of <span class="tt">cblas_ssymv</span> and <span class="tt">cblas_dsymv</span> and call <a class="el" href="group__meatballs__symv.html#ga923b91564fbe64186abb4d9b9eb4c49d">mbs::symv</a> on the views these arguments describe. </p>
+<p><span class="tt"><a class="el" href="#gaf844ff4ac9e42efeec32aa6d8a07823a">cblas_ssymv</a></span> and <span class="tt"><a class="el" href="#gad702765ff377966c8c5ddfa5415c2f3f">cblas_dsymv</a></span> call <a class="el" href="group__meatballs__symv.html#ga923b91564fbe64186abb4d9b9eb4c49d">mbs::symv</a> on the views their arguments describe. </p>
 </div><table class="memberdecls">
-<tr class="memitem:gaaaf93de8cee2953a9a8796c6b9801362" id="r_gaaaf93de8cee2953a9a8796c6b9801362"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaaaf93de8cee2953a9a8796c6b9801362">mbs::cblas::ssymv</a> (<a class="el" href="group__meatballs__cblas.html#gac58c3b0b3865dbbb97f8509852d323b5">order</a> o, <a class="el" href="group__meatballs__cblas.html#gae32d416c2f8041009aac7b7e04745c0d">uplo</a> u, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</td></tr>
-<tr class="memitem:ga1c0d0c44fe57f462a656ed2aa48451b6" id="r_ga1c0d0c44fe57f462a656ed2aa48451b6"><td class="memItemLeft"><a id="ga1c0d0c44fe57f462a656ed2aa48451b6" name="ga1c0d0c44fe57f462a656ed2aa48451b6"></a>
-void&#160;</td><td class="memItemRight"><b>mbs::cblas::dsymv</b> (<a class="el" href="group__meatballs__cblas.html#gac58c3b0b3865dbbb97f8509852d323b5">order</a> o, <a class="el" href="group__meatballs__cblas.html#gae32d416c2f8041009aac7b7e04745c0d">uplo</a> u, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</td></tr>
-<tr class="memdesc:ga1c0d0c44fe57f462a656ed2aa48451b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload for <span class="tt">double</span>. <br /></td></tr>
+<tr class="memitem:gaf844ff4ac9e42efeec32aa6d8a07823a" id="r_gaf844ff4ac9e42efeec32aa6d8a07823a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaf844ff4ac9e42efeec32aa6d8a07823a">cblas_ssymv</a> (<a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a> layout, <a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a> uplo, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, float alpha, float const *a, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> lda, float const *x, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incx, float beta, float *y, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incy)</td></tr>
+<tr class="memitem:gad702765ff377966c8c5ddfa5415c2f3f" id="r_gad702765ff377966c8c5ddfa5415c2f3f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad702765ff377966c8c5ddfa5415c2f3f">cblas_dsymv</a> (<a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a> layout, <a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a> uplo, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, double alpha, double const *a, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> lda, double const *x, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incx, double beta, double *y, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incy)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="gaaaf93de8cee2953a9a8796c6b9801362" name="gaaaf93de8cee2953a9a8796c6b9801362"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaaaf93de8cee2953a9a8796c6b9801362">&#9670;&#160;</a></span>ssymv()</h2>
+<a id="gad702765ff377966c8c5ddfa5415c2f3f" name="gad702765ff377966c8c5ddfa5415c2f3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad702765ff377966c8c5ddfa5415c2f3f">&#9670;&#160;</a></span>cblas_dsymv()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void mbs::cblas::ssymv </td>
+          <td class="memname">void cblas_dsymv </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac58c3b0b3865dbbb97f8509852d323b5">order</a></td>          <td class="paramname"><span class="paramname"><em>o</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a></td>          <td class="paramname"><span class="paramname"><em>layout</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gae32d416c2f8041009aac7b7e04745c0d">uplo</a></td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a></td>          <td class="paramname"><span class="paramname"><em>uplo</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double const *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double const *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>beta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">double</span>. </p>
+
+</div>
+</div>
+<a id="gaf844ff4ac9e42efeec32aa6d8a07823a" name="gaf844ff4ac9e42efeec32aa6d8a07823a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf844ff4ac9e42efeec32aa6d8a07823a">&#9670;&#160;</a></span>cblas_ssymv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cblas_ssymv </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1716cd55ff3d4e9dfa8491a3c177c6fe">CBLAS_ORDER</a></td>          <td class="paramname"><span class="paramname"><em>layout</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#ga1e6fa56583dce4a18e619688ff08892f">CBLAS_UPLO</a></td>          <td class="paramname"><span class="paramname"><em>uplo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -185,7 +249,7 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::dsymv</b> (<a class="el" 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -195,7 +259,7 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::dsymv</b> (<a class="el" 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -210,18 +274,13 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::dsymv</b> (<a class="el" 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
-<p>Overload for <span class="tt">float</span>. </p>
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">float</span>. </p>
 
 </div>
 </div>

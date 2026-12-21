@@ -40,7 +40,7 @@ For this reason, LAPACK\textquotesingle{}s blocked factorizations (LU, Cholesky,
 \begin{DoxyItemize}
 \item its kernels are vectorized with \href{https://jfalcou.github.io/eve}{\texttt{EVE}}, which provides portable SIMD wrappers.
 \item the work of a large call is divided among Open\+MP threads.
-\item no {\ttfamily cblas\+\_\+} or Fortran symbol is exported, so LAPACK cannot link against it.
+\item its {\ttfamily cblas\+\_\+} functions and its Fortran symbols, which LAPACK links against, come from a source file that a project compiles.
 \end{DoxyItemize}\hypertarget{math_background_autotoc_md11}{}\doxysection{\texorpdfstring{Notation}{Notation}}\label{math_background_autotoc_md11}
 
 \begin{DoxyItemize}
@@ -194,5 +194,5 @@ The C++ routines take views, which describe a vector or a matrix by its first el
 \begin{DoxyItemize}
 \item {\ttfamily \doxylink{group__meatballs__transpose_gacb1522874be28952e8b099a8f185d003}{mbs::\+transpose}} swaps the extents and the strides of a view, so $A^T$ needs no copy.
 \item {\ttfamily \doxylink{group__meatballs__lower_ga7758467448cdb32ed5512dccd00b2136}{mbs::\+lower}} and {\ttfamily \doxylink{group__meatballs__upper_gaaeef370c56c6bbe4566e3d7a9e9568ad}{mbs::\+upper}} select the triangle that a symmetric or triangular routine reads.
-\item the {\ttfamily \doxylink{namespacembs_1_1cblas}{mbs::\+cblas}} functions take the CBLAS argument lists, build the views these lists describe, and call the C++ routines. 
+\item the {\ttfamily cblas\+\_\+} functions of {\ttfamily src/\+cblas.\+cpp} take the CBLAS argument lists, build the views these lists describe, and call the C++ routines. 
 \end{DoxyItemize}

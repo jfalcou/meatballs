@@ -139,7 +139,7 @@ $(function(){initNavTree('setup.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2meatballs_2meatballs_2doc_2setup"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Prerequisites</h1>
 <p><b>MEATBALLS</b> is a header-only C++20 library, tested in CI with the following compilers:</p>
 <table class="markdownTable">
@@ -164,7 +164,7 @@ Prerequisites</h1>
 <li><span class="tt">-march=native</span> for the build machine's instruction set.</li>
 <li>no flag for the base instruction set, which is SSE2 on x86-64 and NEON on AArch64.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Installation</h1>
 <p>The target to link is <span class="tt">meatballs::meatballs</span>, which also links EVE and OpenMP.</p>
 <h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
@@ -192,14 +192,35 @@ Git clone</h2>
 </div><!-- fragment --><p>The installation copies EVE under the same prefix as <b>MEATBALLS</b>. With that prefix in <span class="tt">CMAKE_PREFIX_PATH</span>, a project finds the library with:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">find_package(meatballs CONFIG REQUIRED)</div>
 <div class="line">target_link_libraries(my_app PUBLIC meatballs::meatballs)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cblas"></a>
+CBLAS interface</h1>
+<p>The <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS interface</a> is implemented in <span class="tt">src/cblas.cpp</span>, which a project compiles like one of its own sources, with its own flags.</p>
+<p>Linking <span class="tt">meatballs::meatballs</span> adds the compiler's C++ and OpenMP runtimes (<span class="tt">libstdc++</span> and <span class="tt">libgomp</span> with g++) to the program.</p>
+<p>With CPM, a C project adds the file to its sources and links <span class="tt">meatballs::meatballs</span>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">project(my_c_app LANGUAGES C CXX)</div>
+<div class="line"> </div>
+<div class="line">CPMAddPackage ( NAME meatballs</div>
+<div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot;</div>
+<div class="line">                GIT_TAG main</div>
+<div class="line">              )</div>
+<div class="line"> </div>
+<div class="line">add_executable(my_c_app main.c ${meatballs_SOURCE_DIR}/src/cblas.cpp)</div>
+<div class="line">target_link_libraries(my_c_app PRIVATE meatballs::meatballs)</div>
+</div><!-- fragment --><p>The installation copies the file to <span class="tt">share/meatballs/cblas.cpp</span>, and the package sets <span class="tt">MEATBALLS_CBLAS_SOURCE</span> to its path:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">project(my_c_app LANGUAGES C CXX)</div>
+<div class="line"> </div>
+<div class="line">find_package(meatballs CONFIG REQUIRED)</div>
+<div class="line"> </div>
+<div class="line">add_executable(my_c_app main.c ${MEATBALLS_CBLAS_SOURCE})</div>
+<div class="line">target_link_libraries(my_c_app PRIVATE meatballs::meatballs)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Threads</h1>
 <p>The routines run on OpenMP threads when OpenMP is enabled (<span class="tt">-fopenmp</span> with g++ and clang), and on one thread otherwise:</p>
 <ul>
 <li>the environment variable <span class="tt">OMP_NUM_THREADS</span> sets the number of threads.</li>
 <li>the CMake option <span class="tt">MEATBALLS_USE_OPENMP=OFF</span> disables OpenMP, which Apple clang does not provide.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Tests</h1>
 <p>Each routine is tested against OpenBLAS, or Accelerate on macOS, through CBLAS. The test build finds it with <span class="tt">find_package(BLAS)</span>, while a project that uses the library needs no BLAS.</p>
 <div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja</div>

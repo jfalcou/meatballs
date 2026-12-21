@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
 <meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
-<title>meatballs: mbs::cblas::saxpy, mbs::cblas::daxpy</title>
+<title>meatballs: cblas_saxpy, cblas_daxpy</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -135,32 +135,71 @@ $(function(){initNavTree('group__meatballs__cblas__axpy.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">mbs::cblas::saxpy, mbs::cblas::daxpy <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
+  <div class="headertitle"><div class="title">cblas_saxpy, cblas_daxpy <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a>. </p>
-<p><span class="tt"><a class="el" href="#gac1ed2f1e71a2124b89ca5bb98a91289c">saxpy</a></span> and <span class="tt"><a class="el" href="#ga33604e0d492ee380382b0d70056f50de" title="Overload for double.">daxpy</a></span> take the arguments of <span class="tt">cblas_saxpy</span> and <span class="tt">cblas_daxpy</span> and call <a class="el" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a> on the views these arguments describe. </p>
+<p><span class="tt"><a class="el" href="#ga0278672810161bdb428bb3f083a46fe9">cblas_saxpy</a></span> and <span class="tt"><a class="el" href="#ga4cea30d20fe6b9451ef1f4a3d166f98d">cblas_daxpy</a></span> call <a class="el" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a> on the views their arguments describe. </p>
 </div><table class="memberdecls">
-<tr class="memitem:gac1ed2f1e71a2124b89ca5bb98a91289c" id="r_gac1ed2f1e71a2124b89ca5bb98a91289c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gac1ed2f1e71a2124b89ca5bb98a91289c">mbs::cblas::saxpy</a> (int n, float alpha, float const *x, int incx, float *y, int incy) noexcept</td></tr>
-<tr class="memitem:ga33604e0d492ee380382b0d70056f50de" id="r_ga33604e0d492ee380382b0d70056f50de"><td class="memItemLeft"><a id="ga33604e0d492ee380382b0d70056f50de" name="ga33604e0d492ee380382b0d70056f50de"></a>
-void&#160;</td><td class="memItemRight"><b>mbs::cblas::daxpy</b> (int n, double alpha, double const *x, int incx, double *y, int incy) noexcept</td></tr>
-<tr class="memdesc:ga33604e0d492ee380382b0d70056f50de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload for <span class="tt">double</span>. <br /></td></tr>
+<tr class="memitem:ga0278672810161bdb428bb3f083a46fe9" id="r_ga0278672810161bdb428bb3f083a46fe9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga0278672810161bdb428bb3f083a46fe9">cblas_saxpy</a> (<a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, float alpha, float const *x, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incx, float *y, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incy)</td></tr>
+<tr class="memitem:ga4cea30d20fe6b9451ef1f4a3d166f98d" id="r_ga4cea30d20fe6b9451ef1f4a3d166f98d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga4cea30d20fe6b9451ef1f4a3d166f98d">cblas_daxpy</a> (<a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, double alpha, double const *x, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incx, double *y, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incy)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="gac1ed2f1e71a2124b89ca5bb98a91289c" name="gac1ed2f1e71a2124b89ca5bb98a91289c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gac1ed2f1e71a2124b89ca5bb98a91289c">&#9670;&#160;</a></span>saxpy()</h2>
+<a id="ga4cea30d20fe6b9451ef1f4a3d166f98d" name="ga4cea30d20fe6b9451ef1f4a3d166f98d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4cea30d20fe6b9451ef1f4a3d166f98d">&#9670;&#160;</a></span>cblas_daxpy()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void mbs::cblas::saxpy </td>
+          <td class="memname">void cblas_daxpy </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double const *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">double</span>. </p>
+
+</div>
+</div>
+<a id="ga0278672810161bdb428bb3f083a46fe9" name="ga0278672810161bdb428bb3f083a46fe9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0278672810161bdb428bb3f083a46fe9">&#9670;&#160;</a></span>cblas_saxpy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cblas_saxpy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -175,7 +214,7 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::daxpy</b> (int n, double 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -185,18 +224,13 @@ void&#160;</td><td class="memItemRight"><b>mbs::cblas::daxpy</b> (int n, double 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incy</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
-<p>Overload for <span class="tt">float</span>. </p>
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">float</span>. </p>
 
 </div>
 </div>

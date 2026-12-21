@@ -9,5 +9,6 @@ var searchData=
   ['blas_20level_201_6',['BLAS level 1',['../group__meatballs__level1.html',1,'']]],
   ['blas_20level_202_7',['BLAS level 2',['../group__meatballs__level2.html',1,'']]],
   ['blas_20level_203_8',['BLAS level 3',['../group__meatballs__level3.html',1,'']]],
-  ['building_20and_20testing_9',['Building and Testing',['../index.html#autotoc_md7',1,'']]]
+  ['building_9',['Building',['../group__meatballs__cblas.html#autotoc_md16',1,'']]],
+  ['building_20and_20testing_10',['Building and Testing',['../index.html#autotoc_md7',1,'']]]
 ];

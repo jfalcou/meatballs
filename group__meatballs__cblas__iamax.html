@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
 <meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
-<title>meatballs: mbs::cblas::isamax, mbs::cblas::idamax</title>
+<title>meatballs: cblas_isamax, cblas_idamax</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -135,33 +135,57 @@ $(function(){initNavTree('group__meatballs__cblas__iamax.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">mbs::cblas::isamax, mbs::cblas::idamax <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
+  <div class="headertitle"><div class="title">cblas_isamax, cblas_idamax <div class="ingroups"><a class="el" href="group__meatballs__cblas.html">CBLAS interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>CBLAS form of <a class="el" href="group__meatballs__iamax.html#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a>. </p>
-<p><span class="tt"><a class="el" href="#ga78cb83f81b733a08e3283b4d4bfe8b30">isamax</a></span> and <span class="tt"><a class="el" href="#ga575dfb999bf6837da1baa835d03c2dfc" title="Overload for double.">idamax</a></span> take the arguments of <span class="tt">cblas_isamax</span> and <span class="tt">cblas_idamax</span> and call <a class="el" href="group__meatballs__iamax.html#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a> on the views these arguments describe.</p>
+<p><span class="tt"><a class="el" href="#gab88aa203e4a6dd79d98ecbfc76b19a20">cblas_isamax</a></span> and <span class="tt"><a class="el" href="#ga37f10604c5bda18e362632aa35239362">cblas_idamax</a></span> call <a class="el" href="group__meatballs__iamax.html#gaec6f420392bec52f9fba74ca055a779a">mbs::iamax</a> on the views their arguments describe.</p>
 <p>If <span class="tt">incx</span> is zero or negative, the result is zero. </p>
 </div><table class="memberdecls">
-<tr class="memitem:ga78cb83f81b733a08e3283b4d4bfe8b30" id="r_ga78cb83f81b733a08e3283b4d4bfe8b30"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga78cb83f81b733a08e3283b4d4bfe8b30">mbs::cblas::isamax</a> (int n, float const *x, int incx) noexcept</td></tr>
-<tr class="memitem:ga575dfb999bf6837da1baa835d03c2dfc" id="r_ga575dfb999bf6837da1baa835d03c2dfc"><td class="memItemLeft"><a id="ga575dfb999bf6837da1baa835d03c2dfc" name="ga575dfb999bf6837da1baa835d03c2dfc"></a>
-std::size_t&#160;</td><td class="memItemRight"><b>mbs::cblas::idamax</b> (int n, double const *x, int incx) noexcept</td></tr>
-<tr class="memdesc:ga575dfb999bf6837da1baa835d03c2dfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload for <span class="tt">double</span>. <br /></td></tr>
+<tr class="memitem:gab88aa203e4a6dd79d98ecbfc76b19a20" id="r_gab88aa203e4a6dd79d98ecbfc76b19a20"><td class="memItemLeft"><a class="el" href="group__meatballs__cblas.html#ga0cc6c9831e05958bc66dc000e02f33b9">CBLAS_INDEX</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab88aa203e4a6dd79d98ecbfc76b19a20">cblas_isamax</a> (<a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, float const *x, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incx)</td></tr>
+<tr class="memitem:ga37f10604c5bda18e362632aa35239362" id="r_ga37f10604c5bda18e362632aa35239362"><td class="memItemLeft"><a class="el" href="group__meatballs__cblas.html#ga0cc6c9831e05958bc66dc000e02f33b9">CBLAS_INDEX</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga37f10604c5bda18e362632aa35239362">cblas_idamax</a> (<a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> n, double const *x, <a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a> incx)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga78cb83f81b733a08e3283b4d4bfe8b30" name="ga78cb83f81b733a08e3283b4d4bfe8b30"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga78cb83f81b733a08e3283b4d4bfe8b30">&#9670;&#160;</a></span>isamax()</h2>
+<a id="ga37f10604c5bda18e362632aa35239362" name="ga37f10604c5bda18e362632aa35239362"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37f10604c5bda18e362632aa35239362">&#9670;&#160;</a></span>cblas_idamax()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t mbs::cblas::isamax </td>
+          <td class="memname"><a class="el" href="group__meatballs__cblas.html#ga0cc6c9831e05958bc66dc000e02f33b9">CBLAS_INDEX</a> cblas_idamax </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double const *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">double</span>. </p>
+
+</div>
+</div>
+<a id="gab88aa203e4a6dd79d98ecbfc76b19a20" name="gab88aa203e4a6dd79d98ecbfc76b19a20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab88aa203e4a6dd79d98ecbfc76b19a20">&#9670;&#160;</a></span>cblas_isamax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__meatballs__cblas.html#ga0cc6c9831e05958bc66dc000e02f33b9">CBLAS_INDEX</a> cblas_isamax </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -171,18 +195,13 @@ std::size_t&#160;</td><td class="memItemRight"><b>mbs::cblas::idamax</b> (int n,
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__meatballs__cblas.html#gac28e6243e4c6cd0b876f1c60a7c228c1">CBLAS_INT</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;meatballs/cblas.hpp&gt;</code></p>
-<p>Overload for <span class="tt">float</span>. </p>
+<p><code>#include &lt;meatballs/cblas.h&gt;</code></p>
+<p>Version for <span class="tt">float</span>. </p>
 
 </div>
 </div>

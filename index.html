@@ -145,7 +145,7 @@ Features</h1>
 <li><b>BLAS levels 1, 2, and 3</b>: each routine is named after its BLAS counterpart without the type prefix, so <a class="el" href="group__meatballs__axpy.html#ga2cb066cf575e752534d93b55167339b2">mbs::axpy</a> is both <span class="tt">saxpy</span> and <span class="tt">daxpy</span>.</li>
 <li><b>Views</b>: the arguments are <a class="el" href="group__meatballs__views.html" title="Views and concepts">views</a> of storage owned by the caller, with any stride and storage order.</li>
 <li><b>SIMD and threads</b>: the kernels are vectorized with <a href="https://jfalcou.github.io/eve">EVE</a> and run on OpenMP threads, without assembly. EVE provides portable SIMD wrappers.</li>
-<li><b>CBLAS interface</b>: the <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS functions</a> for <span class="tt">float</span> and <span class="tt">double</span> are in namespace <span class="tt"><a class="el" href="namespacembs_1_1cblas.html" title="Functions with the reference CBLAS argument lists.">mbs::cblas</a></span>, with the same argument lists.</li>
+<li><b>CBLAS interface</b>: a source file defines the <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS functions</a> and the Fortran BLAS symbols for <span class="tt">float</span> and <span class="tt">double</span> under their reference names, and a project compiles it with its own flags.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Example</h1>

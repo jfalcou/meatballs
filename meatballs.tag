@@ -241,7 +241,6 @@
   <compound kind="namespace">
     <name>mbs</name>
     <filename>namespacembs.html</filename>
-    <namespace>mbs::cblas</namespace>
     <namespace>mbs::config</namespace>
     <class kind="class">mbs::band_view</class>
     <class kind="class">mbs::matrix_view</class>
@@ -626,1022 +625,6 @@
     </member>
   </compound>
   <compound kind="namespace">
-    <name>mbs::cblas</name>
-    <filename>namespacembs_1_1cblas.html</filename>
-    <member kind="enumeration">
-      <type></type>
-      <name>diag</name>
-      <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gae0bd9239c3b383aa77f6e0a167ba568b</anchor>
-      <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b">non_unit</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552">unit</enumvalue>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>order</name>
-      <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gac58c3b0b3865dbbb97f8509852d323b5</anchor>
-      <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c">row_major</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704">col_major</enumvalue>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>side</name>
-      <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gac0b93dd602dc67ad14b00eeb03279fe4</anchor>
-      <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254">left</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d">right</enumvalue>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>transpose</name>
-      <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gaafe3ba9e4f97566493f10ab7318e9807</anchor>
-      <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13">no_trans</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5">trans</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a">conj_trans</enumvalue>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>uplo</name>
-      <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gae32d416c2f8041009aac7b7e04745c0d</anchor>
-      <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a">upper</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a">lower</enumvalue>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srotg</name>
-      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
-      <anchor>ga2d437a1682e01d03da1cb1fff3eca723</anchor>
-      <arglist>(float *a, float *b, float *c, float *s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drotg</name>
-      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
-      <anchor>gada3a6ced54dd695f2b0ded237be358eb</anchor>
-      <arglist>(double *a, double *b, double *c, double *s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srotmg</name>
-      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
-      <anchor>ga44ecf93781b649a3e9b143bc00c9abec</anchor>
-      <arglist>(float *d1, float *d2, float *x1, float y1, float *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drotmg</name>
-      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
-      <anchor>ga40dd5841b5d9857dc4a211870ca1f630</anchor>
-      <arglist>(double *d1, double *d2, double *x1, double y1, double *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srot</name>
-      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
-      <anchor>ga2286547f5b5e2d22cb28aeb8873edf6a</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy, float c, float s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drot</name>
-      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
-      <anchor>ga6e4f774696ca124b7514d1ac963ea935</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy, double c, double s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srotm</name>
-      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
-      <anchor>gaed73de4b5f39d7c0642de1effc739bec</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy, float const *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drotm</name>
-      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
-      <anchor>ga892bd42b83be9ec495aba0b9eb5d92b1</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy, double const *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sswap</name>
-      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
-      <anchor>gafc24685cb0877977d840fe657f214210</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dswap</name>
-      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
-      <anchor>gad03fc8d6e413190c0eb9561e7764d84c</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sscal</name>
-      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
-      <anchor>gafc5199b9167ad5558e186cd2bc2a5a76</anchor>
-      <arglist>(int n, float alpha, float *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dscal</name>
-      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
-      <anchor>ga86a7ba0088e67cf92a5d410856411333</anchor>
-      <arglist>(int n, double alpha, double *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>scopy</name>
-      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
-      <anchor>gadef200e58af55e606a3e38a946150771</anchor>
-      <arglist>(int n, float const *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dcopy</name>
-      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
-      <anchor>gae3051f49dc1ed77228620bbe88ae264a</anchor>
-      <arglist>(int n, double const *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>saxpy</name>
-      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
-      <anchor>gac1ed2f1e71a2124b89ca5bb98a91289c</anchor>
-      <arglist>(int n, float alpha, float const *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>daxpy</name>
-      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
-      <anchor>ga33604e0d492ee380382b0d70056f50de</anchor>
-      <arglist>(int n, double alpha, double const *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>float</type>
-      <name>sdot</name>
-      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
-      <anchor>ga8ae2b89c935ffeb72a95f834de710cb2</anchor>
-      <arglist>(int n, float const *x, int incx, float const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>ddot</name>
-      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
-      <anchor>ga4dac4e6965664536154baf690ba92142</anchor>
-      <arglist>(int n, double const *x, int incx, double const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>float</type>
-      <name>snrm2</name>
-      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
-      <anchor>ga98e613a066e190fde9a0beb0faa8410c</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>dnrm2</name>
-      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
-      <anchor>gaa1b9ad103a8b305cf8576577a5142970</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>float</type>
-      <name>sasum</name>
-      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
-      <anchor>gab99009905ec22572c724a18b0476e400</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>dasum</name>
-      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
-      <anchor>gac9885ee45b8bcc4490b49c5768210044</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sgemv</name>
-      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
-      <anchor>gac094a60f66e90df657510ccc7c40c4de</anchor>
-      <arglist>(order o, transpose t, int m, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dgemv</name>
-      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
-      <anchor>gaec0440cbad9c54b92b04c6cf0a77b48c</anchor>
-      <arglist>(order o, transpose t, int m, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sgbmv</name>
-      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
-      <anchor>ga5adca84f6a96222b1f2a6789d05ab6d5</anchor>
-      <arglist>(order o, transpose t, int m, int n, int kl, int ku, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dgbmv</name>
-      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
-      <anchor>ga5fabe637a1f04100035eb468bdfcb1e5</anchor>
-      <arglist>(order o, transpose t, int m, int n, int kl, int ku, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssymv</name>
-      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
-      <anchor>gaaaf93de8cee2953a9a8796c6b9801362</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsymv</name>
-      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
-      <anchor>ga1c0d0c44fe57f462a656ed2aa48451b6</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssbmv</name>
-      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
-      <anchor>gabfc4f7e3ca32051b054b00afd7d9c65f</anchor>
-      <arglist>(order o, uplo u, int n, int k, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsbmv</name>
-      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
-      <anchor>ga193ef415205f710140a856681ff83789</anchor>
-      <arglist>(order o, uplo u, int n, int k, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sspmv</name>
-      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
-      <anchor>ga0e98f7788d36c6e0694db95791066024</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *ap, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dspmv</name>
-      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
-      <anchor>ga1424ea260e530ec9879c555a2b10f3b9</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *ap, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strmv</name>
-      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
-      <anchor>gae8cdcadd067667c71964af8266732b5f</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrmv</name>
-      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
-      <anchor>gacd76165e68d77315e254d9cf709c3fc8</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stbmv</name>
-      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
-      <anchor>gae0fcacc3995a0123626803cb8e30c917</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtbmv</name>
-      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
-      <anchor>gae444a784a525a07d5deb304f2fb0c359</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stpmv</name>
-      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
-      <anchor>gabcd8dc0a1775a7ff0c25ebf1b8297959</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *ap, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtpmv</name>
-      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
-      <anchor>ga83f9e58ec6540c097a84a20f3d6e50b3</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *ap, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strsv</name>
-      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
-      <anchor>ga7cb301723d38a8542e984ba40fcc5593</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrsv</name>
-      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
-      <anchor>ga86741d9a0280466edca046a155589e28</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stbsv</name>
-      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
-      <anchor>ga95d1d26631b1dd995d8c7257150876ba</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtbsv</name>
-      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
-      <anchor>ga8be479146fa7371aaa5ddcb0e711f905</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stpsv</name>
-      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
-      <anchor>ga3956e055ddbc1a2ae0b2f6e4d34165b9</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *ap, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtpsv</name>
-      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
-      <anchor>ga8c46deccb72d4ad13b5b597d5cdcbcc2</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *ap, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sger</name>
-      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
-      <anchor>gaa3b7771b8aa4508776f4ae23a523e4c2</anchor>
-      <arglist>(order o, int m, int n, float alpha, float const *x, int incx, float const *y, int incy, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dger</name>
-      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
-      <anchor>gac9314dd95133c58c031600412a691369</anchor>
-      <arglist>(order o, int m, int n, double alpha, double const *x, int incx, double const *y, int incy, double *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyr</name>
-      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
-      <anchor>ga0414b625c38c8ef8d8797abe6788f5e5</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyr</name>
-      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
-      <anchor>gaee52282bd4a752c0c7ab52d381fcafdb</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sspr</name>
-      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
-      <anchor>ga4e7112f9f446cedff7a95146fa2b4811</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dspr</name>
-      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
-      <anchor>gadf3bff80f5e45ead07959287ecc8b45f</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyr2</name>
-      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
-      <anchor>gaae4ef5fce46e7b29ea38fda8ce078667</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float const *y, int incy, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyr2</name>
-      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
-      <anchor>ga5fc9d6d615d968e7c338d9a333333944</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double const *y, int incy, double *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sspr2</name>
-      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
-      <anchor>ga6c8f0f3f48e9b3ec738256f3522583c1</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float const *y, int incy, float *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dspr2</name>
-      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
-      <anchor>gac36933a2dd1effb9660c9cc5f2ca5a2e</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double const *y, int incy, double *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>isamax</name>
-      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
-      <anchor>ga78cb83f81b733a08e3283b4d4bfe8b30</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>idamax</name>
-      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
-      <anchor>ga575dfb999bf6837da1baa835d03c2dfc</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>dsdot</name>
-      <anchorfile>group__meatballs__cblas__dsdot.html</anchorfile>
-      <anchor>gabb81da1873c8b8babcad850dcd449792</anchor>
-      <arglist>(int n, float const *x, int incx, float const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sgemm</name>
-      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
-      <anchor>ga31e1f018b89c8fc2cc156156de5f3f5c</anchor>
-      <arglist>(order o, transpose transa, transpose transb, int m, int n, int k, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dgemm</name>
-      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
-      <anchor>gaa583a07db836a404ea5f096d1bb41c60</anchor>
-      <arglist>(order o, transpose transa, transpose transb, int m, int n, int k, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssymm</name>
-      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
-      <anchor>ga73b491577326335041d4a8f8d64b3905</anchor>
-      <arglist>(order o, side s, uplo u, int m, int n, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsymm</name>
-      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
-      <anchor>gaaeefdb41b52e774670108187e58b6666</anchor>
-      <arglist>(order o, side s, uplo u, int m, int n, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyrk</name>
-      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
-      <anchor>ga03a202ba82fd0d83b277f496d264784a</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, float alpha, float const *a, int lda, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyrk</name>
-      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
-      <anchor>ga6d9d7df1ace64b67bb5b49896d0bebf8</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, double alpha, double const *a, int lda, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyr2k</name>
-      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
-      <anchor>ga9bd1e9f6af2e131a9bd14578c700ef20</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyr2k</name>
-      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
-      <anchor>ga6f0e5e63b5db8793b50d2a5589cc8057</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strmm</name>
-      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
-      <anchor>ga61b83c88d5aabb299ee866c51700fd78</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrmm</name>
-      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
-      <anchor>ga3ab6aa1aa3b18f45f9db1ae3ff607932</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strsm</name>
-      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
-      <anchor>ga261ab9d57175a9be68fb21a91f143500</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrsm</name>
-      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
-      <anchor>ga916419c92aea33c44c079529b765d8a3</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srotg</name>
-      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
-      <anchor>ga2d437a1682e01d03da1cb1fff3eca723</anchor>
-      <arglist>(float *a, float *b, float *c, float *s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drotg</name>
-      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
-      <anchor>gada3a6ced54dd695f2b0ded237be358eb</anchor>
-      <arglist>(double *a, double *b, double *c, double *s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srotmg</name>
-      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
-      <anchor>ga44ecf93781b649a3e9b143bc00c9abec</anchor>
-      <arglist>(float *d1, float *d2, float *x1, float y1, float *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drotmg</name>
-      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
-      <anchor>ga40dd5841b5d9857dc4a211870ca1f630</anchor>
-      <arglist>(double *d1, double *d2, double *x1, double y1, double *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srot</name>
-      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
-      <anchor>ga2286547f5b5e2d22cb28aeb8873edf6a</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy, float c, float s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drot</name>
-      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
-      <anchor>ga6e4f774696ca124b7514d1ac963ea935</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy, double c, double s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>srotm</name>
-      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
-      <anchor>gaed73de4b5f39d7c0642de1effc739bec</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy, float const *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drotm</name>
-      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
-      <anchor>ga892bd42b83be9ec495aba0b9eb5d92b1</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy, double const *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sswap</name>
-      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
-      <anchor>gafc24685cb0877977d840fe657f214210</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dswap</name>
-      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
-      <anchor>gad03fc8d6e413190c0eb9561e7764d84c</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sscal</name>
-      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
-      <anchor>gafc5199b9167ad5558e186cd2bc2a5a76</anchor>
-      <arglist>(int n, float alpha, float *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dscal</name>
-      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
-      <anchor>ga86a7ba0088e67cf92a5d410856411333</anchor>
-      <arglist>(int n, double alpha, double *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>scopy</name>
-      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
-      <anchor>gadef200e58af55e606a3e38a946150771</anchor>
-      <arglist>(int n, float const *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dcopy</name>
-      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
-      <anchor>gae3051f49dc1ed77228620bbe88ae264a</anchor>
-      <arglist>(int n, double const *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>saxpy</name>
-      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
-      <anchor>gac1ed2f1e71a2124b89ca5bb98a91289c</anchor>
-      <arglist>(int n, float alpha, float const *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>daxpy</name>
-      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
-      <anchor>ga33604e0d492ee380382b0d70056f50de</anchor>
-      <arglist>(int n, double alpha, double const *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>float</type>
-      <name>sdot</name>
-      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
-      <anchor>ga8ae2b89c935ffeb72a95f834de710cb2</anchor>
-      <arglist>(int n, float const *x, int incx, float const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>ddot</name>
-      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
-      <anchor>ga4dac4e6965664536154baf690ba92142</anchor>
-      <arglist>(int n, double const *x, int incx, double const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>float</type>
-      <name>snrm2</name>
-      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
-      <anchor>ga98e613a066e190fde9a0beb0faa8410c</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>dnrm2</name>
-      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
-      <anchor>gaa1b9ad103a8b305cf8576577a5142970</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>float</type>
-      <name>sasum</name>
-      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
-      <anchor>gab99009905ec22572c724a18b0476e400</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>dasum</name>
-      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
-      <anchor>gac9885ee45b8bcc4490b49c5768210044</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sgemv</name>
-      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
-      <anchor>gac094a60f66e90df657510ccc7c40c4de</anchor>
-      <arglist>(order o, transpose t, int m, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dgemv</name>
-      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
-      <anchor>gaec0440cbad9c54b92b04c6cf0a77b48c</anchor>
-      <arglist>(order o, transpose t, int m, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sgbmv</name>
-      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
-      <anchor>ga5adca84f6a96222b1f2a6789d05ab6d5</anchor>
-      <arglist>(order o, transpose t, int m, int n, int kl, int ku, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dgbmv</name>
-      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
-      <anchor>ga5fabe637a1f04100035eb468bdfcb1e5</anchor>
-      <arglist>(order o, transpose t, int m, int n, int kl, int ku, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssymv</name>
-      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
-      <anchor>gaaaf93de8cee2953a9a8796c6b9801362</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsymv</name>
-      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
-      <anchor>ga1c0d0c44fe57f462a656ed2aa48451b6</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssbmv</name>
-      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
-      <anchor>gabfc4f7e3ca32051b054b00afd7d9c65f</anchor>
-      <arglist>(order o, uplo u, int n, int k, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsbmv</name>
-      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
-      <anchor>ga193ef415205f710140a856681ff83789</anchor>
-      <arglist>(order o, uplo u, int n, int k, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sspmv</name>
-      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
-      <anchor>ga0e98f7788d36c6e0694db95791066024</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *ap, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dspmv</name>
-      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
-      <anchor>ga1424ea260e530ec9879c555a2b10f3b9</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *ap, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strmv</name>
-      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
-      <anchor>gae8cdcadd067667c71964af8266732b5f</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrmv</name>
-      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
-      <anchor>gacd76165e68d77315e254d9cf709c3fc8</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stbmv</name>
-      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
-      <anchor>gae0fcacc3995a0123626803cb8e30c917</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtbmv</name>
-      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
-      <anchor>gae444a784a525a07d5deb304f2fb0c359</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stpmv</name>
-      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
-      <anchor>gabcd8dc0a1775a7ff0c25ebf1b8297959</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *ap, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtpmv</name>
-      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
-      <anchor>ga83f9e58ec6540c097a84a20f3d6e50b3</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *ap, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strsv</name>
-      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
-      <anchor>ga7cb301723d38a8542e984ba40fcc5593</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrsv</name>
-      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
-      <anchor>ga86741d9a0280466edca046a155589e28</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stbsv</name>
-      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
-      <anchor>ga95d1d26631b1dd995d8c7257150876ba</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtbsv</name>
-      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
-      <anchor>ga8be479146fa7371aaa5ddcb0e711f905</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stpsv</name>
-      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
-      <anchor>ga3956e055ddbc1a2ae0b2f6e4d34165b9</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *ap, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtpsv</name>
-      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
-      <anchor>ga8c46deccb72d4ad13b5b597d5cdcbcc2</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *ap, double *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sger</name>
-      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
-      <anchor>gaa3b7771b8aa4508776f4ae23a523e4c2</anchor>
-      <arglist>(order o, int m, int n, float alpha, float const *x, int incx, float const *y, int incy, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dger</name>
-      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
-      <anchor>gac9314dd95133c58c031600412a691369</anchor>
-      <arglist>(order o, int m, int n, double alpha, double const *x, int incx, double const *y, int incy, double *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyr</name>
-      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
-      <anchor>ga0414b625c38c8ef8d8797abe6788f5e5</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyr</name>
-      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
-      <anchor>gaee52282bd4a752c0c7ab52d381fcafdb</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sspr</name>
-      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
-      <anchor>ga4e7112f9f446cedff7a95146fa2b4811</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dspr</name>
-      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
-      <anchor>gadf3bff80f5e45ead07959287ecc8b45f</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyr2</name>
-      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
-      <anchor>gaae4ef5fce46e7b29ea38fda8ce078667</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float const *y, int incy, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyr2</name>
-      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
-      <anchor>ga5fc9d6d615d968e7c338d9a333333944</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double const *y, int incy, double *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sspr2</name>
-      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
-      <anchor>ga6c8f0f3f48e9b3ec738256f3522583c1</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float const *y, int incy, float *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dspr2</name>
-      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
-      <anchor>gac36933a2dd1effb9660c9cc5f2ca5a2e</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double const *y, int incy, double *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>isamax</name>
-      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
-      <anchor>ga78cb83f81b733a08e3283b4d4bfe8b30</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>idamax</name>
-      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
-      <anchor>ga575dfb999bf6837da1baa835d03c2dfc</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>dsdot</name>
-      <anchorfile>group__meatballs__cblas__dsdot.html</anchorfile>
-      <anchor>gabb81da1873c8b8babcad850dcd449792</anchor>
-      <arglist>(int n, float const *x, int incx, float const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>sgemm</name>
-      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
-      <anchor>ga31e1f018b89c8fc2cc156156de5f3f5c</anchor>
-      <arglist>(order o, transpose transa, transpose transb, int m, int n, int k, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dgemm</name>
-      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
-      <anchor>gaa583a07db836a404ea5f096d1bb41c60</anchor>
-      <arglist>(order o, transpose transa, transpose transb, int m, int n, int k, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssymm</name>
-      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
-      <anchor>ga73b491577326335041d4a8f8d64b3905</anchor>
-      <arglist>(order o, side s, uplo u, int m, int n, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsymm</name>
-      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
-      <anchor>gaaeefdb41b52e774670108187e58b6666</anchor>
-      <arglist>(order o, side s, uplo u, int m, int n, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyrk</name>
-      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
-      <anchor>ga03a202ba82fd0d83b277f496d264784a</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, float alpha, float const *a, int lda, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyrk</name>
-      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
-      <anchor>ga6d9d7df1ace64b67bb5b49896d0bebf8</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, double alpha, double const *a, int lda, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>ssyr2k</name>
-      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
-      <anchor>ga9bd1e9f6af2e131a9bd14578c700ef20</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dsyr2k</name>
-      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
-      <anchor>ga6f0e5e63b5db8793b50d2a5589cc8057</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strmm</name>
-      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
-      <anchor>ga61b83c88d5aabb299ee866c51700fd78</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrmm</name>
-      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
-      <anchor>ga3ab6aa1aa3b18f45f9db1ae3ff607932</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>strsm</name>
-      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
-      <anchor>ga261ab9d57175a9be68fb21a91f143500</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>dtrsm</name>
-      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
-      <anchor>ga916419c92aea33c44c079529b765d8a3</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</arglist>
-    </member>
-  </compound>
-  <compound kind="namespace">
     <name>mbs::config</name>
     <filename>namespacembs_1_1config.html</filename>
     <class kind="struct">mbs::config::overrides</class>
@@ -1735,52 +718,164 @@
     <subgroup>meatballs_cblas_trmv</subgroup>
     <subgroup>meatballs_cblas_trsm</subgroup>
     <subgroup>meatballs_cblas_trsv</subgroup>
-    <member kind="enumeration">
-      <type></type>
-      <name>mbs::cblas::diag</name>
+    <member kind="define">
+      <type>#define</type>
+      <name>CBLAS_INDEX</name>
       <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gae0bd9239c3b383aa77f6e0a167ba568b</anchor>
+      <anchor>ga0cc6c9831e05958bc66dc000e02f33b9</anchor>
       <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae0bd9239c3b383aa77f6e0a167ba568ba5cc4a5505c43b91e6641b49f9e2ca76b">non_unit</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae0bd9239c3b383aa77f6e0a167ba568ba3e34bdebd9bd5edda27e8728904a2552">unit</enumvalue>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>CBLAS_INT</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gac28e6243e4c6cd0b876f1c60a7c228c1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>enum CBLAS_DIAG</type>
+      <name>CBLAS_DIAG</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>ga88abad0252d7707dcdbe67769702c5de</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>CBLAS_ORDER</type>
+      <name>CBLAS_LAYOUT</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>ga1983d0d564aec34ab3f9b85b42306adb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>enum CBLAS_ORDER</type>
+      <name>CBLAS_ORDER</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gaf79872be0e6c939d848bf610aedb135f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>enum CBLAS_SIDE</type>
+      <name>CBLAS_SIDE</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gad7a3b5e9bd83242aab99ce8cc925ec4b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>enum CBLAS_TRANSPOSE</type>
+      <name>CBLAS_TRANSPOSE</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gad1f2c9f52a25be5e6dadd7e72e8c7c49</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>enum CBLAS_UPLO</type>
+      <name>CBLAS_UPLO</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>ga21f77202746058553d70785e542ae1a6</anchor>
+      <arglist></arglist>
     </member>
     <member kind="enumeration">
       <type></type>
-      <name>mbs::cblas::order</name>
+      <name>CBLAS_DIAG</name>
       <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gac58c3b0b3865dbbb97f8509852d323b5</anchor>
+      <anchor>gaa03704b21f66a3d37d33a2cf65e2cbb3</anchor>
       <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac58c3b0b3865dbbb97f8509852d323b5a641fabb8e5e7d1d0333e2c9c384f959c">row_major</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac58c3b0b3865dbbb97f8509852d323b5a55e5bef9f48cf4e944a16a034eac0704">col_major</enumvalue>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasNonUnit</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>ggaa03704b21f66a3d37d33a2cf65e2cbb3a82bfd6c5bb4a1b1361fc5d661a6c7a38</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasUnit</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>ggaa03704b21f66a3d37d33a2cf65e2cbb3a1fe5b22dd62df9d1b86e27b006b349a0</anchor>
+      <arglist></arglist>
     </member>
     <member kind="enumeration">
       <type></type>
-      <name>mbs::cblas::side</name>
+      <name>CBLAS_ORDER</name>
       <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gac0b93dd602dc67ad14b00eeb03279fe4</anchor>
+      <anchor>ga1716cd55ff3d4e9dfa8491a3c177c6fe</anchor>
       <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac0b93dd602dc67ad14b00eeb03279fe4a811882fecd5c7618d7099ebbd39ea254">left</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggac0b93dd602dc67ad14b00eeb03279fe4a7c4f29407893c334a6cb7a87bf045c0d">right</enumvalue>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasRowMajor</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga1716cd55ff3d4e9dfa8491a3c177c6feac02c7e388901d8d297241db643467721</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasColMajor</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga1716cd55ff3d4e9dfa8491a3c177c6fea36cca34e7a4808c97e4d234193dee127</anchor>
+      <arglist></arglist>
     </member>
     <member kind="enumeration">
       <type></type>
-      <name>mbs::cblas::transpose</name>
+      <name>CBLAS_SIDE</name>
       <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gaafe3ba9e4f97566493f10ab7318e9807</anchor>
+      <anchor>ga4eba77400344ce7896faccf423c7fd5d</anchor>
       <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggaafe3ba9e4f97566493f10ab7318e9807a76659c0424cb9f2555bc14e7d947db13">no_trans</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggaafe3ba9e4f97566493f10ab7318e9807a4738019ef434f24099319565cd5185e5">trans</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggaafe3ba9e4f97566493f10ab7318e9807a933827ba6a094d7c4cdfb2eb10c7425a">conj_trans</enumvalue>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasLeft</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga4eba77400344ce7896faccf423c7fd5daa40b040f8f2a954ad3f3b5f1b4573793</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasRight</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga4eba77400344ce7896faccf423c7fd5da69a5fc61edf60c56342e4baa15809c30</anchor>
+      <arglist></arglist>
     </member>
     <member kind="enumeration">
       <type></type>
-      <name>mbs::cblas::uplo</name>
+      <name>CBLAS_TRANSPOSE</name>
       <anchorfile>group__meatballs__cblas.html</anchorfile>
-      <anchor>gae32d416c2f8041009aac7b7e04745c0d</anchor>
+      <anchor>ga44dfaddb823648755b110dbad849c5a9</anchor>
       <arglist></arglist>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae32d416c2f8041009aac7b7e04745c0da0122b4c2c01ee1c698ecc309d2b8eb5a">upper</enumvalue>
-      <enumvalue file="group__meatballs__cblas.html" anchor="ggae32d416c2f8041009aac7b7e04745c0da81e073b428b50247daba38531dcf412a">lower</enumvalue>
     </member>
+    <member kind="enumvalue">
+      <name>CblasNoTrans</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga44dfaddb823648755b110dbad849c5a9a078792a66863859407a99ddb06312e79</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasTrans</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga44dfaddb823648755b110dbad849c5a9a267e1fb6eb583ddefd2923d95a944ec8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasConjTrans</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga44dfaddb823648755b110dbad849c5a9a9f6c122ea555e68fef871c94bd58342f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>CBLAS_UPLO</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>ga1e6fa56583dce4a18e619688ff08892f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasUpper</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga1e6fa56583dce4a18e619688ff08892faca9d16a7c20129fcb9b5a9c8ab90b813</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CblasLower</name>
+      <anchorfile>group__meatballs__cblas.html</anchorfile>
+      <anchor>gga1e6fa56583dce4a18e619688ff08892fa68d86f377636767065ef016b13801c47</anchor>
+      <arglist></arglist>
+    </member>
+    <docanchor file="group__meatballs__cblas.html" title="Argument checks">meatballs_cblas_checks</docanchor>
   </compound>
   <compound kind="group">
     <name>meatballs_configuration</name>
@@ -1871,6 +966,664 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>meatballs_cblas_dsdot</name>
+    <title>cblas_dsdot</title>
+    <filename>group__meatballs__cblas__dsdot.html</filename>
+    <member kind="function">
+      <type>double</type>
+      <name>cblas_dsdot</name>
+      <anchorfile>group__meatballs__cblas__dsdot.html</anchorfile>
+      <anchor>ga9ba757e7146ac7bbbed109d72b10fa94</anchor>
+      <arglist>(CBLAS_INT n, float const *x, CBLAS_INT incx, float const *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_iamax</name>
+    <title>cblas_isamax, cblas_idamax</title>
+    <filename>group__meatballs__cblas__iamax.html</filename>
+    <member kind="function">
+      <type>CBLAS_INDEX</type>
+      <name>cblas_isamax</name>
+      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
+      <anchor>gab88aa203e4a6dd79d98ecbfc76b19a20</anchor>
+      <arglist>(CBLAS_INT n, float const *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>CBLAS_INDEX</type>
+      <name>cblas_idamax</name>
+      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
+      <anchor>ga37f10604c5bda18e362632aa35239362</anchor>
+      <arglist>(CBLAS_INT n, double const *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_asum</name>
+    <title>cblas_sasum, cblas_dasum</title>
+    <filename>group__meatballs__cblas__asum.html</filename>
+    <member kind="function">
+      <type>float</type>
+      <name>cblas_sasum</name>
+      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
+      <anchor>gaf72a6fe0e5fec55369753fc633d2cd37</anchor>
+      <arglist>(CBLAS_INT n, float const *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>cblas_dasum</name>
+      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
+      <anchor>ga93956ca1db4782f0f64d2512e9b17550</anchor>
+      <arglist>(CBLAS_INT n, double const *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_axpy</name>
+    <title>cblas_saxpy, cblas_daxpy</title>
+    <filename>group__meatballs__cblas__axpy.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_saxpy</name>
+      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
+      <anchor>ga0278672810161bdb428bb3f083a46fe9</anchor>
+      <arglist>(CBLAS_INT n, float alpha, float const *x, CBLAS_INT incx, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_daxpy</name>
+      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
+      <anchor>ga4cea30d20fe6b9451ef1f4a3d166f98d</anchor>
+      <arglist>(CBLAS_INT n, double alpha, double const *x, CBLAS_INT incx, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_copy</name>
+    <title>cblas_scopy, cblas_dcopy</title>
+    <filename>group__meatballs__cblas__copy.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_scopy</name>
+      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
+      <anchor>ga66d9ab410fbad611a4e501b12baf3175</anchor>
+      <arglist>(CBLAS_INT n, float const *x, CBLAS_INT incx, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dcopy</name>
+      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
+      <anchor>ga5216667fe46fef175428159c08e137d5</anchor>
+      <arglist>(CBLAS_INT n, double const *x, CBLAS_INT incx, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_dot</name>
+    <title>cblas_sdot, cblas_ddot</title>
+    <filename>group__meatballs__cblas__dot.html</filename>
+    <member kind="function">
+      <type>float</type>
+      <name>cblas_sdot</name>
+      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
+      <anchor>ga022a9c911ae5881490f42bbba3d5c88f</anchor>
+      <arglist>(CBLAS_INT n, float const *x, CBLAS_INT incx, float const *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>cblas_ddot</name>
+      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
+      <anchor>gacb59d6539ac3a18af268d6c7e3570e27</anchor>
+      <arglist>(CBLAS_INT n, double const *x, CBLAS_INT incx, double const *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_gbmv</name>
+    <title>cblas_sgbmv, cblas_dgbmv</title>
+    <filename>group__meatballs__cblas__gbmv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sgbmv</name>
+      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
+      <anchor>ga5ec4c0e23ba4666f8bed57d05467e7f5</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_TRANSPOSE trans, CBLAS_INT m, CBLAS_INT n, CBLAS_INT kl, CBLAS_INT ku, float alpha, float const *a, CBLAS_INT lda, float const *x, CBLAS_INT incx, float beta, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dgbmv</name>
+      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
+      <anchor>gaa1db0881a9b1156720ab0cffc74efd03</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_TRANSPOSE trans, CBLAS_INT m, CBLAS_INT n, CBLAS_INT kl, CBLAS_INT ku, double alpha, double const *a, CBLAS_INT lda, double const *x, CBLAS_INT incx, double beta, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_gemm</name>
+    <title>cblas_sgemm, cblas_dgemm</title>
+    <filename>group__meatballs__cblas__gemm.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sgemm</name>
+      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
+      <anchor>gaf32ecd31cae73271fa2fe4f540947996</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_TRANSPOSE transa, CBLAS_TRANSPOSE transb, CBLAS_INT m, CBLAS_INT n, CBLAS_INT k, float alpha, float const *a, CBLAS_INT lda, float const *b, CBLAS_INT ldb, float beta, float *c, CBLAS_INT ldc)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dgemm</name>
+      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
+      <anchor>ga8e3d2d0ad9974b7c18ad6577caddf632</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_TRANSPOSE transa, CBLAS_TRANSPOSE transb, CBLAS_INT m, CBLAS_INT n, CBLAS_INT k, double alpha, double const *a, CBLAS_INT lda, double const *b, CBLAS_INT ldb, double beta, double *c, CBLAS_INT ldc)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_gemv</name>
+    <title>cblas_sgemv, cblas_dgemv</title>
+    <filename>group__meatballs__cblas__gemv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sgemv</name>
+      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
+      <anchor>gab52cf463ec68563a1f34bfb910fd8626</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_TRANSPOSE trans, CBLAS_INT m, CBLAS_INT n, float alpha, float const *a, CBLAS_INT lda, float const *x, CBLAS_INT incx, float beta, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dgemv</name>
+      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
+      <anchor>ga2563fef3cf96c0e2d4ee45a0330ef03c</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_TRANSPOSE trans, CBLAS_INT m, CBLAS_INT n, double alpha, double const *a, CBLAS_INT lda, double const *x, CBLAS_INT incx, double beta, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_ger</name>
+    <title>cblas_sger, cblas_dger</title>
+    <filename>group__meatballs__cblas__ger.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sger</name>
+      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
+      <anchor>gaf9f383383c0084fe3ca6068313fca12e</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_INT m, CBLAS_INT n, float alpha, float const *x, CBLAS_INT incx, float const *y, CBLAS_INT incy, float *a, CBLAS_INT lda)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dger</name>
+      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
+      <anchor>ga95af386c71d1ed03657ad93321aad5d6</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_INT m, CBLAS_INT n, double alpha, double const *x, CBLAS_INT incx, double const *y, CBLAS_INT incy, double *a, CBLAS_INT lda)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_nrm2</name>
+    <title>cblas_snrm2, cblas_dnrm2</title>
+    <filename>group__meatballs__cblas__nrm2.html</filename>
+    <member kind="function">
+      <type>float</type>
+      <name>cblas_snrm2</name>
+      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
+      <anchor>ga57c41c41b0b47529419ce6cc62dcc986</anchor>
+      <arglist>(CBLAS_INT n, float const *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>cblas_dnrm2</name>
+      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
+      <anchor>ga65923b760a37e9351950ed994a73c7d7</anchor>
+      <arglist>(CBLAS_INT n, double const *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_rot</name>
+    <title>cblas_srot, cblas_drot</title>
+    <filename>group__meatballs__cblas__rot.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_srot</name>
+      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
+      <anchor>gad0c4c2dcff273b5dee4d1628d767789a</anchor>
+      <arglist>(CBLAS_INT n, float *x, CBLAS_INT incx, float *y, CBLAS_INT incy, float c, float s)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_drot</name>
+      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
+      <anchor>ga80a89f73ff61aa9d11e08e58f4dc46f9</anchor>
+      <arglist>(CBLAS_INT n, double *x, CBLAS_INT incx, double *y, CBLAS_INT incy, double c, double s)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_rotg</name>
+    <title>cblas_srotg, cblas_drotg</title>
+    <filename>group__meatballs__cblas__rotg.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_srotg</name>
+      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
+      <anchor>gaa9c8e8c02791bc4c1ea56d509bff5c82</anchor>
+      <arglist>(float *a, float *b, float *c, float *s)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_drotg</name>
+      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
+      <anchor>gae9c72609641108287193098b5e3016fb</anchor>
+      <arglist>(double *a, double *b, double *c, double *s)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_rotm</name>
+    <title>cblas_srotm, cblas_drotm</title>
+    <filename>group__meatballs__cblas__rotm.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_srotm</name>
+      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
+      <anchor>ga21a3e18276ad54b3abbc6f661fc03521</anchor>
+      <arglist>(CBLAS_INT n, float *x, CBLAS_INT incx, float *y, CBLAS_INT incy, float const *param)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_drotm</name>
+      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
+      <anchor>ga3630cf64f2b2267c86a671225e8d26e6</anchor>
+      <arglist>(CBLAS_INT n, double *x, CBLAS_INT incx, double *y, CBLAS_INT incy, double const *param)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_rotmg</name>
+    <title>cblas_srotmg, cblas_drotmg</title>
+    <filename>group__meatballs__cblas__rotmg.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_srotmg</name>
+      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
+      <anchor>gafddaf38cb34ade099c82894b91bf114f</anchor>
+      <arglist>(float *d1, float *d2, float *x1, float y1, float *param)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_drotmg</name>
+      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
+      <anchor>ga68175494819bef93e85d14dabb73a0e0</anchor>
+      <arglist>(double *d1, double *d2, double *x1, double y1, double *param)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_sbmv</name>
+    <title>cblas_ssbmv, cblas_dsbmv</title>
+    <filename>group__meatballs__cblas__sbmv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssbmv</name>
+      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
+      <anchor>ga57914c7d8697dfe59907938a522dbfdf</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, CBLAS_INT k, float alpha, float const *a, CBLAS_INT lda, float const *x, CBLAS_INT incx, float beta, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsbmv</name>
+      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
+      <anchor>ga0b99846eee682e60d32e28233ddb1cd1</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, CBLAS_INT k, double alpha, double const *a, CBLAS_INT lda, double const *x, CBLAS_INT incx, double beta, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_scal</name>
+    <title>cblas_sscal, cblas_dscal</title>
+    <filename>group__meatballs__cblas__scal.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sscal</name>
+      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
+      <anchor>gaa041c7e41e4f460907c6089518c26a71</anchor>
+      <arglist>(CBLAS_INT n, float alpha, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dscal</name>
+      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
+      <anchor>gabefa7c4c0e8daaca4b56de5c7c20b45d</anchor>
+      <arglist>(CBLAS_INT n, double alpha, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_spmv</name>
+    <title>cblas_sspmv, cblas_dspmv</title>
+    <filename>group__meatballs__cblas__spmv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sspmv</name>
+      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
+      <anchor>gad6d04ff95f9341e593ad965bc87554e2</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, float alpha, float const *ap, float const *x, CBLAS_INT incx, float beta, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dspmv</name>
+      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
+      <anchor>ga76dd530d7c2b45ac5cb1a1bab24d3697</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, double alpha, double const *ap, double const *x, CBLAS_INT incx, double beta, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_spr</name>
+    <title>cblas_sspr, cblas_dspr</title>
+    <filename>group__meatballs__cblas__spr.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sspr</name>
+      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
+      <anchor>ga8efed13286e2a4b9ccaca1145c300eee</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, float alpha, float const *x, CBLAS_INT incx, float *ap)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dspr</name>
+      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
+      <anchor>ga2a2668e34733f21fa85ab47fadbc334c</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, double alpha, double const *x, CBLAS_INT incx, double *ap)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_spr2</name>
+    <title>cblas_sspr2, cblas_dspr2</title>
+    <filename>group__meatballs__cblas__spr2.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sspr2</name>
+      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
+      <anchor>gac70feaca5ca2781446abe165a28afed2</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, float alpha, float const *x, CBLAS_INT incx, float const *y, CBLAS_INT incy, float *ap)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dspr2</name>
+      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
+      <anchor>ga8566420d24ad978bd2bb97941fbb7422</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, double alpha, double const *x, CBLAS_INT incx, double const *y, CBLAS_INT incy, double *ap)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_swap</name>
+    <title>cblas_sswap, cblas_dswap</title>
+    <filename>group__meatballs__cblas__swap.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_sswap</name>
+      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
+      <anchor>ga91b2a5b517240817f9b1c3bbfcc6ee21</anchor>
+      <arglist>(CBLAS_INT n, float *x, CBLAS_INT incx, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dswap</name>
+      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
+      <anchor>ga75cde51732dbb10960977caaf1b43fd0</anchor>
+      <arglist>(CBLAS_INT n, double *x, CBLAS_INT incx, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_symm</name>
+    <title>cblas_ssymm, cblas_dsymm</title>
+    <filename>group__meatballs__cblas__symm.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssymm</name>
+      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
+      <anchor>gaccc99750bd2e68ec64bc7a62dd7e9497</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_SIDE side, CBLAS_UPLO uplo, CBLAS_INT m, CBLAS_INT n, float alpha, float const *a, CBLAS_INT lda, float const *b, CBLAS_INT ldb, float beta, float *c, CBLAS_INT ldc)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsymm</name>
+      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
+      <anchor>ga79419f6873e7d336cde043bc4726e413</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_SIDE side, CBLAS_UPLO uplo, CBLAS_INT m, CBLAS_INT n, double alpha, double const *a, CBLAS_INT lda, double const *b, CBLAS_INT ldb, double beta, double *c, CBLAS_INT ldc)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_symv</name>
+    <title>cblas_ssymv, cblas_dsymv</title>
+    <filename>group__meatballs__cblas__symv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssymv</name>
+      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
+      <anchor>gaf844ff4ac9e42efeec32aa6d8a07823a</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, float alpha, float const *a, CBLAS_INT lda, float const *x, CBLAS_INT incx, float beta, float *y, CBLAS_INT incy)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsymv</name>
+      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
+      <anchor>gad702765ff377966c8c5ddfa5415c2f3f</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, double alpha, double const *a, CBLAS_INT lda, double const *x, CBLAS_INT incx, double beta, double *y, CBLAS_INT incy)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_syr</name>
+    <title>cblas_ssyr, cblas_dsyr</title>
+    <filename>group__meatballs__cblas__syr.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssyr</name>
+      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
+      <anchor>ga0bbed0d7a5b4b9b7a1cdae0bad6c4da6</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, float alpha, float const *x, CBLAS_INT incx, float *a, CBLAS_INT lda)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsyr</name>
+      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
+      <anchor>ga7d0d85c2e609ed56f590c7ec4d8413e4</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, double alpha, double const *x, CBLAS_INT incx, double *a, CBLAS_INT lda)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_syr2</name>
+    <title>cblas_ssyr2, cblas_dsyr2</title>
+    <filename>group__meatballs__cblas__syr2.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssyr2</name>
+      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
+      <anchor>ga4c5122ad9af32c575ca3f95149610d77</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, float alpha, float const *x, CBLAS_INT incx, float const *y, CBLAS_INT incy, float *a, CBLAS_INT lda)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsyr2</name>
+      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
+      <anchor>ga618e84f452bbf24da2e972e7b8fe8ca1</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_INT n, double alpha, double const *x, CBLAS_INT incx, double const *y, CBLAS_INT incy, double *a, CBLAS_INT lda)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_syr2k</name>
+    <title>cblas_ssyr2k, cblas_dsyr2k</title>
+    <filename>group__meatballs__cblas__syr2k.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssyr2k</name>
+      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
+      <anchor>ga108c4f11338c6fd930151f267ba1d026</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_INT n, CBLAS_INT k, float alpha, float const *a, CBLAS_INT lda, float const *b, CBLAS_INT ldb, float beta, float *c, CBLAS_INT ldc)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsyr2k</name>
+      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
+      <anchor>gad0e43e248ee0af77ab60d95500acedcb</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_INT n, CBLAS_INT k, double alpha, double const *a, CBLAS_INT lda, double const *b, CBLAS_INT ldb, double beta, double *c, CBLAS_INT ldc)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_syrk</name>
+    <title>cblas_ssyrk, cblas_dsyrk</title>
+    <filename>group__meatballs__cblas__syrk.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_ssyrk</name>
+      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
+      <anchor>gacd19dad5fd11f8c50e0f3a9223efbd36</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_INT n, CBLAS_INT k, float alpha, float const *a, CBLAS_INT lda, float beta, float *c, CBLAS_INT ldc)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dsyrk</name>
+      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
+      <anchor>gaab7f7e9a596d93681d2f13172495e0b1</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_INT n, CBLAS_INT k, double alpha, double const *a, CBLAS_INT lda, double beta, double *c, CBLAS_INT ldc)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_tbmv</name>
+    <title>cblas_stbmv, cblas_dtbmv</title>
+    <filename>group__meatballs__cblas__tbmv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_stbmv</name>
+      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
+      <anchor>ga35baa58b14c9e08e54b3d1d7a9cdccf9</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, CBLAS_INT k, float const *a, CBLAS_INT lda, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtbmv</name>
+      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
+      <anchor>ga52a181009c90fe0609465ccee2fa0208</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, CBLAS_INT k, double const *a, CBLAS_INT lda, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_tbsv</name>
+    <title>cblas_stbsv, cblas_dtbsv</title>
+    <filename>group__meatballs__cblas__tbsv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_stbsv</name>
+      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
+      <anchor>gaddc5ae153dc2b15fe4146750f4155271</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, CBLAS_INT k, float const *a, CBLAS_INT lda, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtbsv</name>
+      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
+      <anchor>gad7e53d9a1126a7da484df7ee3104e45a</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, CBLAS_INT k, double const *a, CBLAS_INT lda, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_tpmv</name>
+    <title>cblas_stpmv, cblas_dtpmv</title>
+    <filename>group__meatballs__cblas__tpmv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_stpmv</name>
+      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
+      <anchor>ga574adf1f265581ac20234a4b50058ff7</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, float const *ap, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtpmv</name>
+      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
+      <anchor>gade4a22ff441d4d374cc1c8461939b140</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, double const *ap, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_tpsv</name>
+    <title>cblas_stpsv, cblas_dtpsv</title>
+    <filename>group__meatballs__cblas__tpsv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_stpsv</name>
+      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
+      <anchor>ga9cf25068c7f41eb8e86b2d79efcd2da7</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, float const *ap, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtpsv</name>
+      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
+      <anchor>ga8169a7fdba0707ecce0554efaaca6519</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, double const *ap, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_trmm</name>
+    <title>cblas_strmm, cblas_dtrmm</title>
+    <filename>group__meatballs__cblas__trmm.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_strmm</name>
+      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
+      <anchor>gab0b2d68645ae75ec2e8d212d5ab7a1c1</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_SIDE side, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT m, CBLAS_INT n, float alpha, float const *a, CBLAS_INT lda, float *b, CBLAS_INT ldb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtrmm</name>
+      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
+      <anchor>ga6e407de42b067d9d6fe7acebd895efaf</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_SIDE side, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT m, CBLAS_INT n, double alpha, double const *a, CBLAS_INT lda, double *b, CBLAS_INT ldb)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_trmv</name>
+    <title>cblas_strmv, cblas_dtrmv</title>
+    <filename>group__meatballs__cblas__trmv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_strmv</name>
+      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
+      <anchor>ga339e9cffb5d9645226d0667cf5997f93</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, float const *a, CBLAS_INT lda, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtrmv</name>
+      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
+      <anchor>gab0d085ff12093eaafea21d556e9a5d75</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, double const *a, CBLAS_INT lda, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_trsm</name>
+    <title>cblas_strsm, cblas_dtrsm</title>
+    <filename>group__meatballs__cblas__trsm.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_strsm</name>
+      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
+      <anchor>ga8bbb3b06b7cd5d19c3f8552016ba8226</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_SIDE side, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT m, CBLAS_INT n, float alpha, float const *a, CBLAS_INT lda, float *b, CBLAS_INT ldb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtrsm</name>
+      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
+      <anchor>gaf11cd237c79e8149596b65f6b051f80d</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_SIDE side, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT m, CBLAS_INT n, double alpha, double const *a, CBLAS_INT lda, double *b, CBLAS_INT ldb)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>meatballs_cblas_trsv</name>
+    <title>cblas_strsv, cblas_dtrsv</title>
+    <filename>group__meatballs__cblas__trsv.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_strsv</name>
+      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
+      <anchor>gaff1a3c83de789ae85d0e0172470ccaa1</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, float const *a, CBLAS_INT lda, float *x, CBLAS_INT incx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cblas_dtrsv</name>
+      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
+      <anchor>ga32758143743980f6574d4adb0b317e42</anchor>
+      <arglist>(CBLAS_ORDER layout, CBLAS_UPLO uplo, CBLAS_TRANSPOSE trans, CBLAS_DIAG diag, CBLAS_INT n, double const *a, CBLAS_INT lda, double *x, CBLAS_INT incx)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>meatballs_as_matrix</name>
     <title>mbs::as_matrix</title>
     <filename>group__meatballs__as__matrix.html</filename>
@@ -1928,664 +1681,6 @@
       <anchorfile>group__meatballs__band.html</anchorfile>
       <anchor>ga6365b9e7f043c13b3a63a06e39fa4930</anchor>
       <arglist>(M const &amp;storage, std::ptrdiff_t rows, std::ptrdiff_t cols, std::ptrdiff_t kl, std::ptrdiff_t ku)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_dsdot</name>
-    <title>mbs::cblas::dsdot</title>
-    <filename>group__meatballs__cblas__dsdot.html</filename>
-    <member kind="function">
-      <type>double</type>
-      <name>mbs::cblas::dsdot</name>
-      <anchorfile>group__meatballs__cblas__dsdot.html</anchorfile>
-      <anchor>gabb81da1873c8b8babcad850dcd449792</anchor>
-      <arglist>(int n, float const *x, int incx, float const *y, int incy) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_iamax</name>
-    <title>mbs::cblas::isamax, mbs::cblas::idamax</title>
-    <filename>group__meatballs__cblas__iamax.html</filename>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>mbs::cblas::isamax</name>
-      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
-      <anchor>ga78cb83f81b733a08e3283b4d4bfe8b30</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>mbs::cblas::idamax</name>
-      <anchorfile>group__meatballs__cblas__iamax.html</anchorfile>
-      <anchor>ga575dfb999bf6837da1baa835d03c2dfc</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_asum</name>
-    <title>mbs::cblas::sasum, mbs::cblas::dasum</title>
-    <filename>group__meatballs__cblas__asum.html</filename>
-    <member kind="function">
-      <type>float</type>
-      <name>mbs::cblas::sasum</name>
-      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
-      <anchor>gab99009905ec22572c724a18b0476e400</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>mbs::cblas::dasum</name>
-      <anchorfile>group__meatballs__cblas__asum.html</anchorfile>
-      <anchor>gac9885ee45b8bcc4490b49c5768210044</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_axpy</name>
-    <title>mbs::cblas::saxpy, mbs::cblas::daxpy</title>
-    <filename>group__meatballs__cblas__axpy.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::saxpy</name>
-      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
-      <anchor>gac1ed2f1e71a2124b89ca5bb98a91289c</anchor>
-      <arglist>(int n, float alpha, float const *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::daxpy</name>
-      <anchorfile>group__meatballs__cblas__axpy.html</anchorfile>
-      <anchor>ga33604e0d492ee380382b0d70056f50de</anchor>
-      <arglist>(int n, double alpha, double const *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_copy</name>
-    <title>mbs::cblas::scopy, mbs::cblas::dcopy</title>
-    <filename>group__meatballs__cblas__copy.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::scopy</name>
-      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
-      <anchor>gadef200e58af55e606a3e38a946150771</anchor>
-      <arglist>(int n, float const *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dcopy</name>
-      <anchorfile>group__meatballs__cblas__copy.html</anchorfile>
-      <anchor>gae3051f49dc1ed77228620bbe88ae264a</anchor>
-      <arglist>(int n, double const *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_dot</name>
-    <title>mbs::cblas::sdot, mbs::cblas::ddot</title>
-    <filename>group__meatballs__cblas__dot.html</filename>
-    <member kind="function">
-      <type>float</type>
-      <name>mbs::cblas::sdot</name>
-      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
-      <anchor>ga8ae2b89c935ffeb72a95f834de710cb2</anchor>
-      <arglist>(int n, float const *x, int incx, float const *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>mbs::cblas::ddot</name>
-      <anchorfile>group__meatballs__cblas__dot.html</anchorfile>
-      <anchor>ga4dac4e6965664536154baf690ba92142</anchor>
-      <arglist>(int n, double const *x, int incx, double const *y, int incy) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_gbmv</name>
-    <title>mbs::cblas::sgbmv, mbs::cblas::dgbmv</title>
-    <filename>group__meatballs__cblas__gbmv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sgbmv</name>
-      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
-      <anchor>ga5adca84f6a96222b1f2a6789d05ab6d5</anchor>
-      <arglist>(order o, transpose t, int m, int n, int kl, int ku, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dgbmv</name>
-      <anchorfile>group__meatballs__cblas__gbmv.html</anchorfile>
-      <anchor>ga5fabe637a1f04100035eb468bdfcb1e5</anchor>
-      <arglist>(order o, transpose t, int m, int n, int kl, int ku, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_gemm</name>
-    <title>mbs::cblas::sgemm, mbs::cblas::dgemm</title>
-    <filename>group__meatballs__cblas__gemm.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sgemm</name>
-      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
-      <anchor>ga31e1f018b89c8fc2cc156156de5f3f5c</anchor>
-      <arglist>(order o, transpose transa, transpose transb, int m, int n, int k, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dgemm</name>
-      <anchorfile>group__meatballs__cblas__gemm.html</anchorfile>
-      <anchor>gaa583a07db836a404ea5f096d1bb41c60</anchor>
-      <arglist>(order o, transpose transa, transpose transb, int m, int n, int k, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_gemv</name>
-    <title>mbs::cblas::sgemv, mbs::cblas::dgemv</title>
-    <filename>group__meatballs__cblas__gemv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sgemv</name>
-      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
-      <anchor>gac094a60f66e90df657510ccc7c40c4de</anchor>
-      <arglist>(order o, transpose t, int m, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dgemv</name>
-      <anchorfile>group__meatballs__cblas__gemv.html</anchorfile>
-      <anchor>gaec0440cbad9c54b92b04c6cf0a77b48c</anchor>
-      <arglist>(order o, transpose t, int m, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_ger</name>
-    <title>mbs::cblas::sger, mbs::cblas::dger</title>
-    <filename>group__meatballs__cblas__ger.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sger</name>
-      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
-      <anchor>gaa3b7771b8aa4508776f4ae23a523e4c2</anchor>
-      <arglist>(order o, int m, int n, float alpha, float const *x, int incx, float const *y, int incy, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dger</name>
-      <anchorfile>group__meatballs__cblas__ger.html</anchorfile>
-      <anchor>gac9314dd95133c58c031600412a691369</anchor>
-      <arglist>(order o, int m, int n, double alpha, double const *x, int incx, double const *y, int incy, double *a, int lda)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_nrm2</name>
-    <title>mbs::cblas::snrm2, mbs::cblas::dnrm2</title>
-    <filename>group__meatballs__cblas__nrm2.html</filename>
-    <member kind="function">
-      <type>float</type>
-      <name>mbs::cblas::snrm2</name>
-      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
-      <anchor>ga98e613a066e190fde9a0beb0faa8410c</anchor>
-      <arglist>(int n, float const *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>mbs::cblas::dnrm2</name>
-      <anchorfile>group__meatballs__cblas__nrm2.html</anchorfile>
-      <anchor>gaa1b9ad103a8b305cf8576577a5142970</anchor>
-      <arglist>(int n, double const *x, int incx) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_rot</name>
-    <title>mbs::cblas::srot, mbs::cblas::drot</title>
-    <filename>group__meatballs__cblas__rot.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::srot</name>
-      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
-      <anchor>ga2286547f5b5e2d22cb28aeb8873edf6a</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy, float c, float s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::drot</name>
-      <anchorfile>group__meatballs__cblas__rot.html</anchorfile>
-      <anchor>ga6e4f774696ca124b7514d1ac963ea935</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy, double c, double s) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_rotg</name>
-    <title>mbs::cblas::srotg, mbs::cblas::drotg</title>
-    <filename>group__meatballs__cblas__rotg.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::srotg</name>
-      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
-      <anchor>ga2d437a1682e01d03da1cb1fff3eca723</anchor>
-      <arglist>(float *a, float *b, float *c, float *s) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::drotg</name>
-      <anchorfile>group__meatballs__cblas__rotg.html</anchorfile>
-      <anchor>gada3a6ced54dd695f2b0ded237be358eb</anchor>
-      <arglist>(double *a, double *b, double *c, double *s) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_rotm</name>
-    <title>mbs::cblas::srotm, mbs::cblas::drotm</title>
-    <filename>group__meatballs__cblas__rotm.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::srotm</name>
-      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
-      <anchor>gaed73de4b5f39d7c0642de1effc739bec</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy, float const *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::drotm</name>
-      <anchorfile>group__meatballs__cblas__rotm.html</anchorfile>
-      <anchor>ga892bd42b83be9ec495aba0b9eb5d92b1</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy, double const *param) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_rotmg</name>
-    <title>mbs::cblas::srotmg, mbs::cblas::drotmg</title>
-    <filename>group__meatballs__cblas__rotmg.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::srotmg</name>
-      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
-      <anchor>ga44ecf93781b649a3e9b143bc00c9abec</anchor>
-      <arglist>(float *d1, float *d2, float *x1, float y1, float *param) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::drotmg</name>
-      <anchorfile>group__meatballs__cblas__rotmg.html</anchorfile>
-      <anchor>ga40dd5841b5d9857dc4a211870ca1f630</anchor>
-      <arglist>(double *d1, double *d2, double *x1, double y1, double *param) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_sbmv</name>
-    <title>mbs::cblas::ssbmv, mbs::cblas::dsbmv</title>
-    <filename>group__meatballs__cblas__sbmv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssbmv</name>
-      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
-      <anchor>gabfc4f7e3ca32051b054b00afd7d9c65f</anchor>
-      <arglist>(order o, uplo u, int n, int k, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsbmv</name>
-      <anchorfile>group__meatballs__cblas__sbmv.html</anchorfile>
-      <anchor>ga193ef415205f710140a856681ff83789</anchor>
-      <arglist>(order o, uplo u, int n, int k, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_scal</name>
-    <title>mbs::cblas::sscal, mbs::cblas::dscal</title>
-    <filename>group__meatballs__cblas__scal.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sscal</name>
-      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
-      <anchor>gafc5199b9167ad5558e186cd2bc2a5a76</anchor>
-      <arglist>(int n, float alpha, float *x, int incx) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dscal</name>
-      <anchorfile>group__meatballs__cblas__scal.html</anchorfile>
-      <anchor>ga86a7ba0088e67cf92a5d410856411333</anchor>
-      <arglist>(int n, double alpha, double *x, int incx) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_spmv</name>
-    <title>mbs::cblas::sspmv, mbs::cblas::dspmv</title>
-    <filename>group__meatballs__cblas__spmv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sspmv</name>
-      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
-      <anchor>ga0e98f7788d36c6e0694db95791066024</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *ap, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dspmv</name>
-      <anchorfile>group__meatballs__cblas__spmv.html</anchorfile>
-      <anchor>ga1424ea260e530ec9879c555a2b10f3b9</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *ap, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_spr</name>
-    <title>mbs::cblas::sspr, mbs::cblas::dspr</title>
-    <filename>group__meatballs__cblas__spr.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sspr</name>
-      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
-      <anchor>ga4e7112f9f446cedff7a95146fa2b4811</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dspr</name>
-      <anchorfile>group__meatballs__cblas__spr.html</anchorfile>
-      <anchor>gadf3bff80f5e45ead07959287ecc8b45f</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double *ap)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_spr2</name>
-    <title>mbs::cblas::sspr2, mbs::cblas::dspr2</title>
-    <filename>group__meatballs__cblas__spr2.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sspr2</name>
-      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
-      <anchor>ga6c8f0f3f48e9b3ec738256f3522583c1</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float const *y, int incy, float *ap)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dspr2</name>
-      <anchorfile>group__meatballs__cblas__spr2.html</anchorfile>
-      <anchor>gac36933a2dd1effb9660c9cc5f2ca5a2e</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double const *y, int incy, double *ap)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_swap</name>
-    <title>mbs::cblas::sswap, mbs::cblas::dswap</title>
-    <filename>group__meatballs__cblas__swap.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::sswap</name>
-      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
-      <anchor>gafc24685cb0877977d840fe657f214210</anchor>
-      <arglist>(int n, float *x, int incx, float *y, int incy) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dswap</name>
-      <anchorfile>group__meatballs__cblas__swap.html</anchorfile>
-      <anchor>gad03fc8d6e413190c0eb9561e7764d84c</anchor>
-      <arglist>(int n, double *x, int incx, double *y, int incy) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_symm</name>
-    <title>mbs::cblas::ssymm, mbs::cblas::dsymm</title>
-    <filename>group__meatballs__cblas__symm.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssymm</name>
-      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
-      <anchor>ga73b491577326335041d4a8f8d64b3905</anchor>
-      <arglist>(order o, side s, uplo u, int m, int n, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsymm</name>
-      <anchorfile>group__meatballs__cblas__symm.html</anchorfile>
-      <anchor>gaaeefdb41b52e774670108187e58b6666</anchor>
-      <arglist>(order o, side s, uplo u, int m, int n, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_symv</name>
-    <title>mbs::cblas::ssymv, mbs::cblas::dsymv</title>
-    <filename>group__meatballs__cblas__symv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssymv</name>
-      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
-      <anchor>gaaaf93de8cee2953a9a8796c6b9801362</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *a, int lda, float const *x, int incx, float beta, float *y, int incy)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsymv</name>
-      <anchorfile>group__meatballs__cblas__symv.html</anchorfile>
-      <anchor>ga1c0d0c44fe57f462a656ed2aa48451b6</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *a, int lda, double const *x, int incx, double beta, double *y, int incy)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_syr</name>
-    <title>mbs::cblas::ssyr, mbs::cblas::dsyr</title>
-    <filename>group__meatballs__cblas__syr.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssyr</name>
-      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
-      <anchor>ga0414b625c38c8ef8d8797abe6788f5e5</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsyr</name>
-      <anchorfile>group__meatballs__cblas__syr.html</anchorfile>
-      <anchor>gaee52282bd4a752c0c7ab52d381fcafdb</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double *a, int lda)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_syr2</name>
-    <title>mbs::cblas::ssyr2, mbs::cblas::dsyr2</title>
-    <filename>group__meatballs__cblas__syr2.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssyr2</name>
-      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
-      <anchor>gaae4ef5fce46e7b29ea38fda8ce078667</anchor>
-      <arglist>(order o, uplo u, int n, float alpha, float const *x, int incx, float const *y, int incy, float *a, int lda)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsyr2</name>
-      <anchorfile>group__meatballs__cblas__syr2.html</anchorfile>
-      <anchor>ga5fc9d6d615d968e7c338d9a333333944</anchor>
-      <arglist>(order o, uplo u, int n, double alpha, double const *x, int incx, double const *y, int incy, double *a, int lda)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_syr2k</name>
-    <title>mbs::cblas::ssyr2k, mbs::cblas::dsyr2k</title>
-    <filename>group__meatballs__cblas__syr2k.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssyr2k</name>
-      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
-      <anchor>ga9bd1e9f6af2e131a9bd14578c700ef20</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, float alpha, float const *a, int lda, float const *b, int ldb, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsyr2k</name>
-      <anchorfile>group__meatballs__cblas__syr2k.html</anchorfile>
-      <anchor>ga6f0e5e63b5db8793b50d2a5589cc8057</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, double alpha, double const *a, int lda, double const *b, int ldb, double beta, double *c, int ldc)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_syrk</name>
-    <title>mbs::cblas::ssyrk, mbs::cblas::dsyrk</title>
-    <filename>group__meatballs__cblas__syrk.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::ssyrk</name>
-      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
-      <anchor>ga03a202ba82fd0d83b277f496d264784a</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, float alpha, float const *a, int lda, float beta, float *c, int ldc)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dsyrk</name>
-      <anchorfile>group__meatballs__cblas__syrk.html</anchorfile>
-      <anchor>ga6d9d7df1ace64b67bb5b49896d0bebf8</anchor>
-      <arglist>(order o, uplo u, transpose t, int n, int k, double alpha, double const *a, int lda, double beta, double *c, int ldc)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_tbmv</name>
-    <title>mbs::cblas::stbmv, mbs::cblas::dtbmv</title>
-    <filename>group__meatballs__cblas__tbmv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::stbmv</name>
-      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
-      <anchor>gae0fcacc3995a0123626803cb8e30c917</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtbmv</name>
-      <anchorfile>group__meatballs__cblas__tbmv.html</anchorfile>
-      <anchor>gae444a784a525a07d5deb304f2fb0c359</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_tbsv</name>
-    <title>mbs::cblas::stbsv, mbs::cblas::dtbsv</title>
-    <filename>group__meatballs__cblas__tbsv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::stbsv</name>
-      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
-      <anchor>ga95d1d26631b1dd995d8c7257150876ba</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtbsv</name>
-      <anchorfile>group__meatballs__cblas__tbsv.html</anchorfile>
-      <anchor>ga8be479146fa7371aaa5ddcb0e711f905</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, int k, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_tpmv</name>
-    <title>mbs::cblas::stpmv, mbs::cblas::dtpmv</title>
-    <filename>group__meatballs__cblas__tpmv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::stpmv</name>
-      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
-      <anchor>gabcd8dc0a1775a7ff0c25ebf1b8297959</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *ap, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtpmv</name>
-      <anchorfile>group__meatballs__cblas__tpmv.html</anchorfile>
-      <anchor>ga83f9e58ec6540c097a84a20f3d6e50b3</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *ap, double *x, int incx)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_tpsv</name>
-    <title>mbs::cblas::stpsv, mbs::cblas::dtpsv</title>
-    <filename>group__meatballs__cblas__tpsv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::stpsv</name>
-      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
-      <anchor>ga3956e055ddbc1a2ae0b2f6e4d34165b9</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *ap, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtpsv</name>
-      <anchorfile>group__meatballs__cblas__tpsv.html</anchorfile>
-      <anchor>ga8c46deccb72d4ad13b5b597d5cdcbcc2</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *ap, double *x, int incx)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_trmm</name>
-    <title>mbs::cblas::strmm, mbs::cblas::dtrmm</title>
-    <filename>group__meatballs__cblas__trmm.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::strmm</name>
-      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
-      <anchor>ga61b83c88d5aabb299ee866c51700fd78</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtrmm</name>
-      <anchorfile>group__meatballs__cblas__trmm.html</anchorfile>
-      <anchor>ga3ab6aa1aa3b18f45f9db1ae3ff607932</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_trmv</name>
-    <title>mbs::cblas::strmv, mbs::cblas::dtrmv</title>
-    <filename>group__meatballs__cblas__trmv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::strmv</name>
-      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
-      <anchor>gae8cdcadd067667c71964af8266732b5f</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtrmv</name>
-      <anchorfile>group__meatballs__cblas__trmv.html</anchorfile>
-      <anchor>gacd76165e68d77315e254d9cf709c3fc8</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *a, int lda, double *x, int incx)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_trsm</name>
-    <title>mbs::cblas::strsm, mbs::cblas::dtrsm</title>
-    <filename>group__meatballs__cblas__trsm.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::strsm</name>
-      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
-      <anchor>ga261ab9d57175a9be68fb21a91f143500</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, float alpha, float const *a, int lda, float *b, int ldb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtrsm</name>
-      <anchorfile>group__meatballs__cblas__trsm.html</anchorfile>
-      <anchor>ga916419c92aea33c44c079529b765d8a3</anchor>
-      <arglist>(order o, side s, uplo u, transpose t, diag d, int m, int n, double alpha, double const *a, int lda, double *b, int ldb)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>meatballs_cblas_trsv</name>
-    <title>mbs::cblas::strsv, mbs::cblas::dtrsv</title>
-    <filename>group__meatballs__cblas__trsv.html</filename>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::strsv</name>
-      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
-      <anchor>ga7cb301723d38a8542e984ba40fcc5593</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, float const *a, int lda, float *x, int incx)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>mbs::cblas::dtrsv</name>
-      <anchorfile>group__meatballs__cblas__trsv.html</anchorfile>
-      <anchor>ga86741d9a0280466edca046a155589e28</anchor>
-      <arglist>(order o, uplo u, transpose t, diag d, int n, double const *a, int lda, double *x, int incx)</arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -3131,6 +2226,7 @@
     <docanchor file="setup.html" title="CPM">setup-cpm</docanchor>
     <docanchor file="setup.html" title="FetchContent">setup-fetchcontent</docanchor>
     <docanchor file="setup.html" title="Git clone">setup-git-clone</docanchor>
+    <docanchor file="setup.html" title="CBLAS interface">setup-cblas</docanchor>
   </compound>
   <compound kind="page">
     <name>index</name>
