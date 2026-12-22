@@ -8,7 +8,7 @@ int main()
   std::vector<double> x = {1, 2, 3, 4};
 
   // A std::span becomes a view with a stride of one
-  auto const v = mbs::as_vector(std::span(x));
+  auto const          v = mbs::as_vector(std::span(x));
 
   std::cout << "size " << v.size() << ", stride " << v.stride() << ", v[2] = " << v[ 2 ] << "\n";
 }
