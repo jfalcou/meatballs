@@ -202,7 +202,7 @@ template&lt;strided_vector V&gt; </div>
 <div class="line">  std::vector&lt;double&gt; x = {1, 2, 3, 4};</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A std::span becomes a view with a stride of one</span></div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> v = <a class="code hl_function" href="#gabf2013d03dc76732509ba9597a271b77">mbs::as_vector</a>(std::span(x));</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span>          v = <a class="code hl_function" href="#gabf2013d03dc76732509ba9597a271b77">mbs::as_vector</a>(std::span(x));</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size &quot;</span> &lt;&lt; v.size() &lt;&lt; <span class="stringliteral">&quot;, stride &quot;</span> &lt;&lt; v.stride() &lt;&lt; <span class="stringliteral">&quot;, v[2] = &quot;</span> &lt;&lt; v[ 2 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>

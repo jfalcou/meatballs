@@ -217,10 +217,9 @@ template&lt;strided_matrix M&gt; </div>
 <div class="line">{</div>
 <div class="line">  std::vector&lt;double&gt; a = {1, 2, 3, 4};</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> A = <a class="code hl_function" href="#ga45761b7d1c91abdb20a4e14285e7d946">mbs::as_matrix</a>(square {a.data(), 2});</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span>          A = <a class="code hl_function" href="#ga45761b7d1c91abdb20a4e14285e7d946">mbs::as_matrix</a>(square {a.data(), 2});</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A(1, 0) = &quot;</span> &lt;&lt; A(1, 0) &lt;&lt; <span class="stringliteral">&quot;, strides &quot;</span> &lt;&lt; A.stride(0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; A.stride(1)</div>
-<div class="line">            &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A(1, 0) = &quot;</span> &lt;&lt; A(1, 0) &lt;&lt; <span class="stringliteral">&quot;, strides &quot;</span> &lt;&lt; A.stride(0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; A.stride(1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__meatballs__data_html_gac495ec5d77f9875f180115b904029139"><div class="ttname"><a href="group__meatballs__data.html#gac495ec5d77f9875f180115b904029139">mbs::data</a></div><div class="ttdeci">constexpr auto data(V const &amp;v)</div><div class="ttdef"><b>Definition</b> concepts.hpp:200</div></div>
 <div class="ttc" id="agroup__meatballs__size_html_ga796a61a86a63b0e0790bd081f6e9bb29"><div class="ttname"><a href="group__meatballs__size.html#ga796a61a86a63b0e0790bd081f6e9bb29">mbs::size</a></div><div class="ttdeci">constexpr std::ptrdiff_t size(V const &amp;v, int d=0)</div><div class="ttdef"><b>Definition</b> concepts.hpp:127</div></div>
