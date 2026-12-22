@@ -5,12 +5,12 @@
 
 int main()
 {
-  std::vector<double> const x = {1, 2, 3};
-  auto const                v = std::span(x);
+  std::vector<double> const x   = {1, 2, 3};
+  auto const                v   = std::span(x);
 
   // The sum has the element type without its const, so the loop can update it
   mbs::value_t<decltype(v)> sum = 0;
-  for(double e : v) sum += e;
+  for(double e: v) sum += e;
 
   std::cout << "sum = " << sum << "\n";
 }
