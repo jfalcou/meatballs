@@ -60,12 +60,12 @@ The routines\textquotesingle{} scalar arguments {\ttfamily alpha} and {\ttfamily
 \DoxyCodeLine{}
 \DoxyCodeLine{\textcolor{keywordtype}{int}\ main()}
 \DoxyCodeLine{\{}
-\DoxyCodeLine{\ \ std::vector<double>\ \textcolor{keyword}{const}\ x\ =\ \{1,\ 2,\ 3\};}
-\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ std::span(x);}
+\DoxyCodeLine{\ \ std::vector<double>\ \textcolor{keyword}{const}\ x\ \ \ =\ \{1,\ 2,\ 3\};}
+\DoxyCodeLine{\ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v\ \ \ =\ std::span(x);}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ \textcolor{comment}{//\ The\ sum\ has\ the\ element\ type\ without\ its\ const,\ so\ the\ loop\ can\ update\ it}}
 \DoxyCodeLine{\ \ \doxymbox{\hyperlink{group__meatballs__value__t_gacdb7a262d090a44dbc78831423a9c434}{mbs::value\_t}}<\textcolor{keyword}{decltype}(v)>\ sum\ =\ 0;}
-\DoxyCodeLine{\ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{double}\ e\ :\ v)\ sum\ +=\ e;}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{double}\ e:\ v)\ sum\ +=\ e;}
 \DoxyCodeLine{}
 \DoxyCodeLine{\ \ std::cout\ <<\ \textcolor{stringliteral}{"{}sum\ =\ "{}}\ <<\ sum\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
 \DoxyCodeLine{\}}

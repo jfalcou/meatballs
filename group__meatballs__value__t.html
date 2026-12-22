@@ -182,12 +182,12 @@ template&lt;typename V&gt; </div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::vector&lt;double&gt; <span class="keyword">const</span> x = {1, 2, 3};</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span>                v = std::span(x);</div>
+<div class="line">  std::vector&lt;double&gt; <span class="keyword">const</span> x   = {1, 2, 3};</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span>                v   = std::span(x);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The sum has the element type without its const, so the loop can update it</span></div>
 <div class="line">  <a class="code hl_typedef" href="#gacdb7a262d090a44dbc78831423a9c434">mbs::value_t</a>&lt;<span class="keyword">decltype</span>(v)&gt; sum = 0;</div>
-<div class="line">  <span class="keywordflow">for</span>(<span class="keywordtype">double</span> e : v) sum += e;</div>
+<div class="line">  <span class="keywordflow">for</span>(<span class="keywordtype">double</span> e: v) sum += e;</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sum = &quot;</span> &lt;&lt; sum &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
