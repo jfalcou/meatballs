@@ -23,8 +23,7 @@ int main()
 {
   std::vector<double> a = {1, 2, 3, 4};
 
-  auto const A = mbs::as_matrix(square {a.data(), 2});
+  auto const          A = mbs::as_matrix(square {a.data(), 2});
 
-  std::cout << "A(1, 0) = " << A(1, 0) << ", strides " << A.stride(0) << " " << A.stride(1)
-            << "\n";
+  std::cout << "A(1, 0) = " << A(1, 0) << ", strides " << A.stride(0) << " " << A.stride(1) << "\n";
 }
