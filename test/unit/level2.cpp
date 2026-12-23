@@ -102,18 +102,19 @@ TTS_CASE_TPL("Check mbs::gemv against the BLAS", float, double)
                           mbs_test::view(y, ny, inc));
               else
                 mbs::gemv(T(1.5), A, mbs_test::view(x, nx, inc), beta, mbs_test::view(y, ny, inc));
-              oracle::gemv(oracle::order(l),
-                           oracle::trans(t),
-                           int(m),
-                           int(n),
-                           T(1.5),
-                           a.data(),
-                           int(std::max<std::ptrdiff_t>(1, ld)),
-                           x.data(),
-                           int(inc),
-                           beta,
-                           ry.data(),
-                           int(inc));
+              if(nx != 0)
+                oracle::gemv(oracle::order(l),
+                             oracle::trans(t),
+                             int(m),
+                             int(n),
+                             T(1.5),
+                             a.data(),
+                             int(std::max<std::ptrdiff_t>(1, ld)),
+                             x.data(),
+                             int(inc),
+                             beta,
+                             ry.data(),
+                             int(inc));
               TTS_LESS_EQUAL(mbs_test::distance(y, ry), bound<T>(nx));
             }
 };

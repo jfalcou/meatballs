@@ -41,6 +41,10 @@ find_path(MEATBALLS_CBLAS_INCLUDE_DIR cblas.h PATH_SUFFIXES openblas openblas-pt
 add_library(meatballs_oracle INTERFACE)
 target_link_libraries(meatballs_oracle INTERFACE BLAS::BLAS)
 
+if(APPLE)
+  target_compile_definitions(meatballs_oracle INTERFACE ACCELERATE_NEW_LAPACK)
+endif()
+
 if(MEATBALLS_CBLAS_INCLUDE_DIR)
   target_include_directories(meatballs_oracle SYSTEM INTERFACE ${MEATBALLS_CBLAS_INCLUDE_DIR})
 endif()

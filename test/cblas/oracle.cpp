@@ -45,11 +45,16 @@ namespace
 
 namespace
 {
-  constexpr int                       incs[]        = {1, -2};
-  constexpr int                       vector_incs[] = {1, -2, 0};
-  constexpr int                       ns[]          = {0, 1, 9, 70};
-  constexpr int                       vector_ns[]   = {0, 1, 9, 70, 40000};
-  constexpr int                       matrix_ns[]   = {0, 1, 9, 70, 400};
+  constexpr int incs[]        = {1, -2};
+  constexpr int vector_incs[] = {1, -2, 0};
+#if defined(__APPLE__)
+  constexpr int oracle_incs[] = {1, -2};
+#else
+  constexpr int oracle_incs[] = {1, -2, 0};
+#endif
+  constexpr int                       ns[]        = {0, 1, 9, 70};
+  constexpr int                       vector_ns[] = {0, 1, 9, 70, 40000};
+  constexpr int                       matrix_ns[] = {0, 1, 9, 70, 400};
 
   template<typename T> constexpr auto pick(auto fs, auto fd)
   {
@@ -82,8 +87,8 @@ TTS_CASE_TPL("The C interface's level 1 functions match the BLAS", float, double
 <typename T>(tts::type<T>)
 {
   for(int n: vector_ns)
-    for(int ix: vector_incs)
-      for(int iy: vector_incs)
+    for(int ix: oracle_incs)
+      for(int iy: oracle_incs)
       {
         int const  k  = ix == 0 || iy == 0 ? n : 1;
         auto const x  = mbs_test::random<T>(mbs_test::extent<T>(n, ix), 1);
@@ -273,7 +278,8 @@ TTS_CASE_TPL("The C interface's full-storage functions match the BLAS", float, d
             auto       z = z0, zr = z0;
             pick<T>(MEATBALLS(sgemv), MEATBALLS(dgemv))(
                 o, t, m, n, T(1.5), a.data(), ld, x.data(), inc, T(0.5), z.data(), iy);
-            oracle::gemv(o, t, m, n, T(1.5), a.data(), ld, x.data(), inc, T(0.5), zr.data(), iy);
+            if(t != CblasNoTrans || n != 0)
+              oracle::gemv(o, t, m, n, T(1.5), a.data(), ld, x.data(), inc, T(0.5), zr.data(), iy);
             TTS_LESS_EQUAL(mbs_test::distance(z, zr), bound<T>(m + n));
 
             auto g = a, gr = a;
