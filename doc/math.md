@@ -7,14 +7,14 @@ The BLAS (Basic Linear Algebra Subprograms) are a standard set of routines for b
 matrix operations, organized in three levels:
 
   + level 1: vector operations, such as \f$y \leftarrow \alpha x + y\f$
-    (@ref biblio "Lawson et al., 1979").
+    (@ref bibliography-lawson "Lawson et al., 1979").
   + level 2: matrix-vector operations, such as \f$y \leftarrow \alpha A x + \beta y\f$
-    (@ref biblio "Dongarra et al., 1988").
+    (@ref bibliography-dongarra1988 "Dongarra et al., 1988").
   + level 3: matrix-matrix operations, such as \f$C \leftarrow \alpha A B + \beta C\f$
-    (@ref biblio "Dongarra et al., 1990").
+    (@ref bibliography-dongarra1990 "Dongarra et al., 1990").
 
 LAPACK's solvers do as much of their computation as possible through calls to the BLAS
-(@ref biblio "Anderson et al., 1999"). They solve:
+(@ref bibliography-lapack "Anderson et al., 1999"). They solve:
 
   + linear systems and least squares problems.
   + eigenvalue problems and singular value decompositions.
@@ -24,7 +24,8 @@ NumPy, R, and Julia in turn call LAPACK.
 A program written against the BLAS runs as fast as the
 implementation it is linked with, and each processor has tuned implementations (OpenBLAS or the
 vendor's library) behind the same interface. The untuned Fortran reference implementation is part of
-Reference-LAPACK, and CBLAS is its C interface (@ref biblio "Blackford et al., 2002").
+Reference-LAPACK, and CBLAS is its C interface
+(@ref bibliography-blackford "Blackford et al., 2002").
 
 Arithmetic intensity is the ratio of operations to elements read and written. It differs between
 the levels:
@@ -87,8 +88,8 @@ pair scaled by a diagonal matrix. \f$H\f$ is not orthogonal.
 
 `nrm2` avoids overflow and underflow in the sum of squares:
 
-  + in `double`, by three sums of squares, one per range of magnitudes, each scaled by a power of
-    two (@ref biblio "Anderson, 2017").
+  + in `double`, by three sums of squares, one per range of magnitudes. The elements of the smallest and of
+    the largest range are scaled by a power of two (@ref bibliography-anderson "Anderson, 2017").
   + in `float`, by a sum in `double`.
 
 The result overflows only when the norm itself exceeds the largest value of the type.
@@ -158,8 +159,8 @@ The level 3 routines operate on matrices:
 
 In a product of square matrices of order \f$n\f$, each element takes part in \f$O(n)\f$
 operations, which run at the peak arithmetic rate only if the element stays in the caches and
-registers between uses. @ref biblio "Goto and van de Geijn (2008)" described the blocking that
-achieves this, and @ref biblio "Van Zee and van de Geijn (2015)" added its outer level:
+registers between uses. @ref bibliography-goto "Goto and van de Geijn (2008)" described the
+blocking that achieves this, and @ref bibliography-vanzee "Van Zee and van de Geijn (2015)" added its outer level:
 
   + a panel of \f$B\f$ with \f$k_c\f$ rows and \f$n_c\f$ columns, copied once into a contiguous
     buffer that stays in the last-level cache.
@@ -197,7 +198,7 @@ The routines add the terms of a sum in a different order from the reference BLAS
 
 They also use fused multiply-adds, which round once where the reference rounds twice. The last
 bits of a result may then differ from the reference. The rounding error bounds hold for any
-order and with fused multiply-adds (@ref biblio "Higham, 2002"). Let \f$u\f$ be the unit
+order and with fused multiply-adds (@ref bibliography-higham "Higham, 2002"). Let \f$u\f$ be the unit
 roundoff of the type, \f$\gamma_n = nu / (1 - nu)\f$ for \f$nu < 1\f$, and assume that no
 underflow or overflow occurs. For vectors of \f$n\f$ elements and a product of depth \f$k\f$,
 

@@ -1,9 +1,9 @@
-License {#licence}
+License {#license}
 =======
 
-This library is licensed under the [Boost Software License](https://opensource.org/licenses/BSL):
+**MEATBALLS** is distributed under the [Boost Software License, Version 1.0](https://opensource.org/licenses/BSL-1.0):
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```text
 Boost Software License - Version 1.0 - August 17th, 2003
 
 Copyright : MEATBALLS Project Contributors
@@ -24,4 +24,13 @@ NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPO
 NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE
 BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+## Files of other projects {#license-other-projects}
+
+The site contains files of two other projects, each under its own license:
+
+- [doxygen-awesome](https://github.com/jothepro/doxygen-awesome-css), the theme, under the
+  <a href="doxygen-awesome.LICENSE.txt">MIT License</a>.
+- [highlight.js](https://highlightjs.org), which colors the code blocks, under the
+  <a href="highlight.LICENSE.txt">BSD 3-Clause License</a>.

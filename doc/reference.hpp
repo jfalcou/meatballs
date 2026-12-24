@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -18,7 +17,7 @@
 //! The sizes given in each entry are preconditions, checked by
 //! @ref meatballs_assume "MEATBALLS_ASSUME".
 //!
-//! @godbolt{doc/reference/level1.cpp}
+//! @godbolt{doc/reference/level1.cpp,snippet}
 //======================================================================================================================
 
 //======================================================================================================================
@@ -40,7 +39,7 @@
 //! The nonzero stride and the sizes given in each entry are preconditions, checked by
 //! @ref meatballs_assume "MEATBALLS_ASSUME".
 //!
-//! @godbolt{doc/reference/level2.cpp}
+//! @godbolt{doc/reference/level2.cpp,snippet}
 //======================================================================================================================
 
 //======================================================================================================================
@@ -63,7 +62,7 @@
 //! The sizes given in each entry are preconditions, checked by
 //! @ref meatballs_assume "MEATBALLS_ASSUME".
 //!
-//! @godbolt{doc/reference/level3.cpp}
+//! @godbolt{doc/reference/level3.cpp,snippet}
 //======================================================================================================================
 
 //======================================================================================================================
@@ -162,7 +161,7 @@
 //!
 //! A C program built with `src/cblas.cpp`, which prints `y = 6 15`:
 //!
-//! @include doc/reference/cblas.c
+//! @snippet doc/reference/cblas.c snippet
 //======================================================================================================================
 
 //======================================================================================================================
@@ -187,7 +186,7 @@
 //!
 //! A column of a row-major matrix is an mbs::vector_view whose stride is the number of columns.
 //!
-//! @godbolt{doc/reference/views.cpp}
+//! @godbolt{doc/reference/views.cpp,snippet}
 //======================================================================================================================
 
 //======================================================================================================================

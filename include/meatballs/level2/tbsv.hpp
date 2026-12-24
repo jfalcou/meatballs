@@ -27,8 +27,8 @@ namespace mbs
   //! `ku` and the back substitution runs from \f$i = n-1\f$ down, with the sum over
   //! \f$i < j \leq \min(n-1,\, i+k)\f$. With mbs::unit_diagonal, \f$a_{ii} = 1\f$.
   //!
-  //! The routine does not test the matrix for singularity, and a zero on its diagonal gives
-  //! infinite or NaN elements in the solution.
+  //! The routine does not test the matrix for singularity, and a zero on its diagonal can
+  //! give infinite or NaN elements in the solution.
   //!
   //! The triangle is selected by mbs::lower or mbs::upper in a view built by mbs::band. With
   //! mbs::upper, it has the `ku` diagonals above the main one, and with mbs::lower the `kl`

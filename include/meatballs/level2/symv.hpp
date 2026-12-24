@@ -22,8 +22,8 @@ namespace mbs
   //!
   //! \f[ y_i \leftarrow \alpha \sum_{j=0}^{n-1} a_{ij}\, x_j + \beta\, y_i, \qquad i = 0, \ldots,
   //!     n-1, \f]
-  //! where \f$a_{ij} = a_{ji}\f$ is read from the triangle, below the diagonal for mbs::lower and
-  //! above it for mbs::upper.
+  //! where \f$a_{ij} = a_{ji}\f$ is read from the triangle, on and below the diagonal
+  //! for mbs::lower, and on and above it for mbs::upper.
   //!
   //! The routine reads only the n(n + 1)/2 elements of the triangle that mbs::lower or mbs::upper
   //! selects in an n-by-n matrix view, and the elements outside it may contain any value.

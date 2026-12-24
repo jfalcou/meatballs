@@ -31,7 +31,7 @@ namespace mbs
   //! of \f$X A = \alpha B\f$. With mbs::unit_diagonal, \f$a_{ii} = 1\f$.
   //!
   //! The routine does not test the matrix for singularity, and without mbs::unit_diagonal, a zero
-  //! on its diagonal gives infinite or NaN elements in the solution.
+  //! on its diagonal can give infinite or NaN elements in the solution.
   //!
   //! Only the triangle that mbs::lower or mbs::upper selects in a matrix view is read, and the
   //! elements outside it may contain any value. With mbs::unit_diagonal, the diagonal is taken as

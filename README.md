@@ -1,34 +1,34 @@
-<img src="https://raw.githubusercontent.com/jfalcou/meatballs/refs/heads/main/doc/logo.svg" alt="MEATBALLS logo: a lower triangular matrix of discs in shades of tomato red, one, two, and three to a row" data-canonical-src="https://jfalcou.github.io/meatballs/logo.svg" align="left" width="8%" height="8%" />
+<img src="doc/logo.svg" alt="MEATBALLS logo" width="8%" align="left"/>
 
 # MEATBALLS - Algebra simple as 1, 2, 3
 
-[![Release](https://img.shields.io/github/v/release/jfalcou/meatballs?style=plastic&label=release)](https://github.com/jfalcou/meatballs/releases/latest)
-[![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE.md)
-[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.com/channels/692734675726237696/692735300522344468)
 [![Integration](https://github.com/jfalcou/meatballs/actions/workflows/integration.yml/badge.svg)](https://github.com/jfalcou/meatballs/actions/workflows/integration.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://jfalcou.github.io/meatballs/coverage/badge.json&style=plastic&cacheSeconds=1800)](https://jfalcou.github.io/meatballs/coverage/)
 [![CI](https://github.com/jfalcou/meatballs/actions/workflows/ci.yml/badge.svg?event=schedule)](https://github.com/jfalcou/meatballs/actions/workflows/ci.yml?query=event%3Aschedule)
 
-**MEATBALLS** is a header-only C++20 implementation of the three BLAS levels, for vectors and
-matrices of `float` and `double`. The BLAS (Basic Linear Algebra Subprograms) are a standard set
-of routines for vector and matrix operations.
+[![Release](https://img.shields.io/github/v/release/jfalcou/meatballs?style=plastic&label=release)](https://github.com/jfalcou/meatballs/releases/latest)
+[![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE.md)
+[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.gg/8A4Q4HkhcW)
 
 <br clear="left"/>
 
+**MEATBALLS** is a header-only C++20 implementation of the three BLAS levels, for vectors and matrices of `float` and
+`double`. The BLAS (Basic Linear Algebra Subprograms) are a standard set of routines for vector and matrix operations.
+
 ## Features
 
-- **BLAS levels 1, 2, and 3**: each routine is named after its BLAS counterpart without the type
-  prefix, so `mbs::axpy` is both `saxpy` and `daxpy`.
-- **Views**: the arguments are views of storage owned by the caller, with any stride and storage
-  order.
-- **SIMD and threads**: the kernels are vectorized with [EVE](https://jfalcou.github.io/eve) and run
-  on OpenMP threads, without assembly. EVE provides portable SIMD wrappers.
-- **CBLAS interface**: a source file defines the CBLAS functions and the Fortran BLAS symbols for
-  `float` and `double` under their reference names, and a project compiles it with its own flags.
+- **BLAS levels 1, 2, and 3**: each routine is named after its BLAS counterpart without the type prefix, so `mbs::axpy`
+  is both `saxpy` and `daxpy`.
+- **Views**: the arguments are views of storage owned by the caller, with any stride and storage order.
+- **SIMD and threads**: the kernels are vectorized with [EVE](https://jfalcou.github.io/eve/) and run on OpenMP threads,
+  without assembly. EVE provides portable SIMD wrappers.
+- **CBLAS interface**: a source file defines the CBLAS functions and the Fortran BLAS symbols for `float` and `double`
+  under their reference names, and a project compiles it with its own flags.
+- **Header-only**: the header `<meatballs/meatballs.hpp>` contains the whole library, and the CMake target
+  `meatballs::meatballs` sets its include path and its C++ standard, and links EVE and OpenMP.
+- **Version**: `mbs::version` gives the major and minor version numbers, and `mbs::codename` the release name.
 
 ## Example
-
-The header `meatballs/meatballs.hpp` includes the whole library.
 
 One routine of each level, on vectors and matrices stored in `std::vector`:
 
@@ -70,72 +70,34 @@ A B^T = 4 5
 
 ## Installation
 
-The target to link is `meatballs::meatballs`, which also links EVE and OpenMP.
-
-### CPM
-
-With [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake) included in the project:
+With [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake):
 
 ```cmake
-CPMAddPackage ( NAME meatballs
-                GIT_REPOSITORY "https://github.com/jfalcou/meatballs.git"
-                GIT_TAG main
-              )
-
-target_link_libraries(my_app PUBLIC meatballs::meatballs)
+CPMAddPackage(NAME meatballs GIT_REPOSITORY "https://github.com/jfalcou/meatballs.git" GIT_TAG main)
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE meatballs::meatballs)
 ```
 
-### FetchContent
-
-```cmake
-include(FetchContent)
-
-FetchContent_Declare(meatballs GIT_REPOSITORY "https://github.com/jfalcou/meatballs.git" GIT_TAG main)
-FetchContent_MakeAvailable(meatballs)
-
-target_link_libraries(my_app PUBLIC meatballs::meatballs)
-```
-
-### Git clone
-
-```bash
-git clone https://github.com/jfalcou/meatballs.git
-cmake -S meatballs -B build -DCMAKE_INSTALL_PREFIX=<prefix> -DMEATBALLS_BUILD_TEST=OFF
-cmake --install build
-```
-
-The installation copies EVE under the same prefix as **MEATBALLS**. With that prefix in
-`CMAKE_PREFIX_PATH`, a project finds the library with:
-
-```cmake
-find_package(meatballs CONFIG REQUIRED)
-target_link_libraries(my_app PUBLIC meatballs::meatballs)
-```
+**MEATBALLS** can also be fetched by [FetchContent](https://jfalcou.github.io/meatballs/setup.html#setup-fetchcontent)
+or [cloned with Git](https://jfalcou.github.io/meatballs/setup.html#setup-git-clone).
 
 ## Supported Compilers
 
-- C++20.
-- g++ 15 and 16, clang++ 22, and Apple clang on macOS, as tested in CI.
-- [EVE](https://jfalcou.github.io/eve), and OpenMP as an option.
+**MEATBALLS** compiles as C++20 with one of these compilers:
+
+| Compiler | Minimum version |
+|---|---|
+| GCC | 15 |
+| Clang | 22 |
+| Apple Clang | macOS 15 default |
 
 ## Documentation
 
-The documentation is at [jfalcou.github.io/meatballs](https://jfalcou.github.io/meatballs):
-
-- the [installation](https://jfalcou.github.io/meatballs/setup.html) and the
-  [mathematical background](https://jfalcou.github.io/meatballs/math_background.html).
-- the reference for the
-  [level 1](https://jfalcou.github.io/meatballs/group__meatballs__level1.html),
-  [level 2](https://jfalcou.github.io/meatballs/group__meatballs__level2.html), and
-  [level 3](https://jfalcou.github.io/meatballs/group__meatballs__level3.html) routines.
-- the reference for the
-  [CBLAS interface](https://jfalcou.github.io/meatballs/group__meatballs__cblas.html), the
-  [views](https://jfalcou.github.io/meatballs/group__meatballs__views.html), and the
-  [configuration](https://jfalcou.github.io/meatballs/group__meatballs__configuration.html).
+The **MEATBALLS** documentation is online at [https://jfalcou.github.io/meatballs](https://jfalcou.github.io/meatballs).
 
 ## Building and Testing
 
-Each routine is tested against OpenBLAS, or Accelerate on macOS, through CBLAS:
+The tests compare each routine with OpenBLAS on Linux and with Accelerate on macOS:
 
 ```bash
 cmake -S . -B build -G Ninja
@@ -143,17 +105,54 @@ cmake --build build --target meatballs-test
 ctest --test-dir build
 ```
 
-Three options configure the development build:
+`cmake --list-presets` lists the presets in `CMakePresets.json`, one per compiler and configuration.
 
-- `MEATBALLS_BUILD_DOCUMENTATION=ON` adds the `meatballs-doxygen` target.
-- `MEATBALLS_ENABLE_SANITIZERS=ON` builds the tests under ASan and UBSan.
-- `MEATBALLS_ENABLE_COVERAGE=ON` adds the `meatballs-coverage-report` target.
+| Option | Default | Effect |
+|---|---|---|
+| `MEATBALLS_BUILD_TEST` | `ON` in the top-level project, `OFF` in a subproject | builds the tests |
+| `MEATBALLS_BUILD_DOCUMENTATION` | `OFF` | adds the target `meatballs-doxygen` |
+| `MEATBALLS_ENABLE_SANITIZERS` | `OFF` | builds the tests with ASan and UBSan |
+| `MEATBALLS_ENABLE_COVERAGE` | `OFF` | adds the target `meatballs-coverage-report` |
+| `MEATBALLS_COMPILE_COST` | `OFF` | measures the peak memory and the CPU time that each test takes to compile |
+| `MEATBALLS_BUILD_BENCHMARKS` | `OFF` | adds the target `meatballs-bench` |
+| `MEATBALLS_USE_OPENMP` | `ON` | links OpenMP, so that the routines run on threads |
+| `MEATBALLS_EXTERNAL_DEPENDENCIES` | `OFF` | takes the installed dependencies, and **COPACABANA** from `COPACABANA_SOURCE_DIR`, without fetching them |
 
 ## Contributing
 
-Issues and pull requests go to [jfalcou/meatballs](https://github.com/jfalcou/meatballs/issues).
-The contributors are listed in [CONTRIBUTORS](./CONTRIBUTORS).
+Bug reports and feature requests are filed as [issues](https://github.com/jfalcou/meatballs/issues), and changes are
+submitted as pull requests. A pull request follows the [contribution guide](CONTRIBUTING.md).
+
+The project's [pre-commit](https://pre-commit.com/) hooks format the code before each commit, once
+`cmake --build build --target meatballs-setup-hooks` installs them.
+
+Every participant follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+The contributors are listed in [CONTRIBUTORS](CONTRIBUTORS).
 
 ## License
 
-**MEATBALLS** is distributed under the [Boost Software License 1.0](./LICENSE.md).
+**MEATBALLS** is distributed under the [Boost Software License, Version 1.0](https://opensource.org/licenses/BSL-1.0):
+
+```text
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Copyright : MEATBALLS Project Contributors
+
+Permission is hereby granted, free of charge, to any person or organization obtaining a copy of the
+software and accompanying documentation covered by this license (the "Software") to use, reproduce,
+display, distribute, execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to do so, all subject to the
+following:
+
+The copyright notices in the Software and this entire statement, including the above license grant,
+this restriction and the following disclaimer, must be included in all copies of the Software, in
+whole or in part, and all derivative works of the Software, unless such copies or derivative works
+are solely in the form of machine-executable object code generated by a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE
+BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
