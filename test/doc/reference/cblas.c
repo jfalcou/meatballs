@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <meatballs/cblas.h>
 #include <stdio.h>
 
@@ -11,3 +18,4 @@ int main(void)
   printf("y = %g %g\n", y[0], y[1]);
   return 0;
 }
+//! [snippet]

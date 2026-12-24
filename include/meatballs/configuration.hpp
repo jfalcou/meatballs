@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -96,7 +95,7 @@ namespace mbs::detail
 //! - `...`: values appended to the diagnostic.
 //!
 //! @groupheader{Example}
-//! @include config/doc/assert.cpp
+//! @snippet config/doc/assert.cpp snippet
 //======================================================================================================================
 #if !defined(MEATBALLS_ASSERT)
 #define MEATBALLS_ASSERT(COND, ...)                                                                \
@@ -137,7 +136,7 @@ namespace mbs::detail
 //! - `...`: values appended to the diagnostic.
 //!
 //! @groupheader{Example}
-//! @include config/doc/assume.cpp
+//! @snippet config/doc/assume.cpp snippet
 //======================================================================================================================
 #if !defined(MEATBALLS_ASSUME)
 #if defined(NDEBUG)

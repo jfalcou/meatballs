@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -36,7 +35,7 @@ namespace mbs
   //! @}
 
   //================================================================================================
-  //! @defgroup meatballs_element_t mbs::element_t
+  //! @defgroup meatballs_element_t element_t
   //! @ingroup meatballs_views
   //! @brief Element type of a view, given by its mbs::view_traits.
   //================================================================================================
@@ -60,12 +59,12 @@ namespace mbs
   //! @endcode
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/element_t.cpp}
+  //! @godbolt{doc/views/element_t.cpp,snippet}
   //================================================================================================
   template<typename V> using element_t = typename view_traits<std::remove_cvref_t<V>>::value_type;
 
   //================================================================================================
-  //! @defgroup meatballs_value_t mbs::value_t
+  //! @defgroup meatballs_value_t value_t
   //! @ingroup meatballs_views
   //! @brief Element type of a view, without its `const`.
   //================================================================================================
@@ -88,12 +87,12 @@ namespace mbs
   //! @endcode
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/value_t.cpp}
+  //! @godbolt{doc/views/value_t.cpp,snippet}
   //================================================================================================
   template<typename V> using value_t   = std::remove_const_t<element_t<V>>;
 
   //================================================================================================
-  //! @defgroup meatballs_size mbs::size
+  //! @defgroup meatballs_size size
   //! @ingroup meatballs_views
   //! @brief Returns the number of elements of a view along a dimension.
   //================================================================================================
@@ -122,7 +121,7 @@ namespace mbs
   //! @subgroupheader{Return value} The number of elements of `v` along the dimension `d`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/size.cpp}
+  //! @godbolt{doc/views/size.cpp,snippet}
   //================================================================================================
   template<typename V> constexpr std::ptrdiff_t size(V const& v, int d = 0)
   {
@@ -130,7 +129,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_stride mbs::stride
+  //! @defgroup meatballs_stride stride
   //! @ingroup meatballs_views
   //! @brief Returns the distance between consecutive elements of a view along a dimension.
   //================================================================================================
@@ -159,7 +158,7 @@ namespace mbs
   //! dimension `d`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/stride.cpp}
+  //! @godbolt{doc/views/stride.cpp,snippet}
   //================================================================================================
   template<typename V> constexpr std::ptrdiff_t stride(V const& v, int d = 0)
   {
@@ -167,7 +166,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_data mbs::data
+  //! @defgroup meatballs_data data
   //! @ingroup meatballs_views
   //! @brief Returns the address of element 0 of a view.
   //================================================================================================
@@ -195,7 +194,7 @@ namespace mbs
   //! \f$(0, 0)\f$ of a matrix.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/data.cpp}
+  //! @godbolt{doc/views/data.cpp,snippet}
   //================================================================================================
   template<typename V> constexpr auto data(V const& v) { return view_traits<V>::data(v); }
 

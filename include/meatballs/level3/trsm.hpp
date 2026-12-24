@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -13,7 +12,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_trsm mbs::trsm
+  //! @defgroup meatballs_trsm trsm
   //! @ingroup meatballs_level3
   //! @brief Solves a triangular system of linear equations with several right-hand sides.
   //================================================================================================
@@ -72,7 +71,7 @@ namespace mbs
   //!   *  [Netlib: trsm](https://www.netlib.org/lapack/explore-html/d9/de5/group__trsm.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level3/trsm.cpp}
+  //! @godbolt{doc/level3/trsm.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_matrix B>
     requires(detail::is_matrix_view<S> && detail::storage_of<S, B>)

@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -17,7 +16,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_asum mbs::asum
+  //! @defgroup meatballs_asum asum
   //! @ingroup meatballs_level1
   //! @brief Computes the sum of the absolute values of a vector.
   //================================================================================================
@@ -52,7 +51,7 @@ namespace mbs
   //!   *  [Netlib: asum](https://www.netlib.org/lapack/explore-html/d5/d72/group__asum.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/asum.cpp}
+  //! @godbolt{doc/level1/asum.cpp,snippet}
   //================================================================================================
   template<strided_vector X> value_t<X> asum(X const& x) noexcept
   {

@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_tpmv mbs::tpmv
+  //! @defgroup meatballs_tpmv tpmv
   //! @ingroup meatballs_level2
   //! @brief Multiplies a triangular packed matrix by a vector.
   //================================================================================================
@@ -54,7 +53,7 @@ namespace mbs
   //!   *  [Netlib: tpmv](https://www.netlib.org/lapack/explore-html/db/d62/group__tpmv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/tpmv.cpp}
+  //! @godbolt{doc/level2/tpmv.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_vector X>
     requires(detail::is_packed_view<S> && detail::storage_of<S, X>)

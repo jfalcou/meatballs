@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -13,7 +12,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_syrk mbs::syrk
+  //! @defgroup meatballs_syrk syrk
   //! @ingroup meatballs_level3
   //! @brief Performs a rank-k update of a symmetric matrix.
   //================================================================================================
@@ -65,7 +64,7 @@ namespace mbs
   //!   *  [Netlib: syrk](https://www.netlib.org/lapack/explore-html/d4/d6e/group__herk.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level3/syrk.cpp}
+  //! @godbolt{doc/level3/syrk.cpp,snippet}
   //================================================================================================
   template<strided_matrix A, typename S, uplo P>
     requires(detail::is_matrix_view<S> && detail::writable_storage<S> && detail::storage_of<S, A>)

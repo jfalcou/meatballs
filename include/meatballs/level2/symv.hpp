@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_symv mbs::symv
+  //! @defgroup meatballs_symv symv
   //! @ingroup meatballs_level2
   //! @brief Multiplies a symmetric matrix by a vector.
   //================================================================================================
@@ -62,7 +61,7 @@ namespace mbs
   //!   *  [Netlib: symv](https://www.netlib.org/lapack/explore-html/db/d17/group__hemv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/symv.cpp}
+  //! @godbolt{doc/level2/symv.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, strided_vector X, writable_vector Y>
     requires(detail::is_matrix_view<S> && detail::same_element<X, Y> && detail::storage_of<S, Y>)

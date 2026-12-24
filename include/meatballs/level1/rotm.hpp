@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -14,7 +13,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_rotm mbs::rotm
+  //! @defgroup meatballs_rotm rotm
   //! @ingroup meatballs_level1
   //! @brief Applies a modified Givens transformation to two vectors.
   //================================================================================================
@@ -63,7 +62,7 @@ namespace mbs
   //!   *  [Netlib: rotm](https://www.netlib.org/lapack/explore-html/dc/d23/group__rotm.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/rotm.cpp}
+  //! @godbolt{doc/level1/rotm.cpp,snippet}
   //================================================================================================
   template<writable_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_tbsv mbs::tbsv
+  //! @defgroup meatballs_tbsv tbsv
   //! @ingroup meatballs_level2
   //! @brief Solves a triangular band system of linear equations.
   //================================================================================================
@@ -59,7 +58,7 @@ namespace mbs
   //!   *  [Netlib: tbsv](https://www.netlib.org/lapack/explore-html/d4/dcd/group__tbsv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/tbsv.cpp}
+  //! @godbolt{doc/level2/tbsv.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_vector X>
     requires(detail::is_band_view<S> && detail::storage_of<S, X>)

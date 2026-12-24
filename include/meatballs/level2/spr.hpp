@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_spr mbs::spr
+  //! @defgroup meatballs_spr spr
   //! @ingroup meatballs_level2
   //! @brief Performs a rank-one update of a symmetric packed matrix.
   //================================================================================================
@@ -56,7 +55,7 @@ namespace mbs
   //!   *  [Netlib: spr](https://www.netlib.org/lapack/explore-html/d5/df9/group__hpr.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/spr.cpp}
+  //! @godbolt{doc/level2/spr.cpp,snippet}
   //================================================================================================
   template<strided_vector X, typename S, uplo P>
     requires(detail::is_packed_view<S> && detail::writable_storage<S> && detail::storage_of<S, X>)

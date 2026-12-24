@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -100,7 +99,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_gemv mbs::gemv
+  //! @defgroup meatballs_gemv gemv
   //! @ingroup meatballs_level2
   //! @brief Multiplies a general matrix by a vector.
   //================================================================================================
@@ -148,7 +147,7 @@ namespace mbs
   //!   *  [Netlib: gemv](https://www.netlib.org/lapack/explore-html/d7/dda/group__gemv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/gemv.cpp}
+  //! @godbolt{doc/level2/gemv.cpp,snippet}
   //================================================================================================
   template<strided_matrix M, strided_vector X, writable_vector Y>
     requires(detail::same_element<M, X> && detail::same_element<M, Y>)

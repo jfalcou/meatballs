@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_scal mbs::scal
+  //! @defgroup meatballs_scal scal
   //! @ingroup meatballs_level1
   //! @brief Multiplies a vector by a scalar.
   //================================================================================================
@@ -43,7 +42,7 @@ namespace mbs
   //!   *  [Netlib: scal](https://www.netlib.org/lapack/explore-html/d2/de8/group__scal.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/scal.cpp}
+  //! @godbolt{doc/level1/scal.cpp,snippet}
   //================================================================================================
   template<writable_vector X> void scal(value_t<X> alpha, X const& x) noexcept
   {

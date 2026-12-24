@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_tpsv mbs::tpsv
+  //! @defgroup meatballs_tpsv tpsv
   //! @ingroup meatballs_level2
   //! @brief Solves a triangular packed system of linear equations.
   //================================================================================================
@@ -58,7 +57,7 @@ namespace mbs
   //!   *  [Netlib: tpsv](https://www.netlib.org/lapack/explore-html/d7/d3b/group__tpsv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/tpsv.cpp}
+  //! @godbolt{doc/level2/tpsv.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_vector X>
     requires(detail::is_packed_view<S> && detail::storage_of<S, X>)

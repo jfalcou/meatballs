@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -16,7 +15,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_swap mbs::swap
+  //! @defgroup meatballs_swap swap
   //! @ingroup meatballs_level1
   //! @brief Exchanges the elements of two vectors.
   //================================================================================================
@@ -46,7 +45,7 @@ namespace mbs
   //!   *  [Netlib: swap](https://www.netlib.org/lapack/explore-html/d7/d51/group__swap.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/swap.cpp}
+  //! @godbolt{doc/level1/swap.cpp,snippet}
   //================================================================================================
   template<writable_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

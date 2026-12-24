@@ -1,0 +1,22 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The macOS unit tests run outside ci.yml, so that no pull request waits for a hosted macOS runner.
+name: MEATBALLS macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: meatballs-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@9acb05ea633c36b39b88de72060347bbd5126dbc
+    with:
+      file: .github/matrices/macos.yml

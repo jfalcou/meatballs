@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -15,7 +14,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_rotmg mbs::rotmg
+  //! @defgroup meatballs_rotmg rotmg
   //! @ingroup meatballs_level1
   //! @brief Builds a modified Givens transformation that zeroes the second component of a scaled
   //! vector.
@@ -65,7 +64,7 @@ namespace mbs
   //!   *  [Netlib: rotmg](https://www.netlib.org/lapack/explore-html/d3/dd5/group__rotmg.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/rotmg.cpp}
+  //! @godbolt{doc/level1/rotmg.cpp,snippet}
   //================================================================================================
   template<real T> void rotmg(T& d1, T& d2, T& x1, T y1, std::span<T, 5> param) noexcept
   {

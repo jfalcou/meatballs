@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,13 +11,5 @@
 #include <meatballs/level1.hpp>
 #include <meatballs/level2.hpp>
 #include <meatballs/level3.hpp>
+#include <meatballs/version.hpp>
 #include <meatballs/views.hpp>
-
-#include <string_view>
-
-//! @brief Root namespace for MEATBALLS
-namespace mbs
-{
-  //! Library version, as major.minor.patch
-  inline constexpr std::string_view version = "0.1.0";
-}

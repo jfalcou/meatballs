@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_ger mbs::ger
+  //! @defgroup meatballs_ger ger
   //! @ingroup meatballs_level2
   //! @brief Adds the outer product of two vectors to a general matrix.
   //================================================================================================
@@ -52,7 +51,7 @@ namespace mbs
   //!   *  [Netlib: ger](https://www.netlib.org/lapack/explore-html/d8/d75/group__ger.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/ger.cpp}
+  //! @godbolt{doc/level2/ger.cpp,snippet}
   //================================================================================================
   template<strided_vector X, strided_vector Y, writable_matrix M>
     requires(detail::same_element<X, Y> && detail::same_element<X, M>)

@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: MEATBALLS Benchmarks
@@ -32,7 +31,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Configure CMake and Build
-        uses: jfalcou/copacabana/.github/actions/config@3e327595d3ab57218ac786f7fe53317da0a4f33d
+        uses: jfalcou/copacabana/.github/actions/config@9acb05ea633c36b39b88de72060347bbd5126dbc
         with:
           config: Release
           preset: ${{ matrix.compiler.preset }}
@@ -63,12 +62,13 @@ jobs:
           sudo apt-get install -y g++-14 ninja-build libopenblas-dev
 
       - name: Configure CMake and Build
-        uses: jfalcou/copacabana/.github/actions/config@3e327595d3ab57218ac786f7fe53317da0a4f33d
+        uses: jfalcou/copacabana/.github/actions/config@9acb05ea633c36b39b88de72060347bbd5126dbc
         with:
           config: Release
           preset: gcc
           targets: meatballs-bench
-          cmake-args: -DCMAKE_CXX_COMPILER=g++-14 -DCMAKE_CXX_FLAGS=-mcpu=neoverse-n2
+          cmake-args: >-
+            -DCMAKE_CXX_COMPILER=g++-14 -DCMAKE_CXX_FLAGS=-mcpu=neoverse-n2 -DMEATBALLS_BUILD_BENCHMARKS=ON
 
       - name: Run Benchmarks
         shell: bash

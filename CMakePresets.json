@@ -101,7 +101,8 @@
       ],
       "cacheVariables": {
         "CMAKE_CXX_COMPILER": "g++",
-        "CMAKE_CXX_FLAGS": "-mavx2 -mfma"
+        "CMAKE_CXX_FLAGS": "-mavx2 -mfma",
+        "MEATBALLS_BUILD_BENCHMARKS": "ON"
       }
     },
     {
@@ -111,7 +112,8 @@
       ],
       "cacheVariables": {
         "CMAKE_CXX_COMPILER": "clang++",
-        "CMAKE_CXX_FLAGS": "-mavx2 -mfma"
+        "CMAKE_CXX_FLAGS": "-mavx2 -mfma",
+        "MEATBALLS_BUILD_BENCHMARKS": "ON"
       }
     },
     {

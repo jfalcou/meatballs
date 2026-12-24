@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -80,7 +79,7 @@ namespace mbs::detail
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_nrm2 mbs::nrm2
+  //! @defgroup meatballs_nrm2 nrm2
   //! @ingroup meatballs_level1
   //! @brief Computes the Euclidean norm of a vector.
   //================================================================================================
@@ -124,7 +123,7 @@ namespace mbs
   //!   *  [Netlib: nrm2](https://www.netlib.org/lapack/explore-html/d1/d2a/group__nrm2.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/nrm2.cpp}
+  //! @godbolt{doc/level1/nrm2.cpp,snippet}
   //================================================================================================
   template<strided_vector X> value_t<X> nrm2(X const& x) noexcept
   {
