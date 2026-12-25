@@ -12,8 +12,8 @@ Changelog {#changelog}
 - Add the CBLAS functions and the Fortran BLAS symbols in `src/cblas.cpp`, which a project compiles with its own flags.
 - Add @ref meatballs_assume "MEATBALLS_ASSUME" and @ref meatballs_assert "MEATBALLS_ASSERT". A project can replace the
   failed-check report in its `mbs_config.hpp`.
-- Add mbs::version and mbs::codename.
+- Add mbs::version and mbs::codename ([#14](https://github.com/jfalcou/meatballs/pull/14)).
 
 ## Documentation
 
-- Add a tutorial on views, triangles, and matrix products.
+- Add a tutorial on views, triangles, and matrix products ([#14](https://github.com/jfalcou/meatballs/pull/14)).
