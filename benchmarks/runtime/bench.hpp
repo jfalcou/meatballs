@@ -1,13 +1,11 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 //! @file
-//! Traits shared by the benchmarks: a row runs once on whole buffers, and the table counts flops.
-//! Each run prints first the number of threads of meatballs and of OpenBLAS.
+//! Traits, titles, and thread report shared by the benchmarks, whose tables give times per flop.
 #pragma once
 
 #define TTS_MAIN

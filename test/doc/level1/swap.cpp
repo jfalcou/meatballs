@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <meatballs/meatballs.hpp>
 #include <span>
@@ -12,3 +19,4 @@ int main()
   std::cout << "x = " << x[ 0 ] << " " << x[ 1 ] << "\n";
   std::cout << "y = " << y[ 0 ] << " " << y[ 1 ] << "\n";
 }
+//! [snippet]

@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <meatballs/meatballs.hpp>
 #include <span>
@@ -10,3 +17,4 @@ int main()
 
   std::cout << std::boolalpha << "const: " << std::is_const_v<T> << "\n";
 }
+//! [snippet]

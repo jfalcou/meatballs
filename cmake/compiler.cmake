@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
@@ -50,10 +49,3 @@ if(MEATBALLS_CBLAS_INCLUDE_DIR)
 endif()
 
 target_link_libraries(meatballs_tests INTERFACE meatballs_oracle)
-
-add_library(meatballs_bench INTERFACE)
-
-target_compile_features(meatballs_bench INTERFACE cxx_std_20)
-target_compile_options(meatballs_bench INTERFACE -O3 ${MEATBALLS_WARNINGS})
-target_include_directories(meatballs_bench INTERFACE ${PROJECT_SOURCE_DIR}/test ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(meatballs_bench INTERFACE meatballs_lib meatballs_oracle tts::tts)

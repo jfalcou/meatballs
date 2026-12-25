@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <meatballs/meatballs.hpp>
 #include <span>
@@ -13,3 +20,4 @@ int main()
   std::cout << "rows " << mbs::size(A, 0) << ", columns " << mbs::size(A, 1) << ", elements of a "
             << mbs::size(std::span(a)) << "\n";
 }
+//! [snippet]

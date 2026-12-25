@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 cmake_minimum_required(VERSION 3.24)
@@ -21,7 +20,7 @@ copa_project_version(
   REPOSITORY https://github.com/jfalcou/meatballs)
 
 ##======================================================================================================================
-## Options, each remembered for the summary below
+## Options, each recorded for the summary below
 ##======================================================================================================================
 copa_add_option(MEATBALLS_BUILD_TEST "Build tests for MEATBALLS" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(MEATBALLS_BUILD_DOCUMENTATION "Build Doxygen for MEATBALLS" OFF LABEL "Doxygen")
@@ -29,11 +28,12 @@ copa_add_option(MEATBALLS_ENABLE_SANITIZERS "Build tests with AddressSanitizer +
                 LABEL "Sanitizers")
 copa_add_option(MEATBALLS_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
 copa_add_option(MEATBALLS_COMPILE_COST "Measure what every test unit costs to compile" OFF LABEL "Compile cost")
+copa_add_option(MEATBALLS_BUILD_BENCHMARKS "Build the benchmarks of MEATBALLS" OFF LABEL "Benchmarks")
 copa_add_option(MEATBALLS_USE_OPENMP "Run the routines on the threads of OpenMP" ON LABEL "OpenMP")
 copa_add_option(MEATBALLS_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF
                 LABEL "External dependencies")
 
-if(MEATBALLS_BUILD_TEST)
+if(MEATBALLS_BUILD_TEST OR MEATBALLS_BUILD_BENCHMARKS)
   include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
   meatballs_get_package(TTS)
 endif()
@@ -82,7 +82,8 @@ if(MEATBALLS_BUILD_DOCUMENTATION)
     GODBOLT_OPTIONS "-O3 -std=c++20 -DNDEBUG"
     COLOR_HUE 10
     COLOR_SATURATION 62
-    COLOR_LIGHTNESS 42)
+    COLOR_LIGHTNESS 42
+    HIDDEN_NAMESPACES detail)
 endif()
 
 ##======================================================================================================================
@@ -93,6 +94,7 @@ if(MEATBALLS_BUILD_TEST)
     copa_setup_sanitizers(meatballs_tests ENABLE_ASAN ENABLE_UBSAN)
   endif()
 
+  include(CTest)
   enable_testing()
   add_subdirectory(test)
 
@@ -103,4 +105,8 @@ if(MEATBALLS_BUILD_TEST)
   if(MEATBALLS_COMPILE_COST)
     copa_setup_compile_cost(meatballs_tests)
   endif()
+endif()
+
+if(MEATBALLS_BUILD_BENCHMARKS)
+  add_subdirectory(benchmarks)
 endif()

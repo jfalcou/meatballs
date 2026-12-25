@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_trsv mbs::trsv
+  //! @defgroup meatballs_trsv trsv
   //! @ingroup meatballs_level2
   //! @brief Solves a triangular system of linear equations.
   //================================================================================================
@@ -28,8 +27,8 @@ namespace mbs
   //! component of the solution. With mbs::upper, the back substitution runs from \f$i = n-1\f$
   //! down, with the sum over \f$j > i\f$. With mbs::unit_diagonal, \f$a_{ii} = 1\f$.
   //!
-  //! The routine does not test the matrix for singularity, and a zero on its diagonal gives
-  //! infinite or NaN elements in the solution.
+  //! The routine does not test the matrix for singularity, and a zero on its diagonal can
+  //! give infinite or NaN elements in the solution.
   //!
   //! The triangle is selected by mbs::lower or mbs::upper in a matrix view. With
   //! mbs::unit_diagonal, the diagonal is taken as ones and is not read.
@@ -60,7 +59,7 @@ namespace mbs
   //!   *  [Netlib: trsv](https://www.netlib.org/lapack/explore-html/dd/dc3/group__trsv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/trsv.cpp}
+  //! @godbolt{doc/level2/trsv.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_vector X>
     requires(detail::is_matrix_view<S> && detail::storage_of<S, X>)

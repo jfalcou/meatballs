@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -17,7 +16,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_iamax mbs::iamax
+  //! @defgroup meatballs_iamax iamax
   //! @ingroup meatballs_level1
   //! @brief Finds the index of the element of largest absolute value in a vector.
   //================================================================================================
@@ -52,7 +51,7 @@ namespace mbs
   //!   *  [Netlib: iamax](https://www.netlib.org/lapack/explore-html/dd/d52/group__iamax.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/iamax.cpp}
+  //! @godbolt{doc/level1/iamax.cpp,snippet}
   //================================================================================================
   template<strided_vector X> std::ptrdiff_t iamax(X const& x) noexcept
   {

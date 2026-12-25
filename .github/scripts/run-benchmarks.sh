@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Runs every benchmark of a Release build into benchmarks-<name>.md and the job summary, and fails
@@ -29,7 +28,7 @@ while IFS= read -r -d '' exe; do
   count=$((count + 1))
   echo "## $(basename "$exe" .exe)" >> "$out"
   "$exe" >> "$out" 2>&1 || { echo "> this one failed to run" >> "$out"; status=1; }
-done < <(find "$build/benchmarks/Release" -name 'benchmarks.*.exe' -type f -print0 | sort -z)
+done < <(find "$build/benchmarks/Release" -name 'runtime.*.exe' -type f -print0 | sort -z)
 
 cat "$out" >> "$GITHUB_STEP_SUMMARY"
 test "$count" -gt 0 && exit $status

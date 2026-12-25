@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -13,7 +12,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_trmm mbs::trmm
+  //! @defgroup meatballs_trmm trmm
   //! @ingroup meatballs_level3
   //! @brief Multiplies a general matrix by a triangular matrix.
   //================================================================================================
@@ -68,7 +67,7 @@ namespace mbs
   //!   *  [Netlib: trmm](https://www.netlib.org/lapack/explore-html/dd/dab/group__trmm.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level3/trmm.cpp}
+  //! @godbolt{doc/level3/trmm.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, diagonal D, writable_matrix B>
     requires(detail::is_matrix_view<S> && detail::storage_of<S, B>)

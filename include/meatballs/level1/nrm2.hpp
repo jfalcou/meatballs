@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -80,7 +79,7 @@ namespace mbs::detail
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_nrm2 mbs::nrm2
+  //! @defgroup meatballs_nrm2 nrm2
   //! @ingroup meatballs_level1
   //! @brief Computes the Euclidean norm of a vector.
   //================================================================================================
@@ -92,10 +91,9 @@ namespace mbs
   //! computed in `double`.
   //!
   //! For `double`, the sum is split into three sums of squares, one per magnitude range, as in
-  //! @ref biblio "Anderson (2017)" and in the reference BLAS since LAPACK 3.10. Each element is
-  //! multiplied by a power of 2 chosen according to its magnitude, so that its square neither
-  //! overflows nor underflows. That square is then added to the sum for its magnitude, and the
-  //! three sums are combined after the loop.
+  //! @ref bibliography-anderson "Anderson (2017)" and in the reference BLAS since LAPACK 3.10. An
+  //! element of the smallest or of the largest range is multiplied by a power of 2, so that its
+  //! square neither overflows nor underflows. The three sums are combined after the loop.
   //!
   //! The result is NaN when an element is NaN, and infinite when an element is infinite and none is
   //! NaN.
@@ -124,7 +122,7 @@ namespace mbs
   //!   *  [Netlib: nrm2](https://www.netlib.org/lapack/explore-html/d1/d2a/group__nrm2.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/nrm2.cpp}
+  //! @godbolt{doc/level1/nrm2.cpp,snippet}
   //================================================================================================
   template<strided_vector X> value_t<X> nrm2(X const& x) noexcept
   {

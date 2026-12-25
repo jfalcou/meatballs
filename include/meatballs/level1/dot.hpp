@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_dot mbs::dot
+  //! @defgroup meatballs_dot dot
   //! @ingroup meatballs_level1
   //! @brief Computes the dot product of two vectors.
   //================================================================================================
@@ -50,7 +49,7 @@ namespace mbs
   //!   *  [Netlib: dot](https://www.netlib.org/lapack/explore-html/d1/dcc/group__dot.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/dot.cpp}
+  //! @godbolt{doc/level1/dot.cpp,snippet}
   //================================================================================================
   template<strided_vector X, strided_vector Y>
     requires detail::same_element<X, Y>

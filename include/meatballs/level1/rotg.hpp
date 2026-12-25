@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -15,7 +14,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_rotg mbs::rotg
+  //! @defgroup meatballs_rotg rotg
   //! @ingroup meatballs_level1
   //! @brief Builds a Givens rotation that zeroes the second component of a vector.
   //================================================================================================
@@ -64,7 +63,7 @@ namespace mbs
   //!   *  [Netlib: rotg](https://www.netlib.org/lapack/explore-html/d7/dc5/group__rotg.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/rotg.cpp}
+  //! @godbolt{doc/level1/rotg.cpp,snippet}
   //================================================================================================
   template<real T> void rotg(T& a, T& b, T& c, T& s) noexcept
   {

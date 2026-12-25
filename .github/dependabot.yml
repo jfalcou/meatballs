@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Keeps the action references in .github/workflows current, in one grouped pull request a week.

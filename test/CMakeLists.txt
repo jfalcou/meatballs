@@ -1,13 +1,11 @@
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 copa_setup_test_targets()
-add_custom_target(meatballs-bench COMMENT "[meatballs] - Building the benchmarks")
 
 copa_glob_unit(QUIET PATTERN "unit/*.cpp" INTERFACE meatballs_tests)
-copa_glob_unit(QUIET PATTERN "doc/*/*.cpp" INTERFACE meatballs_tests)
+copa_glob_unit(QUIET PATTERN "doc/*.cpp" INTERFACE meatballs_tests)
 
 add_library(meatballs_tests_config INTERFACE)
 target_link_libraries(meatballs_tests_config INTERFACE meatballs_tests)
@@ -56,21 +54,3 @@ set_property(TARGET doc.reference.cblas.exe PROPERTY RUNTIME_OUTPUT_DIRECTORY "$
 add_dependencies(${PROJECT_TEST_TARGET} doc.reference.cblas.exe)
 add_test(NAME doc.reference.cblas.exe COMMAND $<TARGET_FILE:doc.reference.cblas.exe>)
 set_tests_properties(doc.reference.cblas.exe PROPERTIES PASS_REGULAR_EXPRESSION "y = 6 15")
-
-if(TARGET tts::benchmarks)
-  target_link_libraries(meatballs_bench INTERFACE tts::benchmarks)
-else()
-  find_path(MEATBALLS_NANOBENCH_INCLUDE_DIR nanobench.h)
-  if(MEATBALLS_NANOBENCH_INCLUDE_DIR)
-    target_include_directories(meatballs_bench SYSTEM INTERFACE ${MEATBALLS_NANOBENCH_INCLUDE_DIR})
-  endif()
-endif()
-
-if(TARGET tts::benchmarks OR MEATBALLS_NANOBENCH_INCLUDE_DIR)
-  copa_glob_unit(
-    QUIET
-    PATTERN "benchmarks/*.cpp"
-    DESTINATION benchmarks
-    INTERFACE meatballs_bench
-    TARGET meatballs-bench)
-endif()

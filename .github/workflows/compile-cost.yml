@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  MEATBALLS - Algebra simple as 1, 2, 3
-##  Copyright : MEATBALLS Project Contributors
+##  SPDX-FileCopyrightText: MEATBALLS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What every test unit costs to compile: a push to main leaves the reference, a pull request reports the delta.
@@ -22,7 +21,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@9acb05ea633c36b39b88de72060347bbd5126dbc
     with:
       project: meatballs
       preset: clang-compile-cost

@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -302,7 +301,7 @@ namespace mbs
   };
 
   //================================================================================================
-  //! @defgroup meatballs_as_vector mbs::as_vector
+  //! @defgroup meatballs_as_vector as_vector
   //! @ingroup meatballs_views
   //! @brief Converts a strided vector to an mbs::vector_view.
   //================================================================================================
@@ -330,7 +329,7 @@ namespace mbs
   //! @subgroupheader{Return value} An `mbs::vector_view<mbs::element_t<V>>` of the elements of `v`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/as_vector.cpp}
+  //! @godbolt{doc/views/as_vector.cpp,snippet}
   //================================================================================================
   template<strided_vector V> constexpr auto as_vector(V const& v) noexcept
   {
@@ -338,7 +337,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_as_matrix mbs::as_matrix
+  //! @defgroup meatballs_as_matrix as_matrix
   //! @ingroup meatballs_views
   //! @brief Converts a strided matrix to an mbs::matrix_view.
   //================================================================================================
@@ -366,7 +365,7 @@ namespace mbs
   //! @subgroupheader{Return value} An `mbs::matrix_view<mbs::element_t<M>>` of the elements of `m`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/as_matrix.cpp}
+  //! @godbolt{doc/views/as_matrix.cpp,snippet}
   //================================================================================================
   template<strided_matrix M> constexpr auto as_matrix(M const& m) noexcept
   {
@@ -375,7 +374,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_band mbs::band
+  //! @defgroup meatballs_band band
   //! @ingroup meatballs_views
   //! @brief Builds the view of a band matrix from its BLAS band storage.
   //================================================================================================
@@ -419,7 +418,7 @@ namespace mbs
   //! @subgroupheader{Return value} An `mbs::band_view<mbs::element_t<M>>` of the band matrix.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/band.cpp}
+  //! @godbolt{doc/views/band.cpp,snippet}
   //================================================================================================
   template<strided_matrix M>
   constexpr auto band(M const&       storage,
@@ -436,7 +435,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_packed mbs::packed
+  //! @defgroup meatballs_packed packed
   //! @ingroup meatballs_views
   //! @brief Builds the view of a triangle stored in the BLAS packed format.
   //================================================================================================
@@ -471,7 +470,7 @@ namespace mbs
   //! @subgroupheader{Return value} An `mbs::packed_view<T>` of the triangle.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/packed.cpp}
+  //! @godbolt{doc/views/packed.cpp,snippet}
   //================================================================================================
   template<real T>
   constexpr auto packed(T* data, std::ptrdiff_t n, layout order = layout::col_major)
@@ -481,7 +480,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_transpose mbs::transpose
+  //! @defgroup meatballs_transpose transpose
   //! @ingroup meatballs_views
   //! @brief Transposes a view without copying its elements.
   //================================================================================================
@@ -524,7 +523,7 @@ namespace mbs
   //! mbs::strided_matrix, and a view of the argument's type otherwise.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/transpose.cpp}
+  //! @godbolt{doc/views/transpose.cpp,snippet}
   //================================================================================================
   template<strided_matrix M> constexpr auto transpose(M const& m) noexcept
   {
@@ -567,7 +566,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_lower mbs::lower
+  //! @defgroup meatballs_lower lower
   //! @ingroup meatballs_views
   //! @brief Selects the lower triangle of a matrix, band, or packed view.
   //================================================================================================
@@ -597,7 +596,7 @@ namespace mbs
   //! @subgroupheader{Return value} An mbs::triangle of `s` with the part mbs::uplo::lower.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/lower.cpp}
+  //! @godbolt{doc/views/lower.cpp,snippet}
   //================================================================================================
   template<typename S> constexpr auto lower(S const& s) noexcept
   {
@@ -606,7 +605,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_upper mbs::upper
+  //! @defgroup meatballs_upper upper
   //! @ingroup meatballs_views
   //! @brief Selects the upper triangle of a matrix, band, or packed view.
   //================================================================================================
@@ -636,7 +635,7 @@ namespace mbs
   //! @subgroupheader{Return value} An mbs::triangle of `s` with the part mbs::uplo::upper.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/upper.cpp}
+  //! @godbolt{doc/views/upper.cpp,snippet}
   //================================================================================================
   template<typename S> constexpr auto upper(S const& s) noexcept
   {
@@ -645,7 +644,7 @@ namespace mbs
   }
 
   //================================================================================================
-  //! @defgroup meatballs_unit_diagonal mbs::unit_diagonal
+  //! @defgroup meatballs_unit_diagonal unit_diagonal
   //! @ingroup meatballs_views
   //! @brief Marks the diagonal of a triangle as a diagonal of ones.
   //================================================================================================
@@ -674,7 +673,7 @@ namespace mbs
   //! @subgroupheader{Return value} The triangle `t` with the diagonal mbs::diagonal::unit.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/views/unit_diagonal.cpp}
+  //! @godbolt{doc/views/unit_diagonal.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P> constexpr auto unit_diagonal(triangle<S, P> const& t) noexcept
   {

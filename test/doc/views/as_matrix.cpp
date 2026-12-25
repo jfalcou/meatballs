@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <cstddef>
 #include <iostream>
 #include <meatballs/meatballs.hpp>
@@ -27,3 +34,4 @@ int main()
 
   std::cout << "A(1, 0) = " << A(1, 0) << ", strides " << A.stride(0) << " " << A.stride(1) << "\n";
 }
+//! [snippet]

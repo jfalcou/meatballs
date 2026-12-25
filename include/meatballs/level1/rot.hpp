@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_rot mbs::rot
+  //! @defgroup meatballs_rot rot
   //! @ingroup meatballs_level1
   //! @brief Applies a plane rotation to two vectors.
   //================================================================================================
@@ -48,7 +47,7 @@ namespace mbs
   //!   *  [Netlib: rot](https://www.netlib.org/lapack/explore-html/d1/d45/group__rot.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/rot.cpp}
+  //! @godbolt{doc/level1/rot.cpp,snippet}
   //================================================================================================
   template<writable_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <meatballs/meatballs.hpp>
 #include <vector>
@@ -11,3 +18,4 @@ int main()
 
   std::cout << "*mbs::data(v) = " << *mbs::data(v) << ", v[3] = " << v[ 3 ] << "\n";
 }
+//! [snippet]

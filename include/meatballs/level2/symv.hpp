@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_symv mbs::symv
+  //! @defgroup meatballs_symv symv
   //! @ingroup meatballs_level2
   //! @brief Multiplies a symmetric matrix by a vector.
   //================================================================================================
@@ -23,8 +22,8 @@ namespace mbs
   //!
   //! \f[ y_i \leftarrow \alpha \sum_{j=0}^{n-1} a_{ij}\, x_j + \beta\, y_i, \qquad i = 0, \ldots,
   //!     n-1, \f]
-  //! where \f$a_{ij} = a_{ji}\f$ is read from the triangle, below the diagonal for mbs::lower and
-  //! above it for mbs::upper.
+  //! where \f$a_{ij} = a_{ji}\f$ is read from the triangle, on and below the diagonal
+  //! for mbs::lower, and on and above it for mbs::upper.
   //!
   //! The routine reads only the n(n + 1)/2 elements of the triangle that mbs::lower or mbs::upper
   //! selects in an n-by-n matrix view, and the elements outside it may contain any value.
@@ -62,7 +61,7 @@ namespace mbs
   //!   *  [Netlib: symv](https://www.netlib.org/lapack/explore-html/db/d17/group__hemv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/symv.cpp}
+  //! @godbolt{doc/level2/symv.cpp,snippet}
   //================================================================================================
   template<typename S, uplo P, strided_vector X, writable_vector Y>
     requires(detail::is_matrix_view<S> && detail::same_element<X, Y> && detail::storage_of<S, Y>)

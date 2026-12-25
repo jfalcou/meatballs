@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -13,7 +12,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_gemm mbs::gemm
+  //! @defgroup meatballs_gemm gemm
   //! @ingroup meatballs_level3
   //! @brief Multiplies two general matrices.
   //================================================================================================
@@ -66,7 +65,7 @@ namespace mbs
   //!   *  [Netlib: gemm](https://www.netlib.org/lapack/explore-html/dd/d09/group__gemm.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level3/gemm.cpp}
+  //! @godbolt{doc/level3/gemm.cpp,snippet}
   //================================================================================================
   template<strided_matrix A, strided_matrix B, writable_matrix C>
     requires(detail::same_element<A, C> && detail::same_element<B, C>)

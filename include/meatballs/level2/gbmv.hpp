@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_gbmv mbs::gbmv
+  //! @defgroup meatballs_gbmv gbmv
   //! @ingroup meatballs_level2
   //! @brief Multiplies a band matrix by a vector.
   //================================================================================================
@@ -56,7 +55,7 @@ namespace mbs
   //!   *  [Netlib: gbmv](https://www.netlib.org/lapack/explore-html/dd/df4/group__gbmv.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level2/gbmv.cpp}
+  //! @godbolt{doc/level2/gbmv.cpp,snippet}
   //================================================================================================
   template<real S, strided_vector X, writable_vector Y>
     requires(detail::same_element<X, Y> && std::same_as<std::remove_const_t<S>, value_t<Y>>)

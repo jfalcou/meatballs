@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -12,7 +11,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_axpy mbs::axpy
+  //! @defgroup meatballs_axpy axpy
   //! @ingroup meatballs_level1
   //! @brief Adds a scaled vector to a vector.
   //================================================================================================
@@ -47,7 +46,7 @@ namespace mbs
   //!   *  [Netlib: axpy](https://www.netlib.org/lapack/explore-html/d5/d4b/group__axpy.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/axpy.cpp}
+  //! @godbolt{doc/level1/axpy.cpp,snippet}
   //================================================================================================
   template<strided_vector X, writable_vector Y>
     requires detail::same_element<X, Y>

@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  MEATBALLS - Algebra simple as 1, 2, 3
-  Copyright : MEATBALLS Project Contributors
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -14,7 +13,7 @@
 namespace mbs
 {
   //================================================================================================
-  //! @defgroup meatballs_copy mbs::copy
+  //! @defgroup meatballs_copy copy
   //! @ingroup meatballs_level1
   //! @brief Copies a vector into another.
   //================================================================================================
@@ -45,7 +44,7 @@ namespace mbs
   //!   *  [Netlib: copy](https://www.netlib.org/lapack/explore-html/d5/d2b/group__copy.html)
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/level1/copy.cpp}
+  //! @godbolt{doc/level1/copy.cpp,snippet}
   //================================================================================================
   template<strided_vector X, writable_vector Y>
     requires detail::same_element<X, Y>
