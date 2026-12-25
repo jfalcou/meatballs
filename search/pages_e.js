@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['of_20the_20blas_0',['Definition of the BLAS',['../biblio.html#autotoc_md0',1,'']]]
+  ['notation_0',['Notation',['../math_background.html#autotoc_md23',1,'']]]
 ];

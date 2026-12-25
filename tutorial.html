@@ -1,0 +1,314 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="BLAS levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads" />
+<link rel="canonical" href="https://jfalcou.github.io/meatballs/" />
+<meta property="og:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta property="og:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/meatballs/" />
+<meta property="og:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<meta property="og:site_name" content="MEATBALLS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<title>meatballs: Tutorial</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<a href="https://github.com/jfalcou/meatballs" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">meatballs<span id="projectnumber">&#160;v0.1.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('tutorial.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Tutorial </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__2____w_2meatballs_2meatballs_2doc_2tutorial"></a></p>
+<p>The BLAS (Basic Linear Algebra Subprograms) are a standard set of routines in three levels: vector operations, matrix-vector operations, and matrix-matrix operations. In <b>MEATBALLS</b>, each routine is a function of the namespace <span class="tt"><a class="el" href="namespacembs.html" title="Root namespace for MEATBALLS.">mbs</a></span>, named after its BLAS counterpart without the type prefix.</p>
+<p>A routine reads and writes its arguments through views. A <a class="el" href="group__meatballs__views.html" title="Views and concepts">view</a> refers to elements that the program stores, in a <span class="tt">std::vector</span> for example, and copies none of them.</p>
+<h1 class="doxsection"><a class="anchor" id="tutorial-vectors"></a>
+Vectors</h1>
+<p>A <span class="tt">std::span</span> is the view of a vector whose elements are contiguous, such as <span class="tt">std::span(x)</span> for a <span class="tt">std::vector</span> named <span class="tt">x</span>. When they are not contiguous, an <a class="el" href="classmbs_1_1vector__view.html" title="View of size elements of type T, stride elements apart.">mbs::vector_view</a> takes the address of the first element, the number of elements, and a stride. The stride is the distance between two consecutive elements, counted in elements. In a buffer of interleaved x and y coordinates, the x coordinates are a vector of stride 2.</p>
+<p><a class="el" href="group__meatballs__dot.html#ga6c01c415b539fd857d26f19b325188ef">mbs::dot</a> returns the dot product of two vectors, and <span class="tt">mbs::axpy(alpha, x, y)</span> adds <span class="tt">alpha</span> times <span class="tt">x</span> to <span class="tt">y</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    points = {1, 10, 2, 20, 3, 30};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Three points as x0 y0 x1 y1 x2 y2, so the coordinates of one axis are 2 elements apart</span></div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1vector__view.html">mbs::vector_view</a> <span class="keyword">const</span> x(points.data(), 3, 2);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1vector__view.html">mbs::vector_view</a> <span class="keyword">const</span> y(points.data() + 1, 3, 2);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x . y   = &quot;</span> &lt;&lt; <a class="code hl_function" href="group__meatballs__dot.html#ga6c01c415b539fd857d26f19b325188ef">mbs::dot</a>(x, y) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__axpy.html#ga345ff0f8b4ef91548e05160543a49550">mbs::axpy</a>(2., x, y);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y + 2 x = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 2 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial-matrices"></a>
+Matrices</h1>
+<p>An <a class="el" href="classmbs_1_1matrix__view.html" title="View of a rows by cols matrix of elements of type T, with a stride per dimension.">mbs::matrix_view</a> takes the address of the first element, the numbers of rows and columns, and the layout. The elements of a row are contiguous with <span class="tt"><a class="el" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a641fabb8e5e7d1d0333e2c9c384f959c" title="The elements of a row are contiguous.">mbs::layout::row_major</a></span>, while those of a column are contiguous with <span class="tt"><a class="el" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704" title="The elements of a column are contiguous.">mbs::layout::col_major</a></span>. A block of a larger matrix is also an <a class="el" href="classmbs_1_1matrix__view.html" title="View of a rows by cols matrix of elements of type T, with a stride per dimension.">mbs::matrix_view</a>. The last constructor argument is then the leading dimension: the distance between the first elements of two consecutive rows, or of two consecutive columns in column-major order.</p>
+<p>The call <span class="tt">mbs::gemv(alpha, A, x, beta, y)</span> computes \(y \leftarrow \alpha A x + \beta y\), and does not read the initial values of <span class="tt">y</span> when <span class="tt">beta</span> is zero. <a class="el" href="group__meatballs__transpose.html#gaaf754c310230e35375ba51fe38b97f1a">mbs::transpose</a> swaps the dimensions of a view, so the same routine multiplies by \(A^T\):</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt;    a = {1, 2, 3, 4, 5, 6};</div>
+<div class="line">  std::vector&lt;double&gt;    x = {1, 1, 1}, u = {1, 1}, y(2), z(3), w(2);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> A(a.data(), 2, 3, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a641fabb8e5e7d1d0333e2c9c384f959c">mbs::layout::row_major</a>);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__gemv.html#ga7b21e22b9873dc5822ee1739c100f4e9">mbs::gemv</a>(1., A, std::span(x), 0., std::span(y));</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A x   = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__gemv.html#ga7b21e22b9873dc5822ee1739c100f4e9">mbs::gemv</a>(1., <a class="code hl_function" href="group__meatballs__transpose.html#gaaf754c310230e35375ba51fe38b97f1a">mbs::transpose</a>(A), std::span(u), 0., std::span(z));</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;A^T u = &quot;</span> &lt;&lt; z[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; z[ 1 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; z[ 2 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The last two columns of A, whose rows start 3 elements apart</span></div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> B(a.data() + 1, 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a641fabb8e5e7d1d0333e2c9c384f959c">mbs::layout::row_major</a>, 3);</div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__gemv.html#ga7b21e22b9873dc5822ee1739c100f4e9">mbs::gemv</a>(1., B, std::span(u), 0., std::span(w));</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;B u   = &quot;</span> &lt;&lt; w[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; w[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial-triangles"></a>
+Triangles</h1>
+<p>A symmetric or triangular matrix is passed as one of its triangles. <a class="el" href="group__meatballs__lower.html#ga685d8d1fd4ea862677226ef1b320a860">mbs::lower</a> selects the elements on and below the diagonal, and <a class="el" href="group__meatballs__upper.html#gaf46162e1acd14bbbd29ee25065e571a3">mbs::upper</a> those on and above it, in both layouts. The routine reads no element outside this triangle, and a call with the matrix itself does not compile. For a triangular matrix with ones on its diagonal, <a class="el" href="group__meatballs__unit__diagonal.html#ga9f75ee45a04b8f3ef3f44a3a866df517">mbs::unit_diagonal</a> marks the triangle, and the routine does not read the diagonal either.</p>
+<p><a class="el" href="group__meatballs__symv.html#ga6d6c6e5ea6865ec92180874f93cea245">mbs::symv</a> multiplies a symmetric matrix by a vector. <a class="el" href="group__meatballs__trsv.html#gaf2b1aea8674104d3b9aa0cd4096c6f5d">mbs::trsv</a> solves a triangular system, and replaces the right-hand side by the solution. When a matrix has the Cholesky factorization \(L L^T\), the solution of \(L L^T x = b\) takes two calls. The first takes <span class="tt"><a class="el" href="group__meatballs__views.html#gga9c836afe3683185b3a5d9cb43024fa3da81e073b428b50247daba38531dcf412a" title="The diagonal and the elements below it.">mbs::lower(L)</a></span>, and the second takes its transpose:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// The factor L of [[4, 2], [2, 10]] by columns, with 99 above its diagonal</span></div>
+<div class="line">  std::vector&lt;double&gt;    l = {2, 1, 99, 3}, x = {8, 22};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> L(l.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__trsv.html#gaf2b1aea8674104d3b9aa0cd4096c6f5d">mbs::trsv</a>(<a class="code hl_function" href="group__meatballs__lower.html#ga685d8d1fd4ea862677226ef1b320a860">mbs::lower</a>(L), std::span(x));</div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__trsv.html#gaf2b1aea8674104d3b9aa0cd4096c6f5d">mbs::trsv</a>(<a class="code hl_function" href="group__meatballs__transpose.html#gaaf754c310230e35375ba51fe38b97f1a">mbs::transpose</a>(<a class="code hl_function" href="group__meatballs__lower.html#ga685d8d1fd4ea862677226ef1b320a860">mbs::lower</a>(L)), std::span(x));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x = &quot;</span> &lt;&lt; x[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x[ 1 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A zero on the diagonal can give infinite or NaN elements in the solution, since <a class="el" href="group__meatballs__trsv.html#gaf2b1aea8674104d3b9aa0cd4096c6f5d">mbs::trsv</a> does not test the matrix for singularity.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="tutorial-products"></a>
+Matrix products</h1>
+<p>The call <span class="tt">mbs::gemm(alpha, A, B, beta, C)</span> computes \(C \leftarrow \alpha A B + \beta C\) for two general matrices, and <a class="el" href="group__meatballs__symm.html#gaad50c60c4c229f492a9c4d2359961a8a">mbs::symm</a> computes the same product when one of them is symmetric. <a class="el" href="group__meatballs__trmm.html#ga76e5de26d615b75b9bed20f6c482d381">mbs::trmm</a> multiplies a general matrix by a triangular one, and <a class="el" href="group__meatballs__trsm.html#ga0a4293f3d39096bdd4fa715c311f62ba">mbs::trsm</a> solves a triangular system with several right-hand sides. Both write their result over the general matrix. In <a class="el" href="group__meatballs__symm.html#gaad50c60c4c229f492a9c4d2359961a8a">mbs::symm</a>, <a class="el" href="group__meatballs__trmm.html#ga76e5de26d615b75b9bed20f6c482d381">mbs::trmm</a>, and <a class="el" href="group__meatballs__trsm.html#ga0a4293f3d39096bdd4fa715c311f62ba">mbs::trsm</a>, the position of the triangle among the arguments gives its side of the product. The triangle is on the left when it is passed before the general matrix, and on the right when it is passed after it:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// The symmetric S and the general B by columns, with 99 above the diagonal of S</span></div>
+<div class="line">  std::vector&lt;double&gt;    s = {2, 1, 99, 3}, b = {1, 3, 2, 4}, c(4), d(4);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> S(s.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> B(b.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> C(c.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line">  <a class="code hl_class" href="classmbs_1_1matrix__view.html">mbs::matrix_view</a> <span class="keyword">const</span> D(d.data(), 2, 2, <a class="code hl_enumvalue" href="group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704">mbs::layout::col_major</a>);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__symm.html#gaad50c60c4c229f492a9c4d2359961a8a">mbs::symm</a>(1., <a class="code hl_function" href="group__meatballs__lower.html#ga685d8d1fd4ea862677226ef1b320a860">mbs::lower</a>(S), B, 0., C);</div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__symm.html#gaad50c60c4c229f492a9c4d2359961a8a">mbs::symm</a>(1., B, <a class="code hl_function" href="group__meatballs__lower.html#ga685d8d1fd4ea862677226ef1b320a860">mbs::lower</a>(S), 0., D);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;S B = &quot;</span> &lt;&lt; C(0, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; C(0, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;      &quot;</span> &lt;&lt; C(1, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; C(1, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;B S = &quot;</span> &lt;&lt; D(0, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; D(0, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;      &quot;</span> &lt;&lt; D(1, 0) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; D(1, 1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial-checks"></a>
+Precondition checks</h1>
+<p>Each routine requires arguments of compatible sizes. The macro <a class="el" href="group__meatballs__assume.html" title="MEATBALLS_ASSUME">MEATBALLS_ASSUME</a> checks this precondition. When a check fails, the program prints the condition and stops.</p>
+<p>A project replaces this report by a static member function of <a class="el" href="structmbs_1_1config_1_1overrides.html" title="User settings that override the library defaults.">mbs::config::overrides</a>, which it defines in a file <span class="tt">mbs_config.hpp</span> on the include path. When this function throws an exception, the program can catch it, as in a call to <a class="el" href="group__meatballs__axpy.html#ga345ff0f8b4ef91548e05160543a49550">mbs::axpy</a> with two vectors of different sizes:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;source_location&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacembs_1_1config.html">mbs::config</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">struct </span><a class="code hl_struct" href="structmbs_1_1config_1_1overrides.html">overrides</a></div>
+<div class="line">  {</div>
+<div class="line">    <span class="keyword">static</span> <span class="keywordtype">void</span> assertion_failed(<span class="keywordtype">char</span> <span class="keyword">const</span>* condition, std::source_location, <span class="keyword">auto</span> <span class="keyword">const</span>&amp;...)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">throw</span> std::logic_error(condition);</div>
+<div class="line">    }</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="preprocessor">#undef NDEBUG</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3}, y = {4, 5};</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// With NDEBUG undefined, the size check runs and the handler in mbs_config.hpp throws</span></div>
+<div class="line">  <span class="keywordflow">try</span></div>
+<div class="line">  {</div>
+<div class="line">    <a class="code hl_function" href="group__meatballs__axpy.html#ga345ff0f8b4ef91548e05160543a49550">mbs::axpy</a>(2., std::span(x), std::span(y));</div>
+<div class="line">  }</div>
+<div class="line">  <span class="keywordflow">catch</span>(std::logic_error <span class="keyword">const</span>&amp; e)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;failed check: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd><span class="tt">NDEBUG</span>, which a CMake Release build defines, removes the checks. A call that breaks a precondition then has undefined behavior. </dd></dl>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

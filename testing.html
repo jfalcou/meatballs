@@ -1,0 +1,280 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="BLAS levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads" />
+<link rel="canonical" href="https://jfalcou.github.io/meatballs/" />
+<meta property="og:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta property="og:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/meatballs/" />
+<meta property="og:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<meta property="og:site_name" content="MEATBALLS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<title>meatballs: Testing MEATBALLS</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<a href="https://github.com/jfalcou/meatballs" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">meatballs<span id="projectnumber">&#160;v0.1.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('testing.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Testing MEATBALLS </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__2____w_2meatballs_2meatballs_2doc_2testing"></a></p>
+<h1 class="doxsection"><a class="anchor" id="testing-reference"></a>
+Reference BLAS</h1>
+<p>The tests compare each routine with its counterpart in another BLAS, called through its CBLAS interface:</p>
+<ul>
+<li>on Linux, the BLAS is <a href="https://www.openblas.net">OpenBLAS</a>, which Ubuntu provides in the package <span class="tt">libopenblas-dev</span>.</li>
+<li>on macOS, it is Accelerate, which is part of the system.</li>
+</ul>
+<p>The configure step finds this library with <span class="tt">find_package(BLAS)</span>, and stops when it is missing. A project that uses <b>MEATBALLS</b> needs no other BLAS.</p>
+<h1 class="doxsection"><a class="anchor" id="testing-run"></a>
+Running the tests</h1>
+<p>The tests build and run from the root of a <a class="el" href="setup.html#setup-git-clone" title="Git clone">repository clone</a>:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja</div>
+<div class="line">cmake --build build --target meatballs-test</div>
+<div class="line">ctest --test-dir build</div>
+</div><!-- fragment --><p>The tests are outside the default target, so <span class="tt">cmake --build build</span> alone builds none of them. Each source file has its own target, named after its path, and each directory has a target that builds every test below it:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Target  </th><th class="markdownTableHeadNone">Tested part  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">meatballs-test</span>  </td><td class="markdownTableBodyNone">the whole library  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">unit.exe</span>  </td><td class="markdownTableBodyNone">the C++ routines and the version  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">unit.level1.exe</span>  </td><td class="markdownTableBodyNone">the level 1 routines  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">unit.cblas.exe</span>  </td><td class="markdownTableBodyNone">the CBLAS functions  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">unit.cblas.fortran.exe</span>  </td><td class="markdownTableBodyNone">the Fortran symbols  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">unit.cblas.preconditions.exe</span>  </td><td class="markdownTableBodyNone">the argument checks in the CBLAS functions  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">config.unit.exe</span>  </td><td class="markdownTableBodyNone">the precondition checks  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">doc.exe</span>  </td><td class="markdownTableBodyNone">the documentation examples  </td></tr>
+</table>
+<p><span class="tt">ctest -R</span> runs the tests whose name matches a regular expression, as in <span class="tt">ctest --test-dir build -R unit.level1.exe</span>.</p>
+<p><span class="tt">CMakePresets.json</span> has one preset per compiler and configuration, and <span class="tt">cmake --list-presets</span> lists them. <span class="tt">cmake --preset gcc-sanitize</span> configures the build tree <span class="tt">build/gcc-sanitize</span>, and each preset has its tree under <span class="tt">build/</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="testing-options"></a>
+CMake options</h1>
+<p>The build takes these CMake options:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_BUILD_TEST</span>  </td><td class="markdownTableBodyNone"><span class="tt">ON</span> in the top-level project, <span class="tt">OFF</span> in a subproject  </td><td class="markdownTableBodyNone">builds the tests  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_BUILD_DOCUMENTATION</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">adds the target <span class="tt">meatballs-doxygen</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_ENABLE_SANITIZERS</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">builds the tests with ASan and UBSan  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_ENABLE_COVERAGE</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">adds the target <span class="tt">meatballs-coverage-report</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_COMPILE_COST</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">measures the peak memory and the CPU time that each test takes to compile  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_BUILD_BENCHMARKS</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">adds the target <span class="tt">meatballs-bench</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_USE_OPENMP</span>  </td><td class="markdownTableBodyNone"><span class="tt">ON</span>  </td><td class="markdownTableBodyNone">links OpenMP, so that the routines run on threads  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">MEATBALLS_EXTERNAL_DEPENDENCIES</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">takes the installed dependencies, and <b>COPACABANA</b> from <span class="tt">COPACABANA_SOURCE_DIR</span>, without fetching them  </td></tr>
+</table>
+<p>Options are passed on the configure line, as in <span class="tt">cmake -S . -B build-sanitize -G Ninja -DMEATBALLS_ENABLE_SANITIZERS=ON</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="testing-benchmarks"></a>
+Benchmarks</h1>
+<p><span class="tt">benchmarks/runtime</span> has the runtime benchmarks, one source file per BLAS level. They measure each routine and its OpenBLAS counterpart with the <a href="https://jfalcou.github.io/tts/benchmarking.html">TTS benchmark runner</a>, and build with <span class="tt">MEATBALLS_BUILD_BENCHMARKS</span> in a Release configuration:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build-bench -G Ninja -DCMAKE_BUILD_TYPE=Release -DMEATBALLS_BUILD_BENCHMARKS=ON \</div>
+<div class="line">      -DCMAKE_CXX_FLAGS=&quot;-mavx2 -mfma&quot;</div>
+<div class="line">cmake --build build-bench --target meatballs-bench</div>
+<div class="line">./build-bench/benchmarks/runtime.level1.exe</div>
+</div><!-- fragment --><p>Each program first prints the thread count of both libraries. The tables give the time per floating-point operation. The first row gives the OpenBLAS time, to which the speedups are relative.</p>
+<p>The runtime benchmarks include <span class="tt">nanobench.h</span>, and the target <span class="tt">tts::benchmarks</span> adds this header's folder to the include path. An installed <b>TTS</b> has no such target, so with <span class="tt">MEATBALLS_EXTERNAL_DEPENDENCIES</span>, CMake searches for that folder and stores it in <span class="tt">MEATBALLS_NANOBENCH_INCLUDE_DIR</span>. Without that folder, the build leaves the runtime benchmarks out.</p>
+<h1 class="doxsection"><a class="anchor" id="testing-layout"></a>
+Test layout</h1>
+<p>The <span class="tt">test</span> directory has five kinds of sources:</p>
+<ul>
+<li><span class="tt">test/unit</span>: each source file is a <a href="https://jfalcou.github.io/tts/">TTS</a> program, compiled to the test <span class="tt">unit.&lt;file&gt;.exe</span>.</li>
+<li><span class="tt">test/doc</span>: each source file is an example that a page shows, compiled to the test <span class="tt">doc.&lt;directory&gt;.&lt;file&gt;.exe</span>.</li>
+<li><span class="tt">test/config</span>: the unit tests and the examples on precondition checks, compiled with an <span class="tt">mbs_config.hpp</span>.</li>
+<li><span class="tt">test/cblas</span>: the tests of <span class="tt">src/cblas.cpp</span>, each declared in <span class="tt">test/CMakeLists.txt</span>.</li>
+<li><span class="tt">test/integration</span>: the projects that the integration workflow builds. Each gets <b>MEATBALLS</b> in one of three ways: by CPM, by FetchContent, or as an installed package.</li>
+</ul>
+<p>A source file added to <span class="tt">test/unit</span>, <span class="tt">test/doc</span>, or <span class="tt">test/config</span> becomes a test at the next build, which collects the <span class="tt">.cpp</span> files of these directories again. A unit test source file begins with the license banner, as <span class="tt">test/unit/version.cpp</span> does:</p>
+<div class="fragment"><div class="line"><span class="comment">//======================================================================================================================</span></div>
+<div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment">  SPDX-FileCopyrightText: MEATBALLS Project Contributors</span></div>
+<div class="line"><span class="comment">  SPDX-License-Identifier: BSL-1.0</span></div>
+<div class="line"><span class="comment">*/</span></div>
+<div class="line"><span class="comment">//======================================================================================================================</span></div>
+<div class="line"><span class="preprocessor">#include &quot;test.hpp&quot;</span></div>
+<div class="line"> </div>
+<div class="line">TTS_CASE(<span class="stringliteral">&quot;mbs::version_type compares the major numbers first&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  TTS_CONSTEXPR_EXPECT((<a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {0, 9} &lt; <a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {1, 0}));</div>
+<div class="line">  TTS_CONSTEXPR_EXPECT((<a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {1, 2} == <a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {1, 2}));</div>
+<div class="line">  TTS_CONSTEXPR_EXPECT((<a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {1, 3} &gt; <a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {1, 2}));</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line">TTS_CASE(<span class="stringliteral">&quot;mbs::version equals 0.1&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  TTS_CONSTEXPR_EXPECT((<a class="code hl_variable" href="group__meatballs__version.html#ga388fa63f6639fe9a92973535f548a719">mbs::version</a> == <a class="code hl_struct" href="structmbs_1_1version__type.html">mbs::version_type</a> {0, 1}));</div>
+<div class="line">};</div>
+<div class="ttc" id="agroup__meatballs__version_html_ga388fa63f6639fe9a92973535f548a719"><div class="ttname"><a href="group__meatballs__version.html#ga388fa63f6639fe9a92973535f548a719">mbs::version</a></div><div class="ttdeci">constexpr version_type version</div><div class="ttdef"><b>Definition</b> version.hpp:66</div></div>
+<div class="ttc" id="astructmbs_1_1version__type_html"><div class="ttname"><a href="structmbs_1_1version__type.html">mbs::version_type</a></div><div class="ttdoc">Library version number.</div><div class="ttdef"><b>Definition</b> version.hpp:30</div></div>
+</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

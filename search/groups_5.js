@@ -70,6 +70,8 @@ var searchData=
   ['cblas_5fstrmv_20cblas_5fdtrmv_67',['cblas_strmv, cblas_dtrmv',['../group__meatballs__cblas__trmv.html',1,'']]],
   ['cblas_5fstrsm_20cblas_5fdtrsm_68',['cblas_strsm, cblas_dtrsm',['../group__meatballs__cblas__trsm.html',1,'']]],
   ['cblas_5fstrsv_20cblas_5fdtrsv_69',['cblas_strsv, cblas_dtrsv',['../group__meatballs__cblas__trsv.html',1,'']]],
-  ['concepts_70',['Views and concepts',['../group__meatballs__views.html',1,'']]],
-  ['configuration_71',['Configuration',['../group__meatballs__configuration.html',1,'']]]
+  ['codename_70',['codename',['../group__meatballs__codename.html',1,'']]],
+  ['concepts_71',['Views and concepts',['../group__meatballs__views.html',1,'']]],
+  ['configuration_72',['Configuration',['../group__meatballs__configuration.html',1,'']]],
+  ['copy_73',['copy',['../group__meatballs__copy.html',1,'']]]
 ];

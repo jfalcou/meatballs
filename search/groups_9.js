@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['views_20and_20concepts_0',['Views and concepts',['../group__meatballs__views.html',1,'']]]
+  ['iamax_0',['iamax',['../group__meatballs__iamax.html',1,'']]],
+  ['interface_1',['CBLAS interface',['../group__meatballs__cblas.html',1,'']]]
 ];

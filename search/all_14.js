@@ -1,8 +1,10 @@
 var searchData=
 [
-  ['value_5ft_0',['value_t',['../group__meatballs__value__t.html#gacdb7a262d090a44dbc78831423a9c434',1,'mbs']]],
-  ['vector_5fview_1',['vector_view',['../classmbs_1_1vector__view.html',1,'mbs::vector_view&lt; T &gt;'],['../classmbs_1_1vector__view.html#a2aec9d70c3ade8463ee24d0354902b7f',1,'mbs::vector_view::vector_view(T *data, std::ptrdiff_t size, std::ptrdiff_t stride=1)'],['../classmbs_1_1vector__view.html#af97f8621b95979c29bdd5951475b87a6',1,'mbs::vector_view::vector_view(vector_view&lt; U &gt; v) noexcept']]],
-  ['version_2',['version',['../namespacembs.html#aa12b8721ec196eba4d621b084f608957',1,'mbs']]],
-  ['view_5ftraits_3',['view_traits',['../structmbs_1_1view__traits.html',1,'mbs']]],
-  ['views_20and_20concepts_4',['Views and concepts',['../group__meatballs__views.html',1,'']]]
+  ['unit_0',['unit',['../group__meatballs__views.html#ggaf7b22bbfa7c28dd54eeea92b55723199a3e34bdebd9bd5edda27e8728904a2552',1,'mbs']]],
+  ['unit_5fdiagonal_1',['unit_diagonal',['../group__meatballs__unit__diagonal.html#ga9f75ee45a04b8f3ef3f44a3a866df517',1,'mbs::unit_diagonal()'],['../group__meatballs__unit__diagonal.html',1,'unit_diagonal']]],
+  ['upcoming_20version_2',['Upcoming version',['../changelog.html#autotoc_md5',1,'']]],
+  ['uplo_3',['uplo',['../group__meatballs__views.html#ga9c836afe3683185b3a5d9cb43024fa3d',1,'mbs']]],
+  ['upper_4',['upper',['../group__meatballs__upper.html#gaf46162e1acd14bbbd29ee25065e571a3',1,'mbs::upper(S const &amp;s) noexcept'],['../group__meatballs__views.html#gga9c836afe3683185b3a5d9cb43024fa3da0122b4c2c01ee1c698ecc309d2b8eb5a',1,'mbs::upper'],['../group__meatballs__upper.html',1,'upper']]],
+  ['upper_5fbandwidth_5',['upper_bandwidth',['../classmbs_1_1band__view.html#a1e581c1da6bd33d0bdcc7ad241f605d7',1,'mbs::band_view']]],
+  ['use_20and_20implementation_6',['Use and implementation',['../bibliography.html#bibliography-implementation',1,'']]]
 ];

@@ -25,15 +25,17 @@
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
 {text:"Getting Started",url:"setup.html",children:[
-{text:"Installation",url:"setup.html"}]},
-{text:"Reference Documentation",url:"group__meatballs__level1.html",children:[
-{text:"BLAS level 1",url:"group__meatballs__level1.html"},
-{text:"BLAS level 2",url:"group__meatballs__level2.html"},
-{text:"BLAS level 3",url:"group__meatballs__level3.html"},
-{text:"CBLAS interface",url:"group__meatballs__cblas.html"},
-{text:"Views and concepts",url:"group__meatballs__views.html"},
-{text:"Configuration",url:"group__meatballs__configuration.html"},
-{text:"Concept List",url:"concepts.html"}]},
-{text:"Informations",url:"math_background.html",children:[
+{text:"Installation",url:"setup.html"},
+{text:"Tutorial",url:"tutorial.html"}]},
+{text:"Reference API",url:"group__meatballs__level1.html",children:[
+{text:"User Documentation",url:"topics.html"},
+{text:"Concepts",url:"concepts.html"}]},
+{text:"Developer Documentation",url:"testing.html",children:[
+{text:"Testing MEATBALLS",url:"testing.html"},
+{text:"Contributing",url:"contributing.html"}]},
+{text:"Rationale",url:"math_background.html",children:[
 {text:"Mathematical Background",url:"math_background.html"},
-{text:"Bibliography",url:"biblio.html"}]}]}
+{text:"Bibliography",url:"bibliography.html"}]},
+{text:"Informations",url:"changelog.html",children:[
+{text:"Changelog",url:"changelog.html"},
+{text:"License",url:"license.html"}]}]}

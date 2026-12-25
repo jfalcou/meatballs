@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['git_20clone_0',['Git clone',['../setup.html#setup-git-clone',1,'']]]
+  ['generative_20ai_0',['Generative AI',['../contributing.html#autotoc_md10',1,'']]],
+  ['git_20clone_1',['Git clone',['../setup.html#setup-git-clone',1,'']]]
 ];

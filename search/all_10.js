@@ -1,11 +1,12 @@
 var searchData=
 [
-  ['real_0',['real',['../conceptmbs_1_1real.html',1,'mbs']]],
-  ['rot_1',['rot',['../group__meatballs__rot.html#ga31848e819d19fb23ce731c32224f8457',1,'mbs']]],
-  ['rotg_2',['rotg',['../group__meatballs__rotg.html#ga244c43ecf86cbb7463c21306f5429c61',1,'mbs']]],
-  ['rotm_3',['rotm',['../group__meatballs__rotm.html#ga8c5282695c5fe712583ad618ab441325',1,'mbs']]],
-  ['rotmg_4',['rotmg',['../group__meatballs__rotmg.html#ga2961d09ea414a8f3301da82acc4b9c1b',1,'mbs']]],
-  ['rounding_5',['Rounding',['../math_background.html#autotoc_md14',1,'']]],
-  ['row_5fmajor_6',['row_major',['../group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a641fabb8e5e7d1d0333e2c9c384f959c',1,'mbs']]],
-  ['rows_7',['rows',['../classmbs_1_1matrix__view.html#af47138fdc44a3cf1ab8216843858b620',1,'mbs::matrix_view::rows()'],['../classmbs_1_1band__view.html#a7a99a939465d59ace373f793a2b15961',1,'mbs::band_view::rows()']]]
+  ['packed_0',['packed',['../group__meatballs__packed.html#ga6cd17f1298372877481191a71ff75a11',1,'mbs::packed()'],['../group__meatballs__packed.html',1,'packed']]],
+  ['packed_5fview_1',['packed_view',['../classmbs_1_1packed__view.html',1,'packed_view&lt; T &gt;'],['../classmbs_1_1packed__view.html#aeb33bc8a08de3092b3ac1a6199907207',1,'mbs::packed_view::packed_view()']]],
+  ['precondition_20checks_2',['Precondition checks',['../tutorial.html#tutorial-checks',1,'']]],
+  ['prerequisites_3',['Prerequisites',['../setup.html#autotoc_md28',1,'']]],
+  ['products_4',['Matrix products',['../tutorial.html#tutorial-products',1,'']]],
+  ['program_5',['First program',['../setup.html#setup-first',1,'']]],
+  ['projects_6',['Files of other projects',['../license.html#license-other-projects',1,'']]],
+  ['pull_20requests_7',['Pull requests',['../contributing.html#autotoc_md9',1,'']]],
+  ['pull_20requests_8',['Commits and pull requests',['../contributing.html#autotoc_md13',1,'']]]
 ];

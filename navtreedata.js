@@ -27,27 +27,32 @@ var NAVTREE =
   [ "meatballs", "index.html", [
     [ "Introduction", "index.html", "index" ],
     [ "Getting Started", "setup.html", [
-      [ "Installation", "setup.html", null ]
+      [ "Installation", "setup.html", null ],
+      [ "Tutorial", "tutorial.html", null ]
     ] ],
-    [ "Reference Documentation", "group__meatballs__level1.html", [
-      [ "BLAS level 1", "group__meatballs__level1.html", null ],
-      [ "BLAS level 2", "group__meatballs__level2.html", null ],
-      [ "BLAS level 3", "group__meatballs__level3.html", null ],
-      [ "CBLAS interface", "group__meatballs__cblas.html", null ],
-      [ "Views and concepts", "group__meatballs__views.html", null ],
-      [ "Configuration", "group__meatballs__configuration.html", null ],
-      [ "Concept List", "concepts.html", "concepts" ]
+    [ "Reference API", "group__meatballs__level1.html", [
+      [ "User Documentation", "topics.html", "topics" ],
+      [ "Concepts", "concepts.html", "concepts" ]
     ] ],
-    [ "Informations", "math_background.html", [
+    [ "Developer Documentation", "testing.html", [
+      [ "Testing MEATBALLS", "testing.html", null ],
+      [ "Contributing", "contributing.html", null ]
+    ] ],
+    [ "Rationale", "math_background.html", [
       [ "Mathematical Background", "math_background.html", null ],
-      [ "Bibliography", "biblio.html", null ]
+      [ "Bibliography", "bibliography.html", null ]
+    ] ],
+    [ "Informations", "changelog.html", [
+      [ "Changelog", "changelog.html", null ],
+      [ "License", "license.html", null ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"biblio.html"
+"bibliography.html",
+"group__meatballs__syrk.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -11,5 +11,5 @@ var searchData=
   ['cblastrans_8',['CblasTrans',['../group__meatballs__cblas.html#gga44dfaddb823648755b110dbad849c5a9a267e1fb6eb583ddefd2923d95a944ec8',1,'cblas.h']]],
   ['cblasunit_9',['CblasUnit',['../group__meatballs__cblas.html#ggaa03704b21f66a3d37d33a2cf65e2cbb3a1fe5b22dd62df9d1b86e27b006b349a0',1,'cblas.h']]],
   ['cblasupper_10',['CblasUpper',['../group__meatballs__cblas.html#gga1e6fa56583dce4a18e619688ff08892faca9d16a7c20129fcb9b5a9c8ab90b813',1,'cblas.h']]],
-  ['col_5fmajor_11',['col_major',['../group__meatballs__views.html#gga8b0950f88f276caf8b22c223c4f7f822a55e5bef9f48cf4e944a16a034eac0704',1,'mbs']]]
+  ['col_5fmajor_11',['col_major',['../group__meatballs__views.html#gga18ba736185d3b51366b94e8366becce0a55e5bef9f48cf4e944a16a034eac0704',1,'mbs']]]
 ];

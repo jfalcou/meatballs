@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['subprograms_0',['Basic Linear Algebra Subprograms',['../math_background.html#autotoc_md10',1,'']]],
-  ['supported_20compilers_1',['Supported Compilers',['../index.html#autotoc_md5',1,'']]],
-  ['symbols_2',['Fortran symbols',['../group__meatballs__cblas.html#autotoc_md18',1,'']]]
+  ['reference_20blas_0',['Reference BLAS',['../testing.html#testing-reference',1,'']]],
+  ['requests_1',['requests',['../contributing.html#autotoc_md13',1,'Commits and pull requests'],['../contributing.html#autotoc_md9',1,'Pull requests']]],
+  ['rounding_2',['Rounding',['../math_background.html#autotoc_md26',1,'']]],
+  ['running_20the_20tests_3',['Running the tests',['../testing.html#testing-run',1,'']]]
 ];

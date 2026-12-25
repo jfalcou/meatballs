@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="BLAS levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads" />
 <link rel="canonical" href="https://jfalcou.github.io/meatballs/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
 <meta property="og:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta property="og:type" content="website" />
@@ -21,6 +28,7 @@
 <meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
 <meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
 <title>meatballs: Installation</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,10 +73,15 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/meatballs" class="github-corner" title="View source on GitHub" target="_blank">
-    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
-    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
-<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <div id="titlearea">
 <table cellspacing="0" cellpadding="0">
@@ -74,7 +91,6 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">meatballs<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Algebra simple as 1, 2, 3</div>
   </td>
  </tr>
  </tbody>
@@ -139,103 +155,101 @@ $(function(){initNavTree('setup.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2meatballs_2meatballs_2doc_2setup"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Prerequisites</h1>
-<p><b>MEATBALLS</b> is a header-only C++20 library, tested in CI with the following compilers:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Compiler  </th><th class="markdownTableHeadNone">Tested in CI  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">g++  </td><td class="markdownTableBodyNone">15 and 16  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">clang++  </td><td class="markdownTableBodyNone">22, and Apple clang on macOS  </td></tr>
-</table>
-<p>It depends on:</p>
 <ul>
-<li><a href="https://jfalcou.github.io/eve">EVE</a>, which provides portable SIMD wrappers.</li>
-<li>OpenMP, optionally, for multithreading.</li>
-<li>CMake 3.24 or above, for the CMake package and the tests.</li>
+<li>C++ standard: C++20.</li>
+<li>Compilers tested in CI:<ul>
+<li>GCC 15 and 16</li>
+<li>Clang 22</li>
+<li>Apple Clang, on macOS 15</li>
 </ul>
-<p>As the library and EVE are header-only, their include directories are all a project needs.</p>
-<p>The compiler flags select the SIMD instruction set:</p>
-<ul>
-<li><span class="tt">-mavx2 -mfma</span> for AVX2.</li>
-<li><span class="tt">-march=skylake-avx512</span> for AVX-512.</li>
-<li><span class="tt">-march=native</span> for the build machine's instruction set.</li>
-<li>no flag for the base instruction set, which is SSE2 on x86-64 and NEON on AArch64.</li>
+</li>
+<li>CMake 3.24 or later.</li>
+<li>Ninja, which <span class="tt">-G Ninja</span> selects as the CMake generator.</li>
+<li><a href="https://jfalcou.github.io/eve/">EVE</a>, which provides portable SIMD wrappers.</li>
+<li>OpenMP, for the <a class="el" href="#setup-threads" title="Threads">threads</a>, unless <span class="tt">MEATBALLS_USE_OPENMP</span> is <span class="tt">OFF</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+<p>When it is configured, the <b>MEATBALLS</b> CMake project fetches EVE and the <a href="https://github.com/jfalcou/copacabana"><b>COPACABANA</b></a> CMake functions over the network. With the option <a class="el" href="testing.html#testing-options" title="CMake options"><span class="tt">MEATBALLS_EXTERNAL_DEPENDENCIES</span></a>, it takes them from the environment instead.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Installation</h1>
-<p>The target to link is <span class="tt">meatballs::meatballs</span>, which also links EVE and OpenMP.</p>
+<p>The CMake target to link is <span class="tt">meatballs::meatballs</span>, which sets the include path, enables C++20, and links EVE and OpenMP. The library is header-only, so a project that uses it has no build step for it.</p>
 <h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
 CPM</h2>
 <p>With <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> included in the project:</p>
-<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage ( NAME meatballs</div>
-<div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot;</div>
-<div class="line">                GIT_TAG main</div>
-<div class="line">              )</div>
-<div class="line"> </div>
-<div class="line">target_link_libraries(my_app PUBLIC meatballs::meatballs)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME meatballs GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot; GIT_TAG main)</div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE meatballs::meatballs)</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
 FetchContent</h2>
+<p>FetchContent declares the library and makes its target available:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">include(FetchContent)</div>
-<div class="line"> </div>
 <div class="line">FetchContent_Declare(meatballs GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot; GIT_TAG main)</div>
 <div class="line">FetchContent_MakeAvailable(meatballs)</div>
-<div class="line"> </div>
-<div class="line">target_link_libraries(my_app PUBLIC meatballs::meatballs)</div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE meatballs::meatballs)</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-git-clone"></a>
 Git clone</h2>
+<p>The library installs under a prefix the user chooses:</p>
 <div data-language="bash"></div><div class="fragment"><div class="line">git clone https://github.com/jfalcou/meatballs.git</div>
-<div class="line">cmake -S meatballs -B build -DCMAKE_INSTALL_PREFIX=&lt;prefix&gt; -DMEATBALLS_BUILD_TEST=OFF</div>
-<div class="line">cmake --install build</div>
-</div><!-- fragment --><p>The installation copies EVE under the same prefix as <b>MEATBALLS</b>. With that prefix in <span class="tt">CMAKE_PREFIX_PATH</span>, a project finds the library with:</p>
+<div class="line">cmake -S meatballs -B meatballs/build -G Ninja -DMEATBALLS_BUILD_TEST=OFF</div>
+<div class="line">cmake --install meatballs/build --prefix &lt;prefix&gt;</div>
+</div><!-- fragment --><p>The command installs EVE under the same prefix. A project configured with <span class="tt">-DCMAKE_PREFIX_PATH=&lt;prefix&gt;</span> finds both libraries with:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">find_package(meatballs CONFIG REQUIRED)</div>
-<div class="line">target_link_libraries(my_app PUBLIC meatballs::meatballs)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cblas"></a>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE meatballs::meatballs)</div>
+</div><!-- fragment --><p>Without CMake, the compiler takes <span class="tt">-std=c++20</span> and <span class="tt">-I&lt;prefix&gt;/include</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-first"></a>
+First program</h1>
+<p>The header <span class="tt">&lt;meatballs/meatballs.hpp&gt;</span> declares every routine and every view of the library. The program computes <span class="tt">y + 2 x</span> for two vectors:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;meatballs/meatballs.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::vector&lt;double&gt; x = {1, 2, 3}, y = {10, 20, 30};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="group__meatballs__axpy.html#ga345ff0f8b4ef91548e05160543a49550">mbs::axpy</a>(2., std::span(x), std::span(y));</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y = &quot;</span> &lt;&lt; y[ 0 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 1 ] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; y[ 2 ] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-simd"></a>
+Instruction sets</h1>
+<p>The compiler flags select the SIMD instruction set of the routines:</p>
+<ul>
+<li><span class="tt">-mavx2 -mfma</span>: AVX2.</li>
+<li><span class="tt">-march=skylake-avx512</span>: AVX-512.</li>
+<li><span class="tt">-march=native</span>: the build machine's instruction set.</li>
+<li>no flag: the base instruction set, which is SSE2 on x86-64 and NEON on AArch64.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="setup-threads"></a>
+Threads</h1>
+<p>The routines run on OpenMP threads when the compiler enables OpenMP, which GCC and Clang do with <span class="tt">-fopenmp</span>. Otherwise, they run on one thread. The environment variable <span class="tt">OMP_NUM_THREADS</span> sets the number of threads.</p>
+<p>The CMake option <span class="tt">MEATBALLS_USE_OPENMP</span> links OpenMP to <span class="tt">meatballs::meatballs</span>. It is <span class="tt">ON</span> by default. A build with Apple Clang takes <span class="tt">-DMEATBALLS_USE_OPENMP=OFF</span>, since this compiler has no OpenMP.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-cblas"></a>
 CBLAS interface</h1>
-<p>The <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS interface</a> is implemented in <span class="tt">src/cblas.cpp</span>, which a project compiles like one of its own sources, with its own flags.</p>
-<p>Linking <span class="tt">meatballs::meatballs</span> adds the compiler's C++ and OpenMP runtimes (<span class="tt">libstdc++</span> and <span class="tt">libgomp</span> with g++) to the program.</p>
+<p>The source file <span class="tt">src/cblas.cpp</span> defines the functions of the <a class="el" href="group__meatballs__cblas.html" title="CBLAS interface">CBLAS interface</a>, and a project compiles it as one of its own sources, with its own flags.</p>
 <p>With CPM, a C project adds the file to its sources and links <span class="tt">meatballs::meatballs</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">project(my_c_app LANGUAGES C CXX)</div>
-<div class="line"> </div>
-<div class="line">CPMAddPackage ( NAME meatballs</div>
-<div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot;</div>
-<div class="line">                GIT_TAG main</div>
-<div class="line">              )</div>
-<div class="line"> </div>
+<div class="line">CPMAddPackage(NAME meatballs GIT_REPOSITORY &quot;https://github.com/jfalcou/meatballs.git&quot; GIT_TAG main)</div>
 <div class="line">add_executable(my_c_app main.c ${meatballs_SOURCE_DIR}/src/cblas.cpp)</div>
 <div class="line">target_link_libraries(my_c_app PRIVATE meatballs::meatballs)</div>
-</div><!-- fragment --><p>The installation copies the file to <span class="tt">share/meatballs/cblas.cpp</span>, and the package sets <span class="tt">MEATBALLS_CBLAS_SOURCE</span> to its path:</p>
+</div><!-- fragment --><p>The installation copies the file to <span class="tt">share/meatballs/cblas.cpp</span>, and the CMake package sets <span class="tt">MEATBALLS_CBLAS_SOURCE</span> to its path:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">project(my_c_app LANGUAGES C CXX)</div>
-<div class="line"> </div>
 <div class="line">find_package(meatballs CONFIG REQUIRED)</div>
-<div class="line"> </div>
 <div class="line">add_executable(my_c_app main.c ${MEATBALLS_CBLAS_SOURCE})</div>
 <div class="line">target_link_libraries(my_c_app PRIVATE meatballs::meatballs)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
-Threads</h1>
-<p>The routines run on OpenMP threads when OpenMP is enabled (<span class="tt">-fopenmp</span> with g++ and clang), and on one thread otherwise:</p>
-<ul>
-<li>the environment variable <span class="tt">OMP_NUM_THREADS</span> sets the number of threads.</li>
-<li>the CMake option <span class="tt">MEATBALLS_USE_OPENMP=OFF</span> disables OpenMP, which Apple clang does not provide.</li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-Tests</h1>
-<p>Each routine is tested against OpenBLAS, or Accelerate on macOS, through CBLAS. The test build finds it with <span class="tt">find_package(BLAS)</span>, while a project that uses the library needs no BLAS.</p>
-<div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja</div>
-<div class="line">cmake --build build --target meatballs-test</div>
-<div class="line">ctest --test-dir build</div>
-</div><!-- fragment --><p>Three options configure the development build:</p>
-<ul>
-<li><span class="tt">MEATBALLS_BUILD_DOCUMENTATION=ON</span> adds the <span class="tt">meatballs-doxygen</span> target.</li>
-<li><span class="tt">MEATBALLS_ENABLE_SANITIZERS=ON</span> builds the tests under ASan and UBSan.</li>
-<li><span class="tt">MEATBALLS_ENABLE_COVERAGE=ON</span> adds the <span class="tt">meatballs-coverage-report</span> target. </li>
-</ul>
+</div><!-- fragment --><p>In both cases, the program also links the compiler's C++ and OpenMP runtimes, which are <span class="tt">libstdc++</span> and <span class="tt">libgomp</span> with GCC. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

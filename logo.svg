@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 270" width="300" height="270">
   <path d="M 44,12 H 18 V 258 H 44" fill="none" stroke="#AE3F29" stroke-width="10" stroke-linecap="square"/>
   <path d="M 256,12 H 282 V 258 H 256" fill="none" stroke="#AE3F29" stroke-width="10" stroke-linecap="square"/>

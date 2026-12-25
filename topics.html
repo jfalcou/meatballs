@@ -1,0 +1,273 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: MEATBALLS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="BLAS levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads" />
+<link rel="canonical" href="https://jfalcou.github.io/meatballs/" />
+<meta property="og:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta property="og:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/meatballs/" />
+<meta property="og:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<meta property="og:site_name" content="MEATBALLS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MEATBALLS - Algebra simple as 1, 2, 3" />
+<meta name="twitter:description" content="MEATBALLS implements the BLAS routines of levels 1, 2, and 3 in C++20, with EVE for the SIMD instructions and OpenMP for the threads, and without assembly." />
+<meta name="twitter:image" content="https://jfalcou.github.io/meatballs/card.png" />
+<title>meatballs: User Documentation</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<a href="https://github.com/jfalcou/meatballs" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">meatballs<span id="projectnumber">&#160;v0.1.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('topics.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">User Documentation</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock">Here is a list of all topics with brief descriptions:</div><div class="directory">
+<div class="levels">[detail level <span onclick="javascript:dynsection.toggleLevel(1);">1</span><span onclick="javascript:dynsection.toggleLevel(2);">2</span>]</div><table class="directory">
+<tr id="row_0_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_0_" class="arrow" onclick="dynsection.toggleFolder('0_')"><span class="arrowhead opened"></span></span><a class="el" href="group__meatballs__level1.html" target="_self">BLAS level 1</a></td><td class="desc">Routines on vectors </td></tr>
+<tr id="row_0_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__asum.html" target="_self">asum</a></td><td class="desc">Computes the sum of the absolute values of a vector </td></tr>
+<tr id="row_0_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__axpy.html" target="_self">axpy</a></td><td class="desc">Adds a scaled vector to a vector </td></tr>
+<tr id="row_0_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__copy.html" target="_self">copy</a></td><td class="desc">Copies a vector into another </td></tr>
+<tr id="row_0_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__dot.html" target="_self">dot</a></td><td class="desc">Computes the dot product of two vectors </td></tr>
+<tr id="row_0_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__dsdot.html" target="_self">dsdot</a></td><td class="desc">Computes in <span class="tt">double</span> the dot product of two <span class="tt">float</span> vectors </td></tr>
+<tr id="row_0_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__iamax.html" target="_self">iamax</a></td><td class="desc">Finds the index of the element of largest absolute value in a vector </td></tr>
+<tr id="row_0_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__nrm2.html" target="_self">nrm2</a></td><td class="desc">Computes the Euclidean norm of a vector </td></tr>
+<tr id="row_0_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__rot.html" target="_self">rot</a></td><td class="desc">Applies a plane rotation to two vectors </td></tr>
+<tr id="row_0_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__rotg.html" target="_self">rotg</a></td><td class="desc">Builds a Givens rotation that zeroes the second component of a vector </td></tr>
+<tr id="row_0_9_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__rotm.html" target="_self">rotm</a></td><td class="desc">Applies a modified Givens transformation to two vectors </td></tr>
+<tr id="row_0_10_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__rotmg.html" target="_self">rotmg</a></td><td class="desc">Builds a modified Givens transformation that zeroes the second component of a scaled vector </td></tr>
+<tr id="row_0_11_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__scal.html" target="_self">scal</a></td><td class="desc">Multiplies a vector by a scalar </td></tr>
+<tr id="row_0_12_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__swap.html" target="_self">swap</a></td><td class="desc">Exchanges the elements of two vectors </td></tr>
+<tr id="row_1_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_1_" class="arrow" onclick="dynsection.toggleFolder('1_')"><span class="arrowhead opened"></span></span><a class="el" href="group__meatballs__level2.html" target="_self">BLAS level 2</a></td><td class="desc">Routines on a matrix and vectors </td></tr>
+<tr id="row_1_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__gbmv.html" target="_self">gbmv</a></td><td class="desc">Multiplies a band matrix by a vector </td></tr>
+<tr id="row_1_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__gemv.html" target="_self">gemv</a></td><td class="desc">Multiplies a general matrix by a vector </td></tr>
+<tr id="row_1_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__ger.html" target="_self">ger</a></td><td class="desc">Adds the outer product of two vectors to a general matrix </td></tr>
+<tr id="row_1_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__sbmv.html" target="_self">sbmv</a></td><td class="desc">Multiplies a symmetric band matrix by a vector </td></tr>
+<tr id="row_1_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__spmv.html" target="_self">spmv</a></td><td class="desc">Multiplies a symmetric packed matrix by a vector </td></tr>
+<tr id="row_1_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__spr.html" target="_self">spr</a></td><td class="desc">Performs a rank-one update of a symmetric packed matrix </td></tr>
+<tr id="row_1_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__spr2.html" target="_self">spr2</a></td><td class="desc">Performs a rank-two update of a symmetric packed matrix </td></tr>
+<tr id="row_1_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__symv.html" target="_self">symv</a></td><td class="desc">Multiplies a symmetric matrix by a vector </td></tr>
+<tr id="row_1_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__syr.html" target="_self">syr</a></td><td class="desc">Performs a rank-one update of a symmetric matrix </td></tr>
+<tr id="row_1_9_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__syr2.html" target="_self">syr2</a></td><td class="desc">Performs a rank-two update of a symmetric matrix </td></tr>
+<tr id="row_1_10_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__tbmv.html" target="_self">tbmv</a></td><td class="desc">Multiplies a triangular band matrix by a vector </td></tr>
+<tr id="row_1_11_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__tbsv.html" target="_self">tbsv</a></td><td class="desc">Solves a triangular band system of linear equations </td></tr>
+<tr id="row_1_12_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__tpmv.html" target="_self">tpmv</a></td><td class="desc">Multiplies a triangular packed matrix by a vector </td></tr>
+<tr id="row_1_13_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__tpsv.html" target="_self">tpsv</a></td><td class="desc">Solves a triangular packed system of linear equations </td></tr>
+<tr id="row_1_14_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__trmv.html" target="_self">trmv</a></td><td class="desc">Multiplies a triangular matrix by a vector </td></tr>
+<tr id="row_1_15_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__trsv.html" target="_self">trsv</a></td><td class="desc">Solves a triangular system of linear equations </td></tr>
+<tr id="row_2_" class="odd"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_2_" class="arrow" onclick="dynsection.toggleFolder('2_')"><span class="arrowhead opened"></span></span><a class="el" href="group__meatballs__level3.html" target="_self">BLAS level 3</a></td><td class="desc">Routines on matrices </td></tr>
+<tr id="row_2_0_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__gemm.html" target="_self">gemm</a></td><td class="desc">Multiplies two general matrices </td></tr>
+<tr id="row_2_1_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__symm.html" target="_self">symm</a></td><td class="desc">Multiplies a general matrix by a symmetric matrix </td></tr>
+<tr id="row_2_2_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__syr2k.html" target="_self">syr2k</a></td><td class="desc">Performs a rank-2k update of a symmetric matrix </td></tr>
+<tr id="row_2_3_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__syrk.html" target="_self">syrk</a></td><td class="desc">Performs a rank-k update of a symmetric matrix </td></tr>
+<tr id="row_2_4_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__trmm.html" target="_self">trmm</a></td><td class="desc">Multiplies a general matrix by a triangular matrix </td></tr>
+<tr id="row_2_5_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__trsm.html" target="_self">trsm</a></td><td class="desc">Solves a triangular system of linear equations with several right-hand sides </td></tr>
+<tr id="row_3_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_3_" class="arrow" onclick="dynsection.toggleFolder('3_')"><span class="arrowhead opened"></span></span><a class="el" href="group__meatballs__cblas.html" target="_self">CBLAS interface</a></td><td class="desc">C functions with the names and the argument lists of the reference CBLAS </td></tr>
+<tr id="row_3_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__rotg.html" target="_self">cblas_srotg, cblas_drotg</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__rotg.html#gaaae29e5864f44c43dfa980f0b97bef8c">mbs::rotg</a> </td></tr>
+<tr id="row_3_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__rotmg.html" target="_self">cblas_srotmg, cblas_drotmg</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__rotmg.html#gab78ecb715a0d33b69bf313cd2efcd6b6">mbs::rotmg</a> </td></tr>
+<tr id="row_3_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__rot.html" target="_self">cblas_srot, cblas_drot</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__rot.html#gae0e24ce43865ed0f173341125c937d08">mbs::rot</a> </td></tr>
+<tr id="row_3_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__rotm.html" target="_self">cblas_srotm, cblas_drotm</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__rotm.html#ga2a55f28b777183210594fb71ebb5bab0">mbs::rotm</a> </td></tr>
+<tr id="row_3_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__swap.html" target="_self">cblas_sswap, cblas_dswap</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__swap.html#gac12a26858eba255dacdee39370a95e58">mbs::swap</a> </td></tr>
+<tr id="row_3_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__scal.html" target="_self">cblas_sscal, cblas_dscal</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__scal.html#ga8c3c973f4f18883b00c0706ae4977392">mbs::scal</a> </td></tr>
+<tr id="row_3_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__copy.html" target="_self">cblas_scopy, cblas_dcopy</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__copy.html#ga6cdb891a2c5ec76426f437fa569e3efc">mbs::copy</a> </td></tr>
+<tr id="row_3_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__axpy.html" target="_self">cblas_saxpy, cblas_daxpy</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__axpy.html#ga345ff0f8b4ef91548e05160543a49550">mbs::axpy</a> </td></tr>
+<tr id="row_3_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__dot.html" target="_self">cblas_sdot, cblas_ddot</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__dot.html#ga6c01c415b539fd857d26f19b325188ef">mbs::dot</a> </td></tr>
+<tr id="row_3_9_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__nrm2.html" target="_self">cblas_snrm2, cblas_dnrm2</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__nrm2.html#ga6743dd6e480caa3198e77509a02efd9e">mbs::nrm2</a> </td></tr>
+<tr id="row_3_10_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__asum.html" target="_self">cblas_sasum, cblas_dasum</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__asum.html#gab3e65c2ff7d9e9a80942551a07f15d15">mbs::asum</a> </td></tr>
+<tr id="row_3_11_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__gemv.html" target="_self">cblas_sgemv, cblas_dgemv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__gemv.html#ga7b21e22b9873dc5822ee1739c100f4e9">mbs::gemv</a> </td></tr>
+<tr id="row_3_12_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__gbmv.html" target="_self">cblas_sgbmv, cblas_dgbmv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__gbmv.html#ga4af4d3903d41b6de829e549c47a38cf1">mbs::gbmv</a> </td></tr>
+<tr id="row_3_13_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__symv.html" target="_self">cblas_ssymv, cblas_dsymv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__symv.html#ga6d6c6e5ea6865ec92180874f93cea245">mbs::symv</a> </td></tr>
+<tr id="row_3_14_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__sbmv.html" target="_self">cblas_ssbmv, cblas_dsbmv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__sbmv.html#ga6c8e8000860af4abd0ee008c1d411b1e">mbs::sbmv</a> </td></tr>
+<tr id="row_3_15_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__spmv.html" target="_self">cblas_sspmv, cblas_dspmv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__spmv.html#ga7331ee2062fd0a076bccd1bbde59f002">mbs::spmv</a> </td></tr>
+<tr id="row_3_16_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__trmv.html" target="_self">cblas_strmv, cblas_dtrmv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__trmv.html#ga19ee35d8a7e3c901ba8d12d02cf86edf">mbs::trmv</a> </td></tr>
+<tr id="row_3_17_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__tbmv.html" target="_self">cblas_stbmv, cblas_dtbmv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__tbmv.html#gaa5c664ce14eb194c75101e1887c3769f">mbs::tbmv</a> </td></tr>
+<tr id="row_3_18_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__tpmv.html" target="_self">cblas_stpmv, cblas_dtpmv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__tpmv.html#ga8f2eb80eb42d246d69ef52ba811d4a68">mbs::tpmv</a> </td></tr>
+<tr id="row_3_19_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__trsv.html" target="_self">cblas_strsv, cblas_dtrsv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__trsv.html#gaf2b1aea8674104d3b9aa0cd4096c6f5d">mbs::trsv</a> </td></tr>
+<tr id="row_3_20_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__tbsv.html" target="_self">cblas_stbsv, cblas_dtbsv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__tbsv.html#gabdd5dff86cb0f3bb24675d672f5a3300">mbs::tbsv</a> </td></tr>
+<tr id="row_3_21_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__tpsv.html" target="_self">cblas_stpsv, cblas_dtpsv</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__tpsv.html#ga265caff7fbc73313b31e55cd821e22e4">mbs::tpsv</a> </td></tr>
+<tr id="row_3_22_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__ger.html" target="_self">cblas_sger, cblas_dger</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__ger.html#ga311ea3433963710f04a970d96558d41c">mbs::ger</a> </td></tr>
+<tr id="row_3_23_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__syr.html" target="_self">cblas_ssyr, cblas_dsyr</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__syr.html#ga9ff3bab7f9367402b39b693e8c7a803d">mbs::syr</a> </td></tr>
+<tr id="row_3_24_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__spr.html" target="_self">cblas_sspr, cblas_dspr</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__spr.html#gae88b16afa64a35785a934373c8d588c9">mbs::spr</a> </td></tr>
+<tr id="row_3_25_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__syr2.html" target="_self">cblas_ssyr2, cblas_dsyr2</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__syr2.html#gadb4cffe869e6991bb3ebe994a8d1f1a9">mbs::syr2</a> </td></tr>
+<tr id="row_3_26_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__spr2.html" target="_self">cblas_sspr2, cblas_dspr2</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__spr2.html#gab442f13af04cd66770a249c41b6a628e">mbs::spr2</a> </td></tr>
+<tr id="row_3_27_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__iamax.html" target="_self">cblas_isamax, cblas_idamax</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__iamax.html#gaf4753b44dbdb16a181dbe992641f7f9f">mbs::iamax</a> </td></tr>
+<tr id="row_3_28_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__dsdot.html" target="_self">cblas_dsdot</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__dsdot.html#ga067300a3e7f6b1b6cfaaa7f0a82b6352">mbs::dsdot</a> </td></tr>
+<tr id="row_3_29_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__gemm.html" target="_self">cblas_sgemm, cblas_dgemm</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__gemm.html#ga8dfd6f14a64939e9d320c46cbbb9f3b3">mbs::gemm</a> </td></tr>
+<tr id="row_3_30_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__symm.html" target="_self">cblas_ssymm, cblas_dsymm</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__symm.html#gaad50c60c4c229f492a9c4d2359961a8a">mbs::symm</a> </td></tr>
+<tr id="row_3_31_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__syrk.html" target="_self">cblas_ssyrk, cblas_dsyrk</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__syrk.html#ga5acbcd7429f9aa7298aca611cc1ce2fb">mbs::syrk</a> </td></tr>
+<tr id="row_3_32_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__syr2k.html" target="_self">cblas_ssyr2k, cblas_dsyr2k</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__syr2k.html#gaae2f0c153967fb7c71a39d18d993349a">mbs::syr2k</a> </td></tr>
+<tr id="row_3_33_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__trmm.html" target="_self">cblas_strmm, cblas_dtrmm</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__trmm.html#ga76e5de26d615b75b9bed20f6c482d381">mbs::trmm</a> </td></tr>
+<tr id="row_3_34_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__cblas__trsm.html" target="_self">cblas_strsm, cblas_dtrsm</a></td><td class="desc">CBLAS form of <a class="el" href="group__meatballs__trsm.html#ga0a4293f3d39096bdd4fa715c311f62ba">mbs::trsm</a> </td></tr>
+<tr id="row_4_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_4_" class="arrow" onclick="dynsection.toggleFolder('4_')"><span class="arrowhead opened"></span></span><a class="el" href="group__meatballs__views.html" target="_self">Views and concepts</a></td><td class="desc">Vector and matrix views, and the concepts that routine arguments model </td></tr>
+<tr id="row_4_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__element__t.html" target="_self">element_t</a></td><td class="desc">Element type of a view, given by its <a class="el" href="structmbs_1_1view__traits.html" title="Access to the extents, the strides, and the data of a view type.">mbs::view_traits</a> </td></tr>
+<tr id="row_4_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__value__t.html" target="_self">value_t</a></td><td class="desc">Element type of a view, without its <span class="tt">const</span> </td></tr>
+<tr id="row_4_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__size.html" target="_self">size</a></td><td class="desc">Returns the number of elements of a view along a dimension </td></tr>
+<tr id="row_4_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__stride.html" target="_self">stride</a></td><td class="desc">Returns the distance between consecutive elements of a view along a dimension </td></tr>
+<tr id="row_4_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__data.html" target="_self">data</a></td><td class="desc">Returns the address of element 0 of a view </td></tr>
+<tr id="row_4_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__as__vector.html" target="_self">as_vector</a></td><td class="desc">Converts a strided vector to an <a class="el" href="classmbs_1_1vector__view.html" title="View of size elements of type T, stride elements apart.">mbs::vector_view</a> </td></tr>
+<tr id="row_4_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__as__matrix.html" target="_self">as_matrix</a></td><td class="desc">Converts a strided matrix to an <a class="el" href="classmbs_1_1matrix__view.html" title="View of a rows by cols matrix of elements of type T, with a stride per dimension.">mbs::matrix_view</a> </td></tr>
+<tr id="row_4_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__band.html" target="_self">band</a></td><td class="desc">Builds the view of a band matrix from its BLAS band storage </td></tr>
+<tr id="row_4_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__packed.html" target="_self">packed</a></td><td class="desc">Builds the view of a triangle stored in the BLAS packed format </td></tr>
+<tr id="row_4_9_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__transpose.html" target="_self">transpose</a></td><td class="desc">Transposes a view without copying its elements </td></tr>
+<tr id="row_4_10_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__lower.html" target="_self">lower</a></td><td class="desc">Selects the lower triangle of a matrix, band, or packed view </td></tr>
+<tr id="row_4_11_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__upper.html" target="_self">upper</a></td><td class="desc">Selects the upper triangle of a matrix, band, or packed view </td></tr>
+<tr id="row_4_12_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__unit__diagonal.html" target="_self">unit_diagonal</a></td><td class="desc">Marks the diagonal of a triangle as a diagonal of ones </td></tr>
+<tr id="row_5_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_5_" class="arrow" onclick="dynsection.toggleFolder('5_')"><span class="arrowhead opened"></span></span><a class="el" href="group__meatballs__configuration.html" target="_self">Configuration</a></td><td class="desc">Precondition checks, and the user settings that override the library defaults </td></tr>
+<tr id="row_5_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__assert.html" target="_self">MEATBALLS_ASSERT</a></td><td class="desc">Checks a run-time condition in every build </td></tr>
+<tr id="row_5_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__assume.html" target="_self">MEATBALLS_ASSUME</a></td><td class="desc">Checks a precondition unless <span class="tt">NDEBUG</span> is defined </td></tr>
+<tr id="row_5_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__version.html" target="_self">version</a></td><td class="desc">The library's major and minor version numbers </td></tr>
+<tr id="row_5_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__meatballs__codename.html" target="_self">codename</a></td><td class="desc">The library release name </td></tr>
+</table>
+</div><!-- directory -->
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>
