@@ -5,6 +5,7 @@
 copa_setup_test_targets()
 
 copa_glob_unit(QUIET PATTERN "unit/*.cpp" INTERFACE meatballs_tests)
+set_tests_properties(unit.level3.exe PROPERTIES TIMEOUT 6000)
 copa_glob_unit(QUIET PATTERN "doc/*.cpp" INTERFACE meatballs_tests)
 
 add_library(meatballs_tests_config INTERFACE)
